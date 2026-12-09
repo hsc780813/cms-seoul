@@ -252,7 +252,7 @@ html, body {
 .map-controls {
   position: fixed;
   right: 10px;
-  bottom: calc(132px + var(--safe-b));
+  bottom: calc(162px + max(var(--safe-b), 24px));
   z-index: 450;
   display: flex;
   flex-direction: column;
@@ -279,13 +279,13 @@ html, body {
 .brand-wm {
   position: fixed;
   left: 12px;
-  bottom: calc(122px + var(--safe-b));
+  bottom: calc(148px + max(var(--safe-b), 24px));
   z-index: 300;
   pointer-events: none;
   font-size: 11px;
   font-weight: 800;
-  color: rgba(74, 57, 42, 0.56);
-  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+  color: rgba(86, 58, 72, 0.62);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.85);
 }
 
 /* Bottom 2-Tier Dock */
@@ -293,7 +293,7 @@ html, body {
   position: fixed;
   left: 10px;
   right: 10px;
-  bottom: calc(8px + var(--safe-b));
+  bottom: calc(26px + max(var(--safe-b), 22px));
   z-index: 600;
   max-width: 680px;
   margin: 0 auto;
@@ -756,6 +756,22 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   .hud-pill { height: 38px; padding: 0 8px; font-size: 11.5px; }
   .hud-pill.icon-only { width: 36px; font-size: 14px; }
   .lv-badge { right: -10px; top: -4px; font-size: 8.5px; padding: 1px 4px; }
+}
+
+/* === v3 Cute Cozy Game Map & Dock Lift === */
+.f-chip {
+  background: rgba(255, 250, 244, 0.95);
+  border: 1.5px solid rgba(217, 130, 155, 0.24);
+  box-shadow: 0 4px 12px rgba(120, 72, 92, 0.10);
+}
+.tab-bar {
+  border: 2px solid rgba(255, 232, 240, 0.95);
+  box-shadow: 0 12px 30px rgba(88, 52, 68, 0.20);
+}
+@media (max-width: 430px) {
+  .bottom-dock { bottom: calc(28px + max(var(--safe-b), 24px)); }
+  .map-controls { bottom: calc(160px + max(var(--safe-b), 24px)); }
+  .brand-wm { bottom: calc(146px + max(var(--safe-b), 24px)); }
 }
 </style>
 </head>
@@ -1926,14 +1942,14 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // 1. Time-of-day Ghibli watercolor sky/land backdrop
+    // 1. Cute Cozy Game Pastel Backdrop (Ghibli x Pixar warm cream/peach/mint)
     const hr = new Date().getHours();
     const isNight = hr >= 20 || hr < 6;
     const isSunset = hr >= 17 && hr < 20;
     const bgGrad = ctx.createLinearGradient(0, 0, cw, ch);
-    if (isNight) { bgGrad.addColorStop(0, '#2a3040'); bgGrad.addColorStop(1, '#393f52'); }
-    else if (isSunset) { bgGrad.addColorStop(0, '#faebd7'); bgGrad.addColorStop(1, '#f7d8c4'); }
-    else { bgGrad.addColorStop(0, '#faf3e4'); bgGrad.addColorStop(1, '#f1e7d2'); }
+    if (isNight) { bgGrad.addColorStop(0, '#2c2942'); bgGrad.addColorStop(1, '#3d3659'); }
+    else if (isSunset) { bgGrad.addColorStop(0, '#fff0e6'); bgGrad.addColorStop(1, '#ffe0ec'); }
+    else { bgGrad.addColorStop(0, '#fff7eb'); bgGrad.addColorStop(0.55, '#fdf0f3'); bgGrad.addColorStop(1, '#eefaf3'); }
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, cw, ch);
 
@@ -1942,19 +1958,32 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     ctx.scale(state.cam.scale, state.cam.scale);
     ctx.translate(-state.cam.x, -state.cam.y);
 
-    // 2. Illustrated Ghibli Parks & Hills (Bukhansan, Namsan, Seoul Forest, Olympic Park)
+    // Soft pastel polka/meadow dots for cozy board-game / RPG map feel
+    ctx.fillStyle = isNight ? 'rgba(255,220,240,0.05)' : 'rgba(235, 168, 188, 0.14)';
+    for (let gx = 120; gx <= 2200; gx += 140) {
+      for (let gy = 80; gy <= 1450; gy += 140) {
+        const wobble = Math.sin(t * 1.4 + gx * 0.01 + gy * 0.01) * 2.5;
+        ctx.beginPath();
+        ctx.arc(gx + wobble, gy - wobble, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. Cute Illustrated Parks, Hills & Soft Borders
     const parks = [
-      { x: 1080, y: 180, rx: 320, ry: 110, col: isNight ? 'rgba(65,110,82,0.35)' : 'rgba(165, 206, 152, 0.42)', lbl: '🏔️ 북한산' },
-      { x: 1120, y: 765, rx: 95, ry: 55, col: isNight ? 'rgba(65,110,82,0.4)' : 'rgba(154, 199, 138, 0.48)', lbl: '🗼 남산' },
-      { x: 1620, y: 815, rx: 68, ry: 44, col: isNight ? 'rgba(65,110,82,0.4)' : 'rgba(154, 199, 138, 0.5)', lbl: '🌳 서울숲' },
-      { x: 2045, y: 970, rx: 85, ry: 52, col: isNight ? 'rgba(65,110,82,0.4)' : 'rgba(154, 199, 138, 0.48)', lbl: '🌲 올림픽공원' },
-      { x: 1010, y: 485, rx: 70, ry: 42, col: isNight ? 'rgba(180,150,110,0.2)' : 'rgba(225, 204, 168, 0.45)', lbl: '🏯 경복궁' }
+      { x: 1080, y: 180, rx: 320, ry: 110, col: isNight ? 'rgba(84,132,102,0.35)' : 'rgba(176, 226, 174, 0.52)', ring: 'rgba(125, 194, 132, 0.55)', lbl: '🏔️ 북한산 요정숲' },
+      { x: 1120, y: 765, rx: 98, ry: 58, col: isNight ? 'rgba(84,132,102,0.4)' : 'rgba(168, 220, 172, 0.58)', ring: 'rgba(120, 188, 128, 0.6)', lbl: '🗼 남산 구름언덕' },
+      { x: 1620, y: 815, rx: 72, ry: 46, col: isNight ? 'rgba(84,132,102,0.4)' : 'rgba(168, 224, 186, 0.60)', ring: 'rgba(116, 188, 142, 0.6)', lbl: '🌳 서울숲 카페마을' },
+      { x: 2045, y: 970, rx: 88, ry: 54, col: isNight ? 'rgba(84,132,102,0.4)' : 'rgba(255, 214, 228, 0.55)', ring: 'rgba(235, 155, 182, 0.55)', lbl: '🌸 올림픽공원' },
+      { x: 1010, y: 485, rx: 74, ry: 44, col: isNight ? 'rgba(195,160,115,0.22)' : 'rgba(255, 229, 178, 0.62)', ring: 'rgba(230, 185, 110, 0.55)', lbl: '🏯 경복궁·한옥마을' }
     ];
     parks.forEach(p => {
       ctx.fillStyle = p.col;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = isNight ? 'rgba(240,245,235,0.65)' : 'rgba(62,92,55,0.68)';
-      ctx.font = '800 18px "Noto Sans KR", sans-serif';
+      ctx.strokeStyle = p.ring;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = isNight ? 'rgba(245,242,255,0.78)' : 'rgba(78, 58, 66, 0.78)';
+      ctx.font = '800 17px "Noto Sans KR", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(p.lbl, p.x, p.y + 6);
     });
@@ -2033,39 +2062,93 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       ctx.restore();
     }
 
-    // 6. Stations Dots & Brand Pins
+    // 6. Stations Dots & Visible Cute Cafe Pins on the Subway Map
     const scale = state.cam.scale;
     const visibleStations = [];
+    const mapCafePins = [];
+    const CAT_COLORS = {
+      sb: { fill: '#169c5e', ring: '#ffffff', tag: '스벅' },
+      bb: { fill: '#1c88d8', ring: '#ffffff', tag: '블루' },
+      sp: { fill: '#9c5a2b', ring: '#fff8ef', tag: '로스터리' },
+      bk: { fill: '#e88b2c', ring: '#fffaf0', tag: '베이커리' },
+      hp: { fill: '#e6537b', ring: '#fff5f8', tag: '카페' }
+    };
+
     for (const s of STATIONS) {
       const sc = worldToScreen(s.x, s.y);
-      if (sc.x < -60 || sc.x > cw + 60 || sc.y < -60 || sc.y > ch + 60) continue;
+      if (sc.x < -80 || sc.x > cw + 80 || sc.y < -80 || sc.y > ch + 80) continue;
       visibleStations.push(s);
 
       const isTransfer = s.l.length > 1;
       const isDep = s.id === state.depStation;
-      const isHot = (CAFE_DB[s.id] || []).length >= 5;
-      const matchesBrand = stationMatchesFilter(s.id);
+      const stCafes = CAFE_DB[s.id] || [];
+      const matchingCafes = stCafes.filter(c => {
+        const okB = state.brand === 'ALL' || c[1] === state.brand;
+        const okN = !state.near100Only || getCafeDistM(c) <= 100;
+        return okB && okN;
+      });
+      const matchesBrand = matchingCafes.length > 0;
+      const isHot = stCafes.length >= 5;
 
-      const r = isDep ? 11 : (isTransfer ? 8.5 : 6.2);
+      const r = isDep ? 11.5 : (isTransfer ? 8.8 : 6.6);
       ctx.save();
-      ctx.globalAlpha = matchesBrand ? 1 : 0.25;
+      ctx.globalAlpha = matchesBrand ? 1 : 0.22;
       ctx.fillStyle = '#fff';
-      ctx.strokeStyle = isDep ? '#d95375' : (LINES[s.l[0]] ? LINES[s.l[0]].color : '#444');
-      ctx.lineWidth = isDep ? 4.5 : (isTransfer ? 3.5 : 2.5);
+      ctx.strokeStyle = isDep ? '#e6537b' : (LINES[s.l[0]] ? LINES[s.l[0]].color : '#444');
+      ctx.lineWidth = isDep ? 4.5 : (isTransfer ? 3.5 : 2.6);
       ctx.beginPath();
       ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Tiny hotplace coffee gem indicator when zoomed in
-      if (isHot && matchesBrand && scale >= 0.72) {
-        ctx.fillStyle = '#d95375';
+      // Cute heart/star gem on hot cafe stations
+      if (isHot && matchesBrand) {
+        const pulse = 1 + Math.sin(t * 4 + s.x * 0.02) * 0.12;
+        ctx.fillStyle = '#ff5e8a';
         ctx.beginPath();
-        ctx.arc(s.x + r + 3, s.y - r - 1, 3.6, 0, Math.PI * 2);
+        ctx.arc(s.x + r + 3, s.y - r - 1, 4.2 * pulse, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // Draw visible cute cafe cup/pin badges directly around stations!
+      // At overview zoom (scale < 0.78), show primary cafe pin for key/filtered stations;
+      // when zoomed in (scale >= 0.78), fan out up to 4 cafes per station so users visually see cafes on the map!
+      if (matchesBrand && matchingCafes.length > 0) {
+        const maxPins = scale >= 1.15 ? 4 : (scale >= 0.78 ? 2 : ((isHot || isDep || state.brand !== 'ALL' || state.near100Only) ? 1 : 0));
+        const shown = matchingCafes.slice(0, maxPins);
+        shown.forEach((c, idx) => {
+          const cat = c[1] || 'hp';
+          const cc = CAT_COLORS[cat] || CAT_COLORS.hp;
+          const angle = -Math.PI * 0.75 + idx * (Math.PI * 0.52);
+          const orbitR = (scale >= 0.9 ? 22 : 17) + (idx % 2) * 4;
+          const px = s.x + Math.cos(angle) * orbitR;
+          const py = s.y + Math.sin(angle) * orbitR;
+          const pinR = scale >= 0.95 ? 7.6 : 6.2;
+
+          // Mini connector line to station
+          ctx.strokeStyle = 'rgba(140, 95, 110, 0.35)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(px, py); ctx.stroke();
+
+          // Cute coffee cup circle pin
+          ctx.fillStyle = cc.fill;
+          ctx.strokeStyle = cc.ring;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(px, py, pinR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          // Tiny cup lid/dot highlight
+          ctx.fillStyle = 'rgba(255,255,255,0.85)';
+          ctx.beginPath(); ctx.arc(px - pinR * 0.25, py - pinR * 0.25, pinR * 0.28, 0, Math.PI * 2); ctx.fill();
+
+          mapCafePins.push({
+            wx: px, wy: py, r: pinR + 4,
+            stationId: s.id, cafeName: c[0], cat, tag: cc.tag
+          });
+        });
       }
       ctx.restore();
     }
+    window.__CMS_MAP_CAFE_PINS__ = mapCafePins;
 
     // 7. Roaming AI Explorer NPCs (Ghibli x 3D Pixar Medallions)
     if (scale >= 0.65) {
@@ -2182,6 +2265,37 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       ctx.fillStyle = s.id === state.depStation ? '#fff' : (isNight ? '#f8f5ef' : '#2c241e');
       ctx.textAlign = 'center';
       ctx.fillText(label, chosen.x + chosen.w/2, chosen.y + chosen.h/2 + 0.5);
+
+      // Show cute mini cafe name tag next to station when zoomed in or filtered
+      const stCafesPill = (CAFE_DB[s.id] || []).filter(c => {
+        const okB = state.brand === 'ALL' || c[1] === state.brand;
+        const okN = !state.near100Only || getCafeDistM(c) <= 100;
+        return okB && okN;
+      });
+      if (stCafesPill.length && (scale >= 1.08 || ((state.brand !== 'ALL' || state.near100Only) && scale >= 0.82))) {
+        const topC = stCafesPill[0][0].replace(/^스타벅스\s*/, '스벅 ').replace(/\s*(점|카페)$/, '');
+        const cText = stCafesPill.length > 1 ? `${topC} +${stCafesPill.length - 1}` : topC;
+        ctx.font = '700 9.5px "Noto Sans KR", sans-serif';
+        const ctw = ctx.measureText(cText).width;
+        const cbw = ctw + 8, cbh = 15;
+        const cbx = chosen.x + chosen.w/2 - cbw/2;
+        const cby = chosen.y + chosen.h + 3;
+        if (cby + cbh < safeBounds.botY) {
+          const cBox = { x: cbx, y: cby, w: cbw, h: cbh };
+          const hitCafe = placedBoxes.some(p => !(cBox.x + cBox.w + 2 < p.x || cBox.x > p.x + p.w + 2 || cBox.y + cBox.h + 2 < p.y || cBox.y > p.y + p.h + 2));
+          if (!hitCafe) {
+            placedBoxes.push(cBox);
+            ctx.fillStyle = isNight ? 'rgba(55, 42, 68, 0.92)' : 'rgba(255, 244, 248, 0.95)';
+            ctx.strokeStyle = 'rgba(217, 83, 117, 0.35)';
+            ctx.lineWidth = 1;
+            drawRoundRect(ctx, cbx, cby, cbw, cbh, 5);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = isNight ? '#ffd6e7' : '#8f2d4c';
+            ctx.fillText(cText, cbx + cbw/2, cby + cbh/2 + 0.5);
+          }
+        }
+        ctx.font = `800 ${fontSize}px "Noto Sans KR", sans-serif`;
+      }
     }
 
     // 10. Subtle Weather Particles
@@ -2271,6 +2385,19 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
           state.beans += 15;
           saveState(); updateHud();
           showToast(`👏 ${npc.name} 탐험가를 응원했습니다! (+15 ☕ 원두)`);
+          return;
+        }
+      }
+    }
+
+    // Check if user tapped a cute cafe pin on the map
+    const pins = window.__CMS_MAP_CAFE_PINS__ || [];
+    for (const p of pins) {
+      if (Math.hypot(w.x - p.wx, w.y - p.wy) <= (p.r + 6) / Math.max(0.75, state.cam.scale)) {
+        const st = STATION_MAP[p.stationId];
+        if (st) {
+          focusPoint(st.x, st.y, Math.max(state.cam.scale, 1.25));
+          openStationModal(p.stationId, p.cafeName);
           return;
         }
       }
