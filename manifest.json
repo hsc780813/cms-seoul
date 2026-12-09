@@ -1,0 +1,25 @@
+{
+  "name": "CMS [Coffee with Metro in Seoul]",
+  "short_name": "CMS 서울카페",
+  "description": "서울 지하철 15개 전 노선 297개 역 100m 초역세권 스타벅스·유명 카페 탐험 지도",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f1e4",
+  "theme_color": "#246a4d",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
