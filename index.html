@@ -14,9 +14,9 @@
 <meta property="og:url" content="https://hsc780813.github.io/cms-seoul/" />
 <meta property="og:title" content="CMS [Coffee with Metro in Seoul] ☕🚇" />
 <meta property="og:description" content="서울 전 노선 297개 역 100m 반경 1,900+ 유명 커피숍을 브랜드별 로고로 한눈에 보는 감성 지하철 카페 지도" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aa2'/%3E%3Cstop offset='1' stop-color='%23167a52'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='34' r='15' fill='%23fff8f2'/%3E%3Cpath d='M25 22c0-4 4-4 4-8m6 8c0-4 4-4 4-8' stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
-<link rel="manifest" href="./manifest.json" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="./icon-192.png?v=8" />
+<link rel="manifest" href="./manifest.json?v=8" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
@@ -139,11 +139,11 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   border: 1.4px solid rgba(255,255,255,0.92); box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 
-.map-controls { position: fixed; right: 10px; bottom: calc(202px + max(var(--safe-b), 16px)); z-index: 450; display: flex; flex-direction: column; gap: 7px; }
+.map-controls { position: fixed; right: 10px; bottom: calc(164px + var(--safe-b)); z-index: 450; display: flex; flex-direction: column; gap: 6px; }
 .mc-btn {
-  width: 40px; height: 40px; border-radius: 50%; background: var(--surface);
+  width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
   border: 1.5px solid rgba(255,255,255,0.96); box-shadow: var(--shadow-md);
-  font-size: 17px; font-weight: 900; color: var(--ink);
+  font-size: 16px; font-weight: 900; color: var(--ink);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   backdrop-filter: blur(16px); transition: transform 0.16s var(--spring);
 }
@@ -151,14 +151,14 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 .mc-btn.help-btn { background: linear-gradient(135deg, #fff3f7, #ffecf3); color: #c43662; }
 
 .brand-wm {
-  position: fixed; left: 12px; bottom: calc(190px + max(var(--safe-b), 16px)); z-index: 300;
-  pointer-events: none; font-size: 10.5px; font-weight: 800; color: rgba(88, 56, 72, 0.65);
-  text-shadow: 0 1px 2px rgba(255,255,255,0.92);
+  pointer-events: none; text-align: center;
+  font-size: 9.5px; font-weight: 800; color: rgba(88, 56, 72, 0.62);
+  text-shadow: 0 1px 2px rgba(255,255,255,0.95); line-height: 1.2; padding: 1px 0 0;
 }
 
 .bottom-dock {
-  position: fixed; left: 10px; right: 10px; bottom: calc(14px + max(var(--safe-b), 14px)); z-index: 600;
-  max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+  position: fixed; left: 8px; right: 8px; bottom: calc(6px + var(--safe-b)); z-index: 600;
+  max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; pointer-events: none;
 }
 .legend-bar {
   pointer-events: auto; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
@@ -184,7 +184,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
 .slim-bar { display: flex; align-items: center; gap: 6px; pointer-events: auto; width: 100%; }
 .dep-pill, .mission-pill {
-  height: 36px; border-radius: 999px; background: var(--surface);
+  height: 33px; border-radius: 999px; background: var(--surface);
   border: 1.5px solid rgba(255,255,255,0.96); box-shadow: var(--shadow-md);
   display: flex; align-items: center; gap: 6px; padding: 0 7px 0 11px;
   font-size: 11.5px; font-weight: 800; backdrop-filter: blur(16px);
@@ -201,7 +201,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 .mini-btn.close-rt { background: #362930; }
 
 .tab-bar {
-  pointer-events: auto; height: 64px; border-radius: 24px;
+  pointer-events: auto; height: 56px; border-radius: 20px;
   background: rgba(255, 253, 250, 0.97); border: 2px solid rgba(255, 232, 240, 0.96);
   box-shadow: 0 12px 32px rgba(72, 38, 56, 0.18), inset 0 1px 0 #fff;
   display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 4px;
@@ -452,8 +452,6 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     <button class="mc-btn help-btn" id="btnHowtoSide" type="button" title="게임 방법 안내">?</button>
   </div>
 
-  <div class="brand-wm">CMS · Coffee with Metro in Seoul · created by Nicolar_teslar369</div>
-
   <!-- Bottom Luxury Dock -->
   <div class="bottom-dock">
     <div class="legend-bar" id="legendBar">
@@ -537,6 +535,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         <span class="tab-lb">공유·QR</span>
       </button>
     </div>
+    <div class="brand-wm">CMS · Coffee with Metro in Seoul · created by Nicolar_teslar369</div>
   </div>
 </div>
 
@@ -682,7 +681,8 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   'use strict';
 
   const OFFICIAL_URL = 'https://hsc780813.github.io/cms-seoul/';
-  const VERIFIED_QR_B64 = "data:image/png;base64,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";
+  const DOWNLOAD_URL = 'https://hsc780813.github.io/cms-seoul/download.html';
+  const VERIFIED_QR_B64 = "data:image/png;base64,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";
   const LINES = {"1":{"name":"1호선","color":"#0052A4"},"2":{"name":"2호선","color":"#00A84D"},"3":{"name":"3호선","color":"#EF7C1C"},"4":{"name":"4호선","color":"#00A5DE"},"5":{"name":"5호선","color":"#996CAC"},"6":{"name":"6호선","color":"#CD7C2F"},"7":{"name":"7호선","color":"#747F00"},"8":{"name":"8호선","color":"#E6186C"},"9":{"name":"9호선","color":"#BDB092"},"KJ":{"name":"경의중앙","color":"#77C4A3"},"SB":{"name":"수인분당","color":"#F5A200"},"DX":{"name":"신분당","color":"#D4003B"},"AR":{"name":"공항철도","color":"#0090D2"},"UI":{"name":"우이신설","color":"#B0CE18"},"GC":{"name":"경춘선","color":"#0C8E72"}};
   const STATIONS = [{"id":"시청","x":930,"y":620,"lat":37.5657,"lng":126.9769,"z":"종로·안국","l":["1","2"]},{"id":"서울역","x":895,"y":725,"lat":37.5547,"lng":126.9707,"z":"여의도·용산","l":["1","4","KJ","AR"]},{"id":"종각","x":1015,"y":570,"lat":37.5702,"lng":126.9829,"z":"종로·안국","l":["1"]},{"id":"종로3가","x":1110,"y":565,"lat":37.5716,"lng":126.9918,"z":"종로·안국","l":["1","3","5"]},{"id":"종로5가","x":1205,"y":565,"lat":37.5709,"lng":127.0019,"z":"종로·안국","l":["1"]},{"id":"동대문","x":1285,"y":565,"lat":37.5714,"lng":127.0097,"z":"종로·안국","l":["1","4"]},{"id":"동묘앞","x":1365,"y":565,"lat":37.5732,"lng":127.0165,"z":"종로·안국","l":["1","6"]},{"id":"신설동","x":1435,"y":545,"lat":37.5753,"lng":127.0251,"z":"성수·건대","l":["1","2","UI"]},{"id":"제기동","x":1510,"y":520,"lat":37.5781,"lng":127.0349,"z":"성수·건대","l":["1"]},{"id":"청량리","x":1595,"y":500,"lat":37.5802,"lng":127.0468,"z":"성수·건대","l":["1","KJ","SB","GC"]},{"id":"회기","x":1660,"y":445,"lat":37.5895,"lng":127.0576,"z":"성수·건대","l":["1","KJ","GC"]},{"id":"외대앞","x":1685,"y":385,"lat":37.5961,"lng":127.0635,"z":"기타","l":["1"]},{"id":"신이문","x":1695,"y":330,"lat":37.6019,"lng":127.0673,"z":"기타","l":["1"]},{"id":"석계","x":1665,"y":275,"lat":37.6149,"lng":127.0659,"z":"기타","l":["1","6"]},{"id":"광운대","x":1625,"y":225,"lat":37.6236,"lng":127.0618,"z":"기타","l":["1","GC"]},{"id":"월계","x":1580,"y":185,"lat":37.6332,"lng":127.0588,"z":"기타","l":["1"]},{"id":"녹천","x":1550,"y":145,"lat":37.6448,"lng":127.0513,"z":"기타","l":["1"]},{"id":"창동","x":1525,"y":105,"lat":37.6532,"lng":127.0477,"z":"기타","l":["1","4"]},{"id":"방학","x":1510,"y":68,"lat":37.6675,"lng":127.0443,"z":"기타","l":["1"]},{"id":"도봉","x":1510,"y":38,"lat":37.6796,"lng":127.0456,"z":"기타","l":["1"]},{"id":"남영","x":865,"y":795,"lat":37.541,"lng":126.9713,"z":"여의도·용산","l":["1"]},{"id":"용산","x":830,"y":860,"lat":37.5299,"lng":126.9648,"z":"여의도·용산","l":["1","KJ"]},{"id":"노량진","x":755,"y":965,"lat":37.5136,"lng":126.9424,"z":"여의도·용산","l":["1","9"]},{"id":"대방","x":680,"y":995,"lat":37.5133,"lng":126.9264,"z":"여의도·용산","l":["1"]},{"id":"신길","x":615,"y":995,"lat":37.5171,"lng":126.9172,"z":"여의도·용산","l":["1","5"]},{"id":"영등포","x":550,"y":1020,"lat":37.5155,"lng":126.9076,"z":"여의도·용산","l":["1"]},{"id":"신도림","x":475,"y":1065,"lat":37.5088,"lng":126.8913,"z":"여의도·용산","l":["1","2"]},{"id":"구로","x":400,"y":1110,"lat":37.503,"lng":126.882,"z":"기타","l":["1"]},{"id":"가산디지털단지","x":400,"y":1225,"lat":37.4811,"lng":126.8825,"z":"기타","l":["1","7"]},{"id":"독산","x":400,"y":1300,"lat":37.4666,"lng":126.8892,"z":"기타","l":["1"]},{"id":"금천구청","x":400,"y":1370,"lat":37.4557,"lng":126.894,"z":"기타","l":["1"]},{"id":"구일","x":335,"y":1125,"lat":37.4967,"lng":126.8708,"z":"기타","l":["1"]},{"id":"개봉","x":270,"y":1140,"lat":37.4946,"lng":126.8587,"z":"기타","l":["1"]},{"id":"오류동","x":205,"y":1155,"lat":37.4945,"lng":126.8454,"z":"기타","l":["1"]},{"id":"온수","x":140,"y":1175,"lat":37.4922,"lng":126.8234,"z":"기타","l":["1","7"]},{"id":"을지로입구","x":1015,"y":635,"lat":37.566,"lng":126.9826,"z":"종로·안국","l":["2"]},{"id":"을지로3가","x":1110,"y":635,"lat":37.5663,"lng":126.991,"z":"종로·안국","l":["2","3"]},{"id":"을지로4가","x":1200,"y":635,"lat":37.5669,"lng":126.998,"z":"종로·안국","l":["2","5"]},{"id":"동대문역사문화공원","x":1285,"y":635,"lat":37.5651,"lng":127.0079,"z":"종로·안국","l":["2","4","5"]},{"id":"신당","x":1365,"y":645,"lat":37.5659,"lng":127.0178,"z":"성수·건대","l":["2","6"]},{"id":"상왕십리","x":1445,"y":655,"lat":37.5643,"lng":127.0293,"z":"성수·건대","l":["2"]},{"id":"왕십리","x":1525,"y":665,"lat":37.5615,"lng":127.0377,"z":"성수·건대","l":["2","5","KJ","SB"]},{"id":"한양대","x":1590,"y":705,"lat":37.5553,"lng":127.0436,"z":"성수·건대","l":["2"]},{"id":"뚝섬","x":1640,"y":765,"lat":37.5472,"lng":127.0474,"z":"성수·건대","l":["2"]},{"id":"성수","x":1715,"y":790,"lat":37.5446,"lng":127.056,"z":"성수·건대","l":["2"]},{"id":"건대입구","x":1800,"y":815,"lat":37.5404,"lng":127.0692,"z":"성수·건대","l":["2","7"]},{"id":"구의","x":1885,"y":835,"lat":37.5371,"lng":127.0859,"z":"성수·건대","l":["2"]},{"id":"강변","x":1935,"y":895,"lat":37.5351,"lng":127.0947,"z":"잠실·송파","l":["2"]},{"id":"잠실나루","x":1915,"y":975,"lat":37.5207,"lng":127.1038,"z":"잠실·송파","l":["2"]},{"id":"잠실","x":1855,"y":1040,"lat":37.5133,"lng":127.1001,"z":"잠실·송파","l":["2","8"]},{"id":"잠실새내","x":1765,"y":1055,"lat":37.5117,"lng":127.0862,"z":"잠실·송파","l":["2"]},{"id":"종합운동장","x":1680,"y":1065,"lat":37.5109,"lng":127.0736,"z":"잠실·송파","l":["2","9"]},{"id":"삼성","x":1585,"y":1085,"lat":37.5088,"lng":127.0631,"z":"강남·청담","l":["2"]},{"id":"선릉","x":1495,"y":1110,"lat":37.5045,"lng":127.0489,"z":"강남·청담","l":["2","SB"]},{"id":"역삼","x":1405,"y":1135,"lat":37.5006,"lng":127.0365,"z":"강남·청담","l":["2"]},{"id":"강남","x":1315,"y":1155,"lat":37.4979,"lng":127.0276,"z":"강남·청담","l":["2","DX"]},{"id":"교대","x":1220,"y":1170,"lat":37.4934,"lng":127.0141,"z":"강남·청담","l":["2","3"]},{"id":"서초","x":1135,"y":1185,"lat":37.4919,"lng":127.0079,"z":"강남·청담","l":["2"]},{"id":"방배","x":1050,"y":1205,"lat":37.4814,"lng":126.9976,"z":"강남·청담","l":["2"]},{"id":"사당","x":965,"y":1235,"lat":37.4765,"lng":126.9816,"z":"강남·청담","l":["2","4"]},{"id":"낙성대","x":880,"y":1245,"lat":37.477,"lng":126.9636,"z":"기타","l":["2"]},{"id":"서울대입구","x":795,"y":1245,"lat":37.4812,"lng":126.9527,"z":"기타","l":["2"]},{"id":"봉천","x":720,"y":1235,"lat":37.4824,"lng":126.9419,"z":"기타","l":["2"]},{"id":"신림","x":645,"y":1215,"lat":37.4842,"lng":126.9297,"z":"기타","l":["2"]},{"id":"신대방","x":575,"y":1190,"lat":37.4875,"lng":126.9132,"z":"기타","l":["2"]},{"id":"구로디지털단지","x":510,"y":1160,"lat":37.4853,"lng":126.9015,"z":"기타","l":["2"]},{"id":"대림","x":475,"y":1115,"lat":37.493,"lng":126.8958,"z":"기타","l":["2","7"]},{"id":"문래","x":475,"y":995,"lat":37.5179,"lng":126.8948,"z":"여의도·용산","l":["2"]},{"id":"영등포구청","x":475,"y":930,"lat":37.5249,"lng":126.896,"z":"여의도·용산","l":["2","5"]},{"id":"당산","x":515,"y":855,"lat":37.5344,"lng":126.9023,"z":"여의도·용산","l":["2","9"]},{"id":"합정","x":570,"y":745,"lat":37.5495,"lng":126.9137,"z":"홍대·연남","l":["2","6"]},{"id":"홍대입구","x":625,"y":675,"lat":37.5572,"lng":126.9245,"z":"홍대·연남","l":["2","KJ","AR"]},{"id":"신촌","x":700,"y":645,"lat":37.5551,"lng":126.9369,"z":"홍대·연남","l":["2"]},{"id":"이대","x":765,"y":635,"lat":37.5567,"lng":126.946,"z":"홍대·연남","l":["2"]},{"id":"아현","x":825,"y":625,"lat":37.5573,"lng":126.9562,"z":"홍대·연남","l":["2"]},{"id":"충정로","x":875,"y":620,"lat":37.5599,"lng":126.9637,"z":"종로·안국","l":["2","5"]},{"id":"용답","x":1630,"y":695,"lat":37.5619,"lng":127.0508,"z":"성수·건대","l":["2"]},{"id":"신답","x":1560,"y":615,"lat":37.57,"lng":127.0465,"z":"성수·건대","l":["2"]},{"id":"용두","x":1495,"y":575,"lat":37.574,"lng":127.0381,"z":"성수·건대","l":["2"]},{"id":"도림천","x":415,"y":1055,"lat":37.5143,"lng":126.8827,"z":"기타","l":["2"]},{"id":"양천구청","x":355,"y":1025,"lat":37.5124,"lng":126.8658,"z":"기타","l":["2"]},{"id":"신정네거리","x":300,"y":995,"lat":37.5201,"lng":126.8529,"z":"기타","l":["2"]},{"id":"까치산","x":245,"y":950,"lat":37.5318,"lng":126.8467,"z":"기타","l":["2","5"]},{"id":"구파발","x":665,"y":225,"lat":37.6368,"lng":126.9188,"z":"기타","l":["3"]},{"id":"연신내","x":715,"y":295,"lat":37.619,"lng":126.921,"z":"기타","l":["3","6"]},{"id":"불광","x":765,"y":345,"lat":37.6105,"lng":126.9298,"z":"기타","l":["3","6"]},{"id":"녹번","x":815,"y":395,"lat":37.6009,"lng":126.9358,"z":"기타","l":["3"]},{"id":"홍제","x":855,"y":445,"lat":37.5891,"lng":126.9437,"z":"기타","l":["3"]},{"id":"무악재","x":895,"y":480,"lat":37.5823,"lng":126.9503,"z":"기타","l":["3"]},{"id":"독립문","x":930,"y":515,"lat":37.5746,"lng":126.9577,"z":"종로·안국","l":["3"]},{"id":"경복궁","x":975,"y":505,"lat":37.5758,"lng":126.9736,"z":"종로·안국","l":["3"]},{"id":"안국","x":1075,"y":500,"lat":37.5765,"lng":126.9854,"z":"종로·안국","l":["3"]},{"id":"충무로","x":1155,"y":695,"lat":37.5612,"lng":126.9943,"z":"종로·안국","l":["3","4"]},{"id":"동대입구","x":1225,"y":745,"lat":37.5591,"lng":127.0056,"z":"종로·안국","l":["3"]},{"id":"약수","x":1290,"y":795,"lat":37.5543,"lng":127.0107,"z":"성수·건대","l":["3","6"]},{"id":"금호","x":1320,"y":850,"lat":37.548,"lng":127.0159,"z":"성수·건대","l":["3"]},{"id":"옥수","x":1350,"y":900,"lat":37.5404,"lng":127.0179,"z":"성수·건대","l":["3","KJ"]},{"id":"압구정","x":1375,"y":985,"lat":37.5271,"lng":127.0285,"z":"강남·청담","l":["3"]},{"id":"신사","x":1315,"y":1025,"lat":37.5163,"lng":127.0201,"z":"강남·청담","l":["3","DX"]},{"id":"잠원","x":1255,"y":1060,"lat":37.5128,"lng":127.0112,"z":"강남·청담","l":["3"]},{"id":"고속터미널","x":1190,"y":1095,"lat":37.5049,"lng":127.0049,"z":"강남·청담","l":["3","7","9"]},{"id":"남부터미널","x":1245,"y":1235,"lat":37.485,"lng":127.0161,"z":"강남·청담","l":["3"]},{"id":"양재","x":1335,"y":1265,"lat":37.4841,"lng":127.0341,"z":"강남·청담","l":["3","DX"]},{"id":"매봉","x":1420,"y":1270,"lat":37.4869,"lng":127.0468,"z":"강남·청담","l":["3"]},{"id":"도곡","x":1495,"y":1265,"lat":37.4909,"lng":127.0555,"z":"강남·청담","l":["3","SB"]},{"id":"대치","x":1575,"y":1255,"lat":37.4946,"lng":127.0636,"z":"강남·청담","l":["3"]},{"id":"학여울","x":1650,"y":1245,"lat":37.4967,"lng":127.0706,"z":"강남·청담","l":["3"]},{"id":"대청","x":1720,"y":1265,"lat":37.4935,"lng":127.0795,"z":"강남·청담","l":["3"]},{"id":"일원","x":1790,"y":1285,"lat":37.4837,"lng":127.0844,"z":"잠실·송파","l":["3"]},{"id":"수서","x":1860,"y":1300,"lat":37.4874,"lng":127.1014,"z":"잠실·송파","l":["3","SB"]},{"id":"가락시장","x":1925,"y":1225,"lat":37.4925,"lng":127.1182,"z":"잠실·송파","l":["3","8"]},{"id":"경찰병원","x":1985,"y":1215,"lat":37.4959,"lng":127.1245,"z":"잠실·송파","l":["3"]},{"id":"오금","x":2040,"y":1185,"lat":37.5022,"lng":127.1281,"z":"잠실·송파","l":["3","5"]},{"id":"당고개","x":1745,"y":85,"lat":37.6703,"lng":127.0791,"z":"기타","l":["4"]},{"id":"상계","x":1675,"y":105,"lat":37.6609,"lng":127.0736,"z":"기타","l":["4"]},{"id":"노원","x":1605,"y":125,"lat":37.6551,"lng":127.0614,"z":"기타","l":["4","7"]},{"id":"쌍문","x":1460,"y":165,"lat":37.6486,"lng":127.0347,"z":"기타","l":["4"]},{"id":"수유","x":1410,"y":225,"lat":37.6381,"lng":127.0257,"z":"기타","l":["4"]},{"id":"미아","x":1375,"y":285,"lat":37.6267,"lng":127.026,"z":"기타","l":["4"]},{"id":"미아사거리","x":1345,"y":345,"lat":37.6133,"lng":127.0301,"z":"기타","l":["4"]},{"id":"길음","x":1315,"y":400,"lat":37.6034,"lng":127.0251,"z":"기타","l":["4"]},{"id":"성신여대입구","x":1285,"y":450,"lat":37.5926,"lng":127.0164,"z":"종로·안국","l":["4","UI"]},{"id":"한성대입구","x":1255,"y":490,"lat":37.5885,"lng":127.0062,"z":"종로·안국","l":["4"]},{"id":"혜화","x":1220,"y":520,"lat":37.5821,"lng":127.0019,"z":"종로·안국","l":["4"]},{"id":"명동","x":1070,"y":695,"lat":37.561,"lng":126.9863,"z":"종로·안국","l":["4"]},{"id":"회현","x":980,"y":710,"lat":37.5585,"lng":126.9782,"z":"종로·안국","l":["4"]},{"id":"숙대입구","x":930,"y":785,"lat":37.5446,"lng":126.9721,"z":"여의도·용산","l":["4"]},{"id":"삼각지","x":930,"y":845,"lat":37.5348,"lng":126.9731,"z":"여의도·용산","l":["4","6"]},{"id":"신용산","x":895,"y":890,"lat":37.5292,"lng":126.9679,"z":"여의도·용산","l":["4"]},{"id":"이촌","x":945,"y":955,"lat":37.5223,"lng":126.9743,"z":"여의도·용산","l":["4","KJ"]},{"id":"동작","x":965,"y":1055,"lat":37.5029,"lng":126.9793,"z":"여의도·용산","l":["4","9"]},{"id":"총신대입구(이수)","x":965,"y":1145,"lat":37.4863,"lng":126.982,"z":"강남·청담","l":["4","7"]},{"id":"남태령","x":965,"y":1320,"lat":37.4639,"lng":126.9891,"z":"기타","l":["4"]},{"id":"방화","x":105,"y":640,"lat":37.5774,"lng":126.8127,"z":"기타","l":["5"]},{"id":"개화산","x":130,"y":690,"lat":37.5724,"lng":126.8062,"z":"기타","l":["5"]},{"id":"김포공항","x":160,"y":745,"lat":37.5624,"lng":126.8011,"z":"기타","l":["5","9","AR"]},{"id":"송정","x":190,"y":800,"lat":37.5612,"lng":126.812,"z":"기타","l":["5"]},{"id":"마곡","x":230,"y":835,"lat":37.5602,"lng":126.8254,"z":"기타","l":["5"]},{"id":"발산","x":275,"y":865,"lat":37.5586,"lng":126.8377,"z":"기타","l":["5"]},{"id":"우장산","x":275,"y":905,"lat":37.5488,"lng":126.8363,"z":"기타","l":["5"]},{"id":"화곡","x":245,"y":915,"lat":37.5415,"lng":126.8405,"z":"기타","l":["5"]},{"id":"신정","x":320,"y":950,"lat":37.525,"lng":126.8562,"z":"기타","l":["5"]},{"id":"목동","x":375,"y":950,"lat":37.5261,"lng":126.8649,"z":"여의도·용산","l":["5"]},{"id":"오목교","x":425,"y":945,"lat":37.5245,"lng":126.8752,"z":"여의도·용산","l":["5"]},{"id":"양평","x":445,"y":910,"lat":37.5256,"lng":126.8858,"z":"여의도·용산","l":["5"]},{"id":"영등포시장","x":535,"y":940,"lat":37.5227,"lng":126.9051,"z":"여의도·용산","l":["5"]},{"id":"여의도","x":650,"y":920,"lat":37.5216,"lng":126.9242,"z":"여의도·용산","l":["5","9"]},{"id":"여의나루","x":715,"y":875,"lat":37.5271,"lng":126.9329,"z":"여의도·용산","l":["5"]},{"id":"마포","x":740,"y":800,"lat":37.5396,"lng":126.9459,"z":"홍대·연남","l":["5"]},{"id":"공덕","x":770,"y":745,"lat":37.544,"lng":126.9516,"z":"홍대·연남","l":["5","6","KJ","AR"]},{"id":"애오개","x":825,"y":685,"lat":37.5537,"lng":126.9568,"z":"홍대·연남","l":["5"]},{"id":"서대문","x":905,"y":575,"lat":37.5658,"lng":126.9667,"z":"종로·안국","l":["5"]},{"id":"광화문","x":975,"y":565,"lat":37.571,"lng":126.9769,"z":"종로·안국","l":["5"]},{"id":"청구","x":1335,"y":725,"lat":37.5602,"lng":127.0138,"z":"성수·건대","l":["5","6"]},{"id":"신금호","x":1415,"y":720,"lat":37.5545,"lng":127.0208,"z":"성수·건대","l":["5"]},{"id":"행당","x":1475,"y":700,"lat":37.5573,"lng":127.0295,"z":"성수·건대","l":["5"]},{"id":"마장","x":1605,"y":635,"lat":37.5661,"lng":127.043,"z":"성수·건대","l":["5"]},{"id":"답십리","x":1685,"y":625,"lat":37.5667,"lng":127.0527,"z":"성수·건대","l":["5"]},{"id":"장한평","x":1765,"y":630,"lat":37.5614,"lng":127.0646,"z":"성수·건대","l":["5"]},{"id":"군자","x":1845,"y":650,"lat":37.5571,"lng":127.0795,"z":"성수·건대","l":["5","7"]},{"id":"아차산","x":1915,"y":685,"lat":37.5517,"lng":127.0898,"z":"성수·건대","l":["5"]},{"id":"광나루","x":1980,"y":735,"lat":37.5453,"lng":127.1036,"z":"성수·건대","l":["5"]},{"id":"천호","x":2045,"y":815,"lat":37.5384,"lng":127.1236,"z":"잠실·송파","l":["5","8"]},{"id":"강동","x":2105,"y":845,"lat":37.5358,"lng":127.1322,"z":"잠실·송파","l":["5"]},{"id":"길동","x":2145,"y":800,"lat":37.5378,"lng":127.14,"z":"잠실·송파","l":["5"]},{"id":"굽은다리","x":2165,"y":750,"lat":37.5455,"lng":127.1429,"z":"잠실·송파","l":["5"]},{"id":"명일","x":2175,"y":695,"lat":37.5513,"lng":127.144,"z":"잠실·송파","l":["5"]},{"id":"고덕","x":2180,"y":645,"lat":37.555,"lng":127.1542,"z":"잠실·송파","l":["5"]},{"id":"상일동","x":2180,"y":595,"lat":37.5567,"lng":127.1664,"z":"잠실·송파","l":["5"]},{"id":"둔촌동","x":2095,"y":920,"lat":37.5278,"lng":127.1362,"z":"잠실·송파","l":["5"]},{"id":"올림픽공원","x":2065,"y":995,"lat":37.5161,"lng":127.1308,"z":"잠실·송파","l":["5","9"]},{"id":"방이","x":2055,"y":1085,"lat":37.5089,"lng":127.1261,"z":"잠실·송파","l":["5"]},{"id":"개롱","x":2095,"y":1235,"lat":37.4981,"lng":127.1348,"z":"잠실·송파","l":["5"]},{"id":"거여","x":2130,"y":1290,"lat":37.4931,"lng":127.1441,"z":"잠실·송파","l":["5"]},{"id":"마천","x":2165,"y":1345,"lat":37.4949,"lng":127.1528,"z":"잠실·송파","l":["5"]},{"id":"응암","x":645,"y":385,"lat":37.5986,"lng":126.9156,"z":"기타","l":["6"]},{"id":"역촌","x":665,"y":340,"lat":37.606,"lng":126.9227,"z":"기타","l":["6"]},{"id":"독바위","x":765,"y":290,"lat":37.6185,"lng":126.933,"z":"기타","l":["6"]},{"id":"새절","x":590,"y":440,"lat":37.5911,"lng":126.9136,"z":"기타","l":["6"]},{"id":"증산","x":545,"y":495,"lat":37.5839,"lng":126.9096,"z":"기타","l":["6"]},{"id":"디지털미디어시티","x":495,"y":555,"lat":37.5766,"lng":126.9009,"z":"홍대·연남","l":["6","KJ","AR"]},{"id":"월드컵경기장","x":470,"y":625,"lat":37.5695,"lng":126.8992,"z":"홍대·연남","l":["6"]},{"id":"마포구청","x":485,"y":685,"lat":37.5635,"lng":126.9033,"z":"홍대·연남","l":["6"]},{"id":"망원","x":525,"y":725,"lat":37.5561,"lng":126.9101,"z":"홍대·연남","l":["6"]},{"id":"상수","x":625,"y":760,"lat":37.5477,"lng":126.9229,"z":"홍대·연남","l":["6"]},{"id":"광흥창","x":675,"y":765,"lat":37.5475,"lng":126.932,"z":"홍대·연남","l":["6"]},{"id":"대흥","x":720,"y":755,"lat":37.5478,"lng":126.9421,"z":"홍대·연남","l":["6"]},{"id":"효창공원앞","x":830,"y":785,"lat":37.5393,"lng":126.9613,"z":"여의도·용산","l":["6","KJ"]},{"id":"녹사평","x":1015,"y":855,"lat":37.5346,"lng":126.9866,"z":"여의도·용산","l":["6"]},{"id":"이태원","x":1085,"y":855,"lat":37.5345,"lng":126.9946,"z":"여의도·용산","l":["6"]},{"id":"한강진","x":1160,"y":845,"lat":37.5396,"lng":127.0017,"z":"여의도·용산","l":["6"]},{"id":"버티고개","x":1230,"y":825,"lat":37.548,"lng":127.0071,"z":"성수·건대","l":["6"]},{"id":"창신","x":1365,"y":505,"lat":37.5797,"lng":127.0153,"z":"종로·안국","l":["6"]},{"id":"보문","x":1395,"y":455,"lat":37.5853,"lng":127.0194,"z":"종로·안국","l":["6","UI"]},{"id":"안암","x":1455,"y":425,"lat":37.5863,"lng":127.0291,"z":"종로·안국","l":["6"]},{"id":"고려대","x":1515,"y":395,"lat":37.5905,"lng":127.0363,"z":"기타","l":["6"]},{"id":"월곡","x":1570,"y":360,"lat":37.6019,"lng":127.0415,"z":"기타","l":["6"]},{"id":"상월곡","x":1605,"y":325,"lat":37.6064,"lng":127.0485,"z":"기타","l":["6"]},{"id":"돌곶이","x":1635,"y":295,"lat":37.6105,"lng":127.0564,"z":"기타","l":["6"]},{"id":"태릉입구","x":1735,"y":275,"lat":37.6179,"lng":127.0751,"z":"기타","l":["6","7"]},{"id":"화랑대","x":1810,"y":275,"lat":37.6201,"lng":127.0847,"z":"기타","l":["6"]},{"id":"봉화산","x":1885,"y":290,"lat":37.6173,"lng":127.0914,"z":"기타","l":["6"]},{"id":"신내","x":1955,"y":305,"lat":37.6129,"lng":127.1032,"z":"기타","l":["6","GC"]},{"id":"도봉산","x":1555,"y":25,"lat":37.6893,"lng":127.0462,"z":"기타","l":["1","7"]},{"id":"수락산","x":1625,"y":50,"lat":37.6778,"lng":127.0553,"z":"기타","l":["7"]},{"id":"마들","x":1615,"y":88,"lat":37.6649,"lng":127.0577,"z":"기타","l":["7"]},{"id":"중계","x":1650,"y":175,"lat":37.6446,"lng":127.0643,"z":"기타","l":["7"]},{"id":"하계","x":1690,"y":215,"lat":37.6364,"lng":127.0679,"z":"기타","l":["7"]},{"id":"공릉","x":1720,"y":245,"lat":37.6257,"lng":127.0729,"z":"기타","l":["7"]},{"id":"먹골","x":1765,"y":330,"lat":37.6106,"lng":127.0777,"z":"기타","l":["7"]},{"id":"중화","x":1785,"y":385,"lat":37.6025,"lng":127.0793,"z":"기타","l":["7"]},{"id":"상봉","x":1805,"y":440,"lat":37.5964,"lng":127.0853,"z":"기타","l":["7","KJ","GC"]},{"id":"면목","x":1825,"y":500,"lat":37.5886,"lng":127.0875,"z":"기타","l":["7"]},{"id":"사가정","x":1840,"y":550,"lat":37.5809,"lng":127.0885,"z":"기타","l":["7"]},{"id":"용마산","x":1850,"y":595,"lat":37.5736,"lng":127.0867,"z":"성수·건대","l":["7"]},{"id":"중곡","x":1855,"y":625,"lat":37.5659,"lng":127.0843,"z":"성수·건대","l":["7"]},{"id":"어린이대공원","x":1825,"y":735,"lat":37.548,"lng":127.0746,"z":"성수·건대","l":["7"]},{"id":"뚝섬유원지","x":1745,"y":895,"lat":37.5315,"lng":127.0667,"z":"성수·건대","l":["7"]},{"id":"청담","x":1615,"y":975,"lat":37.5194,"lng":127.0533,"z":"강남·청담","l":["7"]},{"id":"강남구청","x":1525,"y":1005,"lat":37.5172,"lng":127.0413,"z":"강남·청담","l":["7","SB"]},{"id":"학동","x":1445,"y":1030,"lat":37.5142,"lng":127.0317,"z":"강남·청담","l":["7"]},{"id":"논현","x":1365,"y":1055,"lat":37.5111,"lng":127.0214,"z":"강남·청담","l":["7","DX"]},{"id":"반포","x":1275,"y":1075,"lat":37.5082,"lng":127.0115,"z":"강남·청담","l":["7"]},{"id":"내방","x":1075,"y":1135,"lat":37.4876,"lng":126.9935,"z":"강남·청담","l":["7"]},{"id":"남성","x":885,"y":1150,"lat":37.4846,"lng":126.9711,"z":"기타","l":["7"]},{"id":"숭실대입구","x":815,"y":1140,"lat":37.496,"lng":126.9537,"z":"기타","l":["7"]},{"id":"상도","x":755,"y":1110,"lat":37.5028,"lng":126.9477,"z":"기타","l":["7"]},{"id":"장승배기","x":705,"y":1085,"lat":37.5049,"lng":126.9392,"z":"기타","l":["7"]},{"id":"신대방삼거리","x":645,"y":1095,"lat":37.4997,"lng":126.9281,"z":"기타","l":["7"]},{"id":"보라매","x":585,"y":1105,"lat":37.5,"lng":126.9203,"z":"기타","l":["7"]},{"id":"신풍","x":530,"y":1110,"lat":37.5001,"lng":126.9099,"z":"기타","l":["7"]},{"id":"남구로","x":435,"y":1165,"lat":37.4861,"lng":126.8872,"z":"기타","l":["7"]},{"id":"철산","x":325,"y":1225,"lat":37.4761,"lng":126.8683,"z":"기타","l":["7"]},{"id":"천왕","x":215,"y":1205,"lat":37.4866,"lng":126.8387,"z":"기타","l":["7"]},{"id":"암사","x":2065,"y":750,"lat":37.5502,"lng":127.1275,"z":"잠실·송파","l":["8"]},{"id":"강동구청","x":2010,"y":885,"lat":37.5303,"lng":127.1205,"z":"잠실·송파","l":["8"]},{"id":"몽촌토성","x":1965,"y":955,"lat":37.5174,"lng":127.1124,"z":"잠실·송파","l":["8"]},{"id":"석촌","x":1910,"y":1095,"lat":37.5054,"lng":127.107,"z":"잠실·송파","l":["8","9"]},{"id":"송파","x":1920,"y":1160,"lat":37.4997,"lng":127.1122,"z":"잠실·송파","l":["8"]},{"id":"문정","x":1955,"y":1295,"lat":37.4859,"lng":127.1225,"z":"잠실·송파","l":["8"]},{"id":"장지","x":1975,"y":1360,"lat":37.4787,"lng":127.1262,"z":"잠실·송파","l":["8"]},{"id":"복정","x":1995,"y":1425,"lat":37.4707,"lng":127.1267,"z":"잠실·송파","l":["8","SB"]},{"id":"개화","x":110,"y":585,"lat":37.5786,"lng":126.7982,"z":"기타","l":["9"]},{"id":"공항시장","x":195,"y":725,"lat":37.5637,"lng":126.8107,"z":"기타","l":["9"]},{"id":"신방화","x":230,"y":710,"lat":37.5675,"lng":126.8172,"z":"기타","l":["9"]},{"id":"마곡나루","x":270,"y":710,"lat":37.5673,"lng":126.8295,"z":"기타","l":["9","AR"]},{"id":"양천향교","x":320,"y":735,"lat":37.5684,"lng":126.8413,"z":"기타","l":["9"]},{"id":"가양","x":365,"y":765,"lat":37.5614,"lng":126.8544,"z":"기타","l":["9"]},{"id":"증미","x":405,"y":790,"lat":37.5574,"lng":126.8606,"z":"기타","l":["9"]},{"id":"등촌","x":440,"y":815,"lat":37.5506,"lng":126.8657,"z":"기타","l":["9"]},{"id":"염창","x":475,"y":835,"lat":37.5469,"lng":126.8749,"z":"여의도·용산","l":["9"]},{"id":"신목동","x":495,"y":850,"lat":37.5438,"lng":126.8831,"z":"여의도·용산","l":["9"]},{"id":"선유도","x":510,"y":820,"lat":37.538,"lng":126.8933,"z":"여의도·용산","l":["9"]},{"id":"국회의사당","x":590,"y":885,"lat":37.5281,"lng":126.9178,"z":"여의도·용산","l":["9"]},{"id":"샛강","x":695,"y":955,"lat":37.5173,"lng":126.9284,"z":"여의도·용산","l":["9"]},{"id":"노들","x":820,"y":1005,"lat":37.5129,"lng":126.9532,"z":"여의도·용산","l":["9"]},{"id":"흑석","x":890,"y":1035,"lat":37.5088,"lng":126.9637,"z":"여의도·용산","l":["9"]},{"id":"구반포","x":1045,"y":1065,"lat":37.5014,"lng":126.9874,"z":"강남·청담","l":["9"]},{"id":"신반포","x":1115,"y":1080,"lat":37.5034,"lng":126.9959,"z":"강남·청담","l":["9"]},{"id":"사평","x":1250,"y":1115,"lat":37.5042,"lng":127.0153,"z":"강남·청담","l":["9"]},{"id":"신논현","x":1315,"y":1105,"lat":37.5046,"lng":127.0251,"z":"강남·청담","l":["9","DX"]},{"id":"언주","x":1395,"y":1090,"lat":37.5073,"lng":127.0339,"z":"강남·청담","l":["9"]},{"id":"선정릉","x":1475,"y":1065,"lat":37.5103,"lng":127.0439,"z":"강남·청담","l":["9","SB"]},{"id":"삼성중앙","x":1555,"y":1045,"lat":37.513,"lng":127.0533,"z":"강남·청담","l":["9"]},{"id":"봉은사","x":1625,"y":1035,"lat":37.5142,"lng":127.0602,"z":"강남·청담","l":["9"]},{"id":"삼전","x":1745,"y":1105,"lat":37.5048,"lng":127.0882,"z":"잠실·송파","l":["9"]},{"id":"석촌고분","x":1825,"y":1105,"lat":37.5032,"lng":127.0972,"z":"잠실·송파","l":["9"]},{"id":"송파나루","x":1975,"y":1075,"lat":37.5101,"lng":127.113,"z":"잠실·송파","l":["9"]},{"id":"한성백제","x":2025,"y":1035,"lat":37.5169,"lng":127.1165,"z":"잠실·송파","l":["9"]},{"id":"둔촌오륜","x":2110,"y":985,"lat":37.518,"lng":127.1402,"z":"잠실·송파","l":["9"]},{"id":"중앙보훈병원","x":2160,"y":970,"lat":37.5296,"lng":127.1428,"z":"잠실·송파","l":["9"]},{"id":"수색","x":435,"y":515,"lat":37.5809,"lng":126.8955,"z":"홍대·연남","l":["KJ"]},{"id":"가좌","x":555,"y":610,"lat":37.5685,"lng":126.9155,"z":"홍대·연남","l":["KJ"]},{"id":"신촌(경의)","x":695,"y":585,"lat":37.5598,"lng":126.9423,"z":"홍대·연남","l":["KJ"]},{"id":"서강대","x":695,"y":695,"lat":37.552,"lng":126.9355,"z":"홍대·연남","l":["KJ"]},{"id":"서빙고","x":1055,"y":955,"lat":37.5196,"lng":126.9895,"z":"여의도·용산","l":["KJ"]},{"id":"한남","x":1185,"y":935,"lat":37.5294,"lng":127.0092,"z":"여의도·용산","l":["KJ"]},{"id":"응봉","x":1455,"y":795,"lat":37.5499,"lng":127.0345,"z":"성수·건대","l":["KJ"]},{"id":"중랑","x":1735,"y":445,"lat":37.5949,"lng":127.0761,"z":"기타","l":["KJ","GC"]},{"id":"망우","x":1885,"y":440,"lat":37.5996,"lng":127.0919,"z":"기타","l":["KJ","GC"]},{"id":"양원","x":1965,"y":430,"lat":37.6066,"lng":127.1079,"z":"기타","l":["KJ"]},{"id":"서울숲","x":1595,"y":790,"lat":37.5436,"lng":127.0447,"z":"성수·건대","l":["SB"]},{"id":"압구정로데오","x":1510,"y":925,"lat":37.5274,"lng":127.0405,"z":"강남·청담","l":["SB"]},{"id":"한티","x":1500,"y":1185,"lat":37.4962,"lng":127.0529,"z":"강남·청담","l":["SB"]},{"id":"구룡","x":1565,"y":1300,"lat":37.4868,"lng":127.0589,"z":"강남·청담","l":["SB"]},{"id":"개포동","x":1640,"y":1320,"lat":37.4891,"lng":127.0661,"z":"강남·청담","l":["SB"]},{"id":"대모산입구","x":1720,"y":1330,"lat":37.4914,"lng":127.0727,"z":"강남·청담","l":["SB"]},{"id":"양재시민의숲","x":1345,"y":1345,"lat":37.47,"lng":127.0384,"z":"강남·청담","l":["DX"]},{"id":"청계산입구","x":1365,"y":1425,"lat":37.4472,"lng":127.0557,"z":"강남·청담","l":["DX"]},{"id":"북한산우이","x":1280,"y":110,"lat":37.663,"lng":127.0127,"z":"기타","l":["UI"]},{"id":"솔밭공원","x":1295,"y":165,"lat":37.656,"lng":127.0133,"z":"기타","l":["UI"]},{"id":"4.19민주묘지","x":1310,"y":220,"lat":37.6495,"lng":127.0137,"z":"기타","l":["UI"]},{"id":"가오리","x":1320,"y":270,"lat":37.6417,"lng":127.0168,"z":"기타","l":["UI"]},{"id":"화계","x":1325,"y":315,"lat":37.6341,"lng":127.0175,"z":"기타","l":["UI"]},{"id":"삼양","x":1310,"y":360,"lat":37.627,"lng":127.0181,"z":"기타","l":["UI"]},{"id":"정릉","x":1255,"y":405,"lat":37.6027,"lng":127.0135,"z":"기타","l":["UI"]},{"id":"북한산보국문","x":1205,"y":365,"lat":37.6121,"lng":127.0082,"z":"기타","l":["UI"]}];
   const LINE_PATHS = {"1":["도봉산","도봉","방학","창동","녹천","월계","광운대","석계","신이문","외대앞","회기","청량리","제기동","신설동","동묘앞","동대문","종로5가","종로3가","종각","시청","서울역","남영","용산","노량진","대방","신길","영등포","신도림","구로","가산디지털단지","독산","금천구청"],"1b":["구로","구일","개봉","오류동","온수"],"2":["시청","을지로입구","을지로3가","을지로4가","동대문역사문화공원","신당","상왕십리","왕십리","한양대","뚝섬","성수","건대입구","구의","강변","잠실나루","잠실","잠실새내","종합운동장","삼성","선릉","역삼","강남","교대","서초","방배","사당","낙성대","서울대입구","봉천","신림","신대방","구로디지털단지","대림","신도림","문래","영등포구청","당산","합정","홍대입구","신촌","이대","아현","충정로","시청"],"2a":["성수","용답","신답","용두","신설동"],"2b":["신도림","도림천","양천구청","신정네거리","까치산"],"3":["구파발","연신내","불광","녹번","홍제","무악재","독립문","경복궁","안국","종로3가","을지로3가","충무로","동대입구","약수","금호","옥수","압구정","신사","잠원","고속터미널","교대","남부터미널","양재","매봉","도곡","대치","학여울","대청","일원","수서","가락시장","경찰병원","오금"],"4":["당고개","상계","노원","창동","쌍문","수유","미아","미아사거리","길음","성신여대입구","한성대입구","혜화","동대문","동대문역사문화공원","충무로","명동","회현","서울역","숙대입구","삼각지","신용산","이촌","동작","총신대입구(이수)","사당","남태령"],"5":["방화","개화산","김포공항","송정","마곡","발산","우장산","화곡","까치산","신정","목동","오목교","양평","영등포구청","영등포시장","신길","여의도","여의나루","마포","공덕","애오개","충정로","서대문","광화문","종로3가","을지로4가","동대문역사문화공원","청구","신금호","행당","왕십리","마장","답십리","장한평","군자","아차산","광나루","천호","강동","길동","굽은다리","명일","고덕","상일동"],"5b":["강동","둔촌동","올림픽공원","방이","오금","개롱","거여","마천"],"6":["응암","역촌","불광","독바위","연신내","응암","새절","증산","디지털미디어시티","월드컵경기장","마포구청","망원","합정","상수","광흥창","대흥","공덕","효창공원앞","삼각지","녹사평","이태원","한강진","버티고개","약수","청구","신당","동묘앞","창신","보문","안암","고려대","월곡","상월곡","돌곶이","석계","태릉입구","화랑대","봉화산","신내"],"7":["도봉산","수락산","마들","노원","중계","하계","공릉","태릉입구","먹골","중화","상봉","면목","사가정","용마산","중곡","군자","어린이대공원","건대입구","뚝섬유원지","청담","강남구청","학동","논현","반포","고속터미널","내방","총신대입구(이수)","남성","숭실대입구","상도","장승배기","신대방삼거리","보라매","신풍","대림","남구로","가산디지털단지","철산","천왕","온수"],"8":["암사","천호","강동구청","몽촌토성","잠실","석촌","송파","가락시장","문정","장지","복정"],"9":["개화","김포공항","공항시장","신방화","마곡나루","양천향교","가양","증미","등촌","염창","신목동","선유도","당산","국회의사당","여의도","샛강","노량진","노들","흑석","동작","구반포","신반포","고속터미널","사평","신논현","언주","선정릉","삼성중앙","봉은사","종합운동장","삼전","석촌고분","석촌","송파나루","한성백제","올림픽공원","둔촌오륜","중앙보훈병원"],"KJ":["수색","디지털미디어시티","가좌","홍대입구","서강대","공덕","효창공원앞","용산","이촌","서빙고","한남","옥수","응봉","왕십리","청량리","회기","중랑","상봉","망우","양원"],"KJb":["가좌","신촌(경의)","서울역"],"SB":["청량리","왕십리","서울숲","압구정로데오","강남구청","선정릉","선릉","한티","도곡","구룡","개포동","대모산입구","수서","복정"],"DX":["신사","논현","신논현","강남","양재","양재시민의숲","청계산입구"],"AR":["김포공항","마곡나루","디지털미디어시티","홍대입구","공덕","서울역"],"UI":["북한산우이","솔밭공원","4.19민주묘지","가오리","화계","삼양","북한산보국문","정릉","성신여대입구","보문","신설동"],"GC":["청량리","회기","중랑","상봉","망우","신내"]};
@@ -1492,7 +1492,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       g.fillStyle = '#f2fbf6'; g.strokeStyle = '#bce6cf'; g.lineWidth = 2;
       drawRoundRect(g, 110, 726, 500, 52, 20); g.fill(); g.stroke();
       g.fillStyle = '#167a52'; g.font = '800 18px "Noto Sans KR", sans-serif';
-      g.fillText(OFFICIAL_URL, 360, 758);
+      g.fillText(DOWNLOAD_URL, 360, 758);
 
       g.fillStyle = '#786670'; g.font = '700 16px "Noto Sans KR", sans-serif';
       g.fillText('📱 카메라로 QR 스캔 · created by Nicolar_teslar369', 360, 818);
@@ -1532,8 +1532,8 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         <div class="share-qr-flex">
           <img src="${VERIFIED_QR_B64}" alt="CMS 서울 카페 지도 QR코드" class="share-qr-img" />
           <div style="min-width:0;flex:1;">
-            <div style="font-size:12.5px;font-weight:900;color:#271e24;">📱 친구 폰으로 바로 스캔!</div>
-            <div style="font-size:11px;color:#786670;margin-top:3px;line-height:1.4;">카메라로 비추면 주소 입력 없이 서울 카페 지도가 바로 열립니다.</div>
+            <div style="font-size:12.5px;font-weight:900;color:#271e24;">📱 QR 스캔 → 안드로이드·아이폰 앱 다운로드!</div>
+            <div style="font-size:11px;color:#786670;margin-top:3px;line-height:1.4;">폰 카메라로 찍으면 안드로이드(APK)·아이폰 앱 다운로드 페이지가 즉시 열립니다.</div>
             <div style="display:flex;gap:5px;margin-top:8px;">
               <button class="c-mini go" id="shSaveQr" type="button" style="min-width:0;padding:6px 7px;font-size:10.5px;">📥 QR 저장</button>
               <button class="c-mini chk" id="shSaveCard" type="button" style="min-width:0;padding:6px 7px;font-size:10.5px;">🖼️ 초대장 저장</button>
@@ -1561,7 +1561,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         <button class="sns-btn" id="shCopyUrl" type="button"><span class="sns-ic" style="background:#e54e7c;">🔗</span><span class="sns-lb">링크 복사</span></button>
       </div>
 
-      <button class="act-btn primary" id="shCopyMsg" style="width:100%;margin-bottom:10px;" type="button">📋 추천 문구 + 공식 링크 한 번에 복사</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;"><button class="act-btn primary" id="shCopyMsg" type="button">📋 초대 문구 복사</button><button class="act-btn pink" id="shCopyDlUrl" type="button">📲 앱 다운 링크 복사</button></div>
 
       <details style="background:#f9f4f6;border-radius:14px;padding:10px 12px;border:1px solid #efe2e8;">
         <summary style="font-size:11.5px;font-weight:800;color:#5c4550;cursor:pointer;">⚙️ (선택) 카카오 공식 1터치 JS 키 연결 설정</summary>
@@ -1618,8 +1618,9 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     document.getElementById('shTg').onclick = () => { trackShareAction(); copyText(payload.text); safeOpenHttps(`https://t.me/share/url?url=${encUrl}&text=${encText}`); };
     document.getElementById('shSms').onclick = () => { trackShareAction(); copyText(payload.text); try { window.location.href = `sms:?body=${encText}`; } catch { showToast('📋 문자 내용 복사 완료!'); } };
     document.getElementById('shMail').onclick = () => { trackShareAction(); copyText(payload.text); try { window.location.href = `mailto:?subject=${encTitle}&body=${encText}`; } catch { showToast('📋 이메일 내용 복사 완료!'); } };
-    document.getElementById('shCopyUrl').onclick = () => { trackShareAction(); copyText(payload.url); showToast('🔗 공식 링크 복사 완료!'); };
+    document.getElementById('shCopyUrl').onclick = () => { trackShareAction(); copyText(payload.url); showToast('🔗 앱 다운로드/지도 링크 복사 완료!'); };
     document.getElementById('shCopyMsg').onclick = () => { trackShareAction(); copyText(payload.text); showToast('📋 초대 문구 + 링크 복사 완료!'); };
+    document.getElementById('shCopyDlUrl').onclick = () => { trackShareAction(); copyText(DOWNLOAD_URL); showToast('📲 안드로이드·아이폰 앱 다운로드 페이지 링크 복사 완료!'); };
     document.getElementById('btnSaveKakaoKey').onclick = () => {
       state.kakaoKey = document.getElementById('kakaoKeyInput').value.trim(); saveState();
       if (state.kakaoKey) initKakaoSdk(state.kakaoKey);
@@ -2234,11 +2235,11 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   function focusPoint(wx, wy, scale) {
     state.cam.tx = Math.max(40, Math.min(2260, wx));
     state.cam.ty = Math.max(20, Math.min(1480, wy));
-    if (scale) state.cam.tscale = Math.max(0.36, Math.min(2.4, scale));
+    if (scale) state.cam.tscale = Math.max(0.36, Math.min(3.8, scale));
   }
   function zoomAtScreen(sx, sy, factor) {
     const before = screenToWorld(sx, sy);
-    const nextScale = Math.max(0.36, Math.min(2.4, state.cam.tscale * factor));
+    const nextScale = Math.max(0.36, Math.min(3.8, state.cam.tscale * factor));
     state.cam.tscale = nextScale; state.cam.scale = nextScale;
     state.cam.tx = before.x - (sx - cw / 2) / nextScale;
     state.cam.ty = before.y - (sy - ch / 2) / nextScale;
@@ -2271,6 +2272,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     state.cam.x += (state.cam.tx - state.cam.x) * 0.14;
     state.cam.y += (state.cam.ty - state.cam.y) * 0.14;
     state.cam.scale += (state.cam.tscale - state.cam.scale) * 0.14;
+    const scale = state.cam.scale;
 
     ctx.save();
     ctx.scale(dpr, dpr);
@@ -2283,32 +2285,37 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     else { bgGrad.addColorStop(0, '#fff8ee'); bgGrad.addColorStop(0.55, '#fdf1f5'); bgGrad.addColorStop(1, '#edf9f2'); }
     ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, cw, ch);
 
+    // --- WORLD SPACE: Meadow Dots, Parks, Han River, Subway Lines, Active Route Track ---
     ctx.save();
     ctx.translate(cw / 2, ch / 2);
-    ctx.scale(state.cam.scale, state.cam.scale);
+    ctx.scale(scale, scale);
     ctx.translate(-state.cam.x, -state.cam.y);
 
     // Soft pastel polka meadow grid
-    ctx.fillStyle = 'rgba(232, 166, 188, 0.14)';
+    ctx.fillStyle = 'rgba(232, 166, 188, 0.13)';
     for (let gx = 120; gx <= 2200; gx += 145) {
       for (let gy = 80; gy <= 1450; gy += 145) {
-        ctx.beginPath(); ctx.arc(gx, gy, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(gx, gy, 3.6 / Math.sqrt(Math.max(0.6, scale)), 0, Math.PI * 2); ctx.fill();
       }
     }
 
     // 2. Illustrated Parks & Landmarks
     const parks = [
-      { x: 1080, y: 180, rx: 310, ry: 105, col: 'rgba(176, 228, 178, 0.50)', ring: 'rgba(122, 194, 134, 0.55)', lbl: '🏔️ 북한산 요정숲' },
-      { x: 1120, y: 765, rx: 95, ry: 56, col: 'rgba(170, 224, 176, 0.56)', ring: 'rgba(116, 188, 128, 0.58)', lbl: '🗼 남산 구름언덕' },
-      { x: 1620, y: 815, rx: 72, ry: 46, col: 'rgba(170, 228, 190, 0.58)', ring: 'rgba(112, 188, 144, 0.58)', lbl: '🌳 서울숲 카페마을' },
-      { x: 2045, y: 970, rx: 86, ry: 52, col: 'rgba(255, 214, 228, 0.54)', ring: 'rgba(235, 155, 182, 0.54)', lbl: '🌸 올림픽공원' },
-      { x: 1010, y: 485, rx: 74, ry: 44, col: 'rgba(255, 229, 178, 0.60)', ring: 'rgba(230, 185, 110, 0.54)', lbl: '🏯 경복궁·한옥마을' }
+      { x: 1080, y: 180, rx: 310, ry: 105, col: 'rgba(176, 228, 178, 0.45)', ring: 'rgba(122, 194, 134, 0.50)', lbl: '🏔️ 북한산 요정숲' },
+      { x: 1120, y: 765, rx: 95, ry: 56, col: 'rgba(170, 224, 176, 0.50)', ring: 'rgba(116, 188, 128, 0.52)', lbl: '🗼 남산 구름언덕' },
+      { x: 1620, y: 815, rx: 72, ry: 46, col: 'rgba(170, 228, 190, 0.52)', ring: 'rgba(112, 188, 144, 0.52)', lbl: '🌳 서울숲 카페마을' },
+      { x: 2045, y: 970, rx: 86, ry: 52, col: 'rgba(255, 214, 228, 0.48)', ring: 'rgba(235, 155, 182, 0.50)', lbl: '🌸 올림픽공원' },
+      { x: 1010, y: 485, rx: 74, ry: 44, col: 'rgba(255, 229, 178, 0.54)', ring: 'rgba(230, 185, 110, 0.50)', lbl: '🏯 경복궁·한옥마을' }
     ];
     parks.forEach(p => {
-      ctx.fillStyle = p.col; ctx.strokeStyle = p.ring; ctx.lineWidth = 2.4;
+      ctx.fillStyle = p.col; ctx.strokeStyle = p.ring; ctx.lineWidth = 2.2 / Math.sqrt(Math.max(0.6, scale));
       ctx.beginPath(); ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = 'rgba(78, 56, 66, 0.78)'; ctx.font = '800 16px "Noto Sans KR", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(p.lbl, p.x, p.y + 5);
+      if (scale < 1.55) {
+        ctx.fillStyle = 'rgba(78, 56, 66, 0.68)';
+        ctx.font = `800 ${Math.round(15 / Math.pow(Math.max(0.75, scale), 0.35))}px "Noto Sans KR", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.lbl, p.x, p.y + 5);
+      }
     });
 
     // 3. Han River
@@ -2319,12 +2326,13 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     ctx.bezierCurveTo(880, 960, 1140, 995, 1360, 945);
     ctx.bezierCurveTo(1580, 895, 1810, 935, 1970, 860);
     ctx.bezierCurveTo(2080, 800, 2170, 720, 2240, 690);
-    ctx.strokeStyle = 'rgba(136, 198, 234, 0.56)'; ctx.lineWidth = 82; ctx.stroke();
-    ctx.strokeStyle = 'rgba(192, 232, 250, 0.66)'; ctx.lineWidth = 34; ctx.stroke();
+    ctx.strokeStyle = 'rgba(136, 198, 234, 0.54)'; ctx.lineWidth = 78; ctx.stroke();
+    ctx.strokeStyle = 'rgba(192, 232, 250, 0.64)'; ctx.lineWidth = 32; ctx.stroke();
     ctx.restore();
 
-    // 4. All 15 Subway Lines
+    // 4. All 15 Subway Lines (sleek screen-calibrated track width)
     const activeNodesSet = state.activeRoute ? new Set(state.activeRoute.nodes) : null;
+    const trackW = Math.max(2.6, Math.min(8.5, 6.2 / Math.pow(scale, 0.62)));
     Object.entries(LINE_PATHS).forEach(([pathKey, arr]) => {
       const lid = pathKey.replace(/[ab]$/, '');
       const color = (LINES[lid] || { color: '#888' }).color;
@@ -2333,20 +2341,22 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       arr.forEach((stId, idx) => { const s = STATION_MAP[stId]; if (!s) return; if (idx === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y); });
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.strokeStyle = activeNodesSet ? 'rgba(160,145,152,0.22)' : color;
-      ctx.globalAlpha = activeNodesSet ? 0.5 : 0.86;
-      ctx.lineWidth = 8; ctx.stroke();
+      ctx.globalAlpha = activeNodesSet ? 0.45 : 0.85;
+      ctx.lineWidth = trackW; ctx.stroke();
       ctx.restore();
     });
 
-    // 5. Active Route Overlay + Animated Train
+    // 5. Active Route Track
+    let trainScreen = null;
     if (state.activeRoute && state.activeRoute.nodes.length > 1) {
       const rNodes = state.activeRoute.nodes;
       ctx.save();
       ctx.beginPath();
       rNodes.forEach((sid, i) => { const s = STATION_MAP[sid]; if (i === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y); });
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(229, 78, 124, 0.34)'; ctx.lineWidth = 20; ctx.stroke();
-      ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 8; ctx.stroke();
+      ctx.strokeStyle = 'rgba(229, 78, 124, 0.30)'; ctx.lineWidth = trackW * 2.4; ctx.stroke();
+      ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = trackW * 1.15; ctx.stroke();
+      ctx.restore();
 
       const ch = CHARS.find(c => c.id === state.charId);
       state.routeAnimT = (state.routeAnimT + 0.004 * (ch && ch.id === 'jihoo' ? 1.5 : 1.0)) % 1;
@@ -2354,228 +2364,349 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       const idx = Math.min(rNodes.length - 2, Math.floor(segF));
       const frac = segF - idx;
       const a = STATION_MAP[rNodes[idx]], b = STATION_MAP[rNodes[idx+1]];
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(a.x + (b.x - a.x)*frac, a.y + (b.y - a.y)*frac, 11, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-      ctx.restore();
+      trainScreen = worldToScreen(a.x + (b.x - a.x)*frac, a.y + (b.y - a.y)*frac);
     }
 
-    // 6. Stations + Overview Cafe-Type Pins + Zoomed Custom Vector Brand Logos
-    const scale = state.cam.scale;
-    const isZoomed = scale >= 0.84;
-    const visibleStations = [];
-    const mapCafePins = [];
+    ctx.restore(); // === BACK TO CRISP SCREEN SPACE (1:1 CSS PIXELS!) ===
 
+    // Unified Collision Helpers (ZERO Overlap Guarantee!)
+    const occCircles = []; // { x, y, r }
+    const occRects = [];   // { x, y, w, h }
+    const safeBounds = getSafeLabelBounds();
+    const padL = 16, padR = cw - 52; // leave breathing room for right zoom buttons
+
+    function hitCircles(cx, cy, r, gap) {
+      for (let i = 0; i < occCircles.length; i++) {
+        const c = occCircles[i];
+        const minD = r + c.r + gap;
+        const dx = cx - c.x, dy = cy - c.y;
+        if (dx * dx + dy * dy < minD * minD) return true;
+      }
+      return false;
+    }
+    function circleHitsRect(cx, cy, r, rc, gap) {
+      const rx = Math.max(rc.x - gap, Math.min(cx, rc.x + rc.w + gap));
+      const ry = Math.max(rc.y - gap, Math.min(cy, rc.y + rc.h + gap));
+      const dx = cx - rx, dy = cy - ry;
+      return (dx * dx + dy * dy) < (r * r);
+    }
+    function hitRectsByCircle(cx, cy, r, gap) {
+      for (let i = 0; i < occRects.length; i++) {
+        if (circleHitsRect(cx, cy, r, occRects[i], gap)) return true;
+      }
+      return false;
+    }
+    function rectHitsRects(box, gap) {
+      for (let i = 0; i < occRects.length; i++) {
+        const p = occRects[i];
+        if (!(box.x + box.w + gap < p.x || box.x > p.x + p.w + gap || box.y + box.h + gap < p.y || box.y > p.y + p.h + gap)) return true;
+      }
+      return false;
+    }
+    function rectHitsCircles(box, gap) {
+      for (let i = 0; i < occCircles.length; i++) {
+        const c = occCircles[i];
+        if (circleHitsRect(c.x, c.y, c.r, box, gap)) return true;
+      }
+      return false;
+    }
+
+    // Collect visible stations & sort by visual priority
+    const visibleStations = [];
     for (const s of STATIONS) {
       const sc = worldToScreen(s.x, s.y);
-      if (sc.x < -90 || sc.x > cw + 90 || sc.y < -90 || sc.y > ch + 90) continue;
-      visibleStations.push(s);
+      if (sc.x < -40 || sc.x > cw + 40 || sc.y < -40 || sc.y > ch + 40) continue;
+      visibleStations.push({ s, sx: sc.x, sy: sc.y });
+    }
+    visibleStations.sort((A, B) => {
+      const scOf = o => (o.s.id === state.depStation ? 2000 : 0) +
+        (activeNodesSet && activeNodesSet.has(o.s.id) ? 900 : 0) +
+        (o.s.l.length * 40) + ((CAFE_DB[o.s.id] || []).length * 8);
+      return scOf(B) - scOf(A);
+    });
 
+    // 6. Draw Station Nodes in Screen Space (crisp fixed pixel size, never balloons!)
+    const screenStations = [];
+    for (const item of visibleStations) {
+      const { s, sx, sy } = item;
       const isTransfer = s.l.length > 1;
       const isDep = s.id === state.depStation;
       const stCafes = CAFE_DB[s.id] || [];
       const matchingCafes = stCafes.filter(c => cafeMatchesSelectedBrands(c) && (!state.near100Only || getCafeDistM(c) <= 100));
       const matchesBrand = matchingCafes.length > 0;
-      const isHot = stCafes.length >= 6;
+      const sr = isDep ? 8.2 : (isTransfer ? 6.4 : 4.8);
 
-      const r = isDep ? 11.5 : (isTransfer ? 8.8 : 6.6);
       ctx.save();
-      ctx.globalAlpha = matchesBrand ? 1 : 0.18;
-      ctx.fillStyle = '#fff';
+      ctx.globalAlpha = matchesBrand ? 1 : 0.22;
+      ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = isDep ? '#e54e7c' : (LINES[s.l[0]] ? LINES[s.l[0]].color : '#444');
-      ctx.lineWidth = isDep ? 4.5 : (isTransfer ? 3.5 : 2.6);
-      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      if (matchesBrand && matchingCafes.length > 0) {
-        const hasFilter = state.selectedBrands.size > 0;
-        const maxPins = scale >= 1.32 ? 7 : (isZoomed ? 5 : (hasFilter ? 4 : (isHot || isTransfer || isDep ? 3 : 2)));
-        const shown = selectDiverseCafes(matchingCafes, maxPins);
-
-        shown.forEach((c, idx) => {
-          const spec = getCafeBrandSpec(c[0], c[1]);
-          const stepAngle = shown.length > 3 ? (Math.PI * 2 / shown.length) : (Math.PI * 0.56);
-          const angle = -Math.PI * 0.72 + idx * stepAngle;
-          const orbitR = isZoomed ? (28 + (idx % 2) * 5.5) : (16.5 + (idx % 2) * 3.5);
-          const px = s.x + Math.cos(angle) * orbitR;
-          const py = s.y + Math.sin(angle) * orbitR;
-
-          ctx.strokeStyle = isZoomed ? 'rgba(116, 70, 90, 0.42)' : 'rgba(130, 86, 102, 0.30)';
-          ctx.lineWidth = isZoomed ? 1.5 : 1.1;
-          ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(px, py); ctx.stroke();
-
-          if (!isZoomed) {
-            const pinR = hasFilter ? 7.2 : 6.3;
-            ctx.fillStyle = spec.color;
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2.0;
-            ctx.beginPath(); ctx.arc(px, py, pinR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-            ctx.fillStyle = spec.ink || '#ffffff';
-            ctx.font = `900 ${hasFilter ? 8.2 : 7.3}px "Noto Sans KR", sans-serif`;
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(spec.glyph, px, py + 0.4);
-
-            mapCafePins.push({ wx: px, wy: py, r: pinR + 6, stationId: s.id, cafeName: c[0], spec });
-          } else {
-            const embR = scale >= 1.25 ? 12.8 : 11.4;
-            ctx.save();
-            ctx.shadowColor = 'rgba(42, 24, 34, 0.24)'; ctx.shadowBlur = 7; ctx.shadowOffsetY = 2;
-            ctx.fillStyle = spec.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.6;
-            ctx.beginPath(); ctx.arc(px, py, embR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.restore();
-
-            ctx.strokeStyle = 'rgba(255,255,255,0.36)'; ctx.lineWidth = 1.6;
-            ctx.beginPath(); ctx.arc(px, py, embR - 2.4, Math.PI * 1.1, Math.PI * 1.65); ctx.stroke();
-
-            drawVectorBrandLogo(ctx, px, py, embR, spec);
-            mapCafePins.push({ wx: px, wy: py, r: embR + 5, stationId: s.id, cafeName: c[0], spec });
-          }
-        });
-      }
+      ctx.lineWidth = isDep ? 3.2 : (isTransfer ? 2.5 : 2.0);
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.restore();
+
+      occCircles.push({ x: sx, y: sy, r: sr + 1.5 });
+      screenStations.push({ s, sx, sy, sr, isTransfer, isDep, matchingCafes, matchesBrand });
+    }
+
+    // Animated Route Train Marker (Screen Space)
+    if (trainScreen) {
+      ctx.save();
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(trainScreen.x, trainScreen.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 7. Player Character Avatar at Departure Station (Crisp 18px radius in Screen Space!)
+    const dep = STATION_MAP[state.depStation];
+    if (dep) {
+      const depSc = worldToScreen(dep.x, dep.y);
+      if (depSc.x > 10 && depSc.x < cw - 10 && depSc.y > safeBounds.topY - 10 && depSc.y < safeBounds.botY + 10) {
+        const bob = Math.sin(t * 3.2) * 2.5;
+        const rA = 18;
+        const ax = depSc.x;
+        const ay = Math.max(safeBounds.topY + rA + 4, depSc.y - 32 + bob);
+        ctx.save();
+        ctx.strokeStyle = '#e54e7c'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(depSc.x, depSc.y - 9); ctx.lineTo(ax, ay + rA); ctx.stroke();
+        ctx.setLineDash([]);
+        const pImg = PORTRAIT_IMGS[state.charId];
+        ctx.shadowColor = 'rgba(229,78,124,0.34)'; ctx.shadowBlur = 9;
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ax, ay, rA + 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+        if (pImg && pImg.complete) {
+          ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, rA, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(pImg, ax - rA, ay - rA, rA * 2, rA * 2); ctx.restore();
+        }
+        ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(ax, ay, rA + 0.8, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        occCircles.push({ x: ax, y: ay, r: rA + 4 });
+      }
+    }
+
+    // 8. Station Name Labels FIRST (Highest Readability — ZERO Icons May Cover Station Names!)
+    const fontSize = scale >= 1.2 ? 11.5 : (scale >= 0.8 ? 10.5 : 9.8);
+    ctx.font = `800 ${fontSize}px "Noto Sans KR", sans-serif`;
+    ctx.textBaseline = 'middle';
+    const LABEL_OFFSETS = [[0, 15], [0, -15], [14, 0], [-14, 0], [12, 13], [-12, 13], [12, -13], [-12, -13]];
+
+    for (const item of screenStations) {
+      const { s, sx, sy, isTransfer, isDep, matchesBrand } = item;
+      if (!matchesBrand && !isDep && !(activeNodesSet && activeNodesSet.has(s.id))) continue;
+      const isKey = isDep || isTransfer || (CAFE_DB[s.id] || []).length >= 7 || state.selectedBrands.size > 0 || (activeNodesSet && activeNodesSet.has(s.id));
+      if (scale < 0.72 && !isKey) continue;
+      if (sy < safeBounds.topY + 8 || sy > safeBounds.botY - 8 || sx < padL || sx > padR) continue;
+
+      const label = s.id;
+      const tw = ctx.measureText(label).width;
+      const bw = tw + 10, bh = fontSize + 6;
+      let chosen = null;
+      for (const [ox, oy] of LABEL_OFFSETS) {
+        const lx = ox === 0 ? sx - bw / 2 : (ox > 0 ? sx + ox : sx + ox - bw);
+        const ly = sy + oy - bh / 2;
+        if (lx < 6 || lx + bw > cw - 44 || ly < safeBounds.topY || ly + bh > safeBounds.botY) continue;
+        const box = { x: lx, y: ly, w: bw, h: bh };
+        if (!rectHitsRects(box, 3) && !rectHitsCircles(box, 1.5)) {
+          chosen = box; break;
+        }
+      }
+      if (!chosen) continue;
+      occRects.push(chosen);
+
+      ctx.fillStyle = isDep ? '#e54e7c' : 'rgba(255,253,249,0.95)';
+      ctx.strokeStyle = isDep ? '#ffffff' : 'rgba(110,74,90,0.24)';
+      ctx.lineWidth = 1.1;
+      drawRoundRect(ctx, chosen.x, chosen.y, chosen.w, chosen.h, 6);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = isDep ? '#ffffff' : '#271e24';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, chosen.x + chosen.w / 2, chosen.y + chosen.h / 2 + 0.5);
+    }
+
+    // 9. Collision-Free Cafe Pins (Overview) & Symbolic Brand Logos (Zoomed) in SCREEN SPACE!
+    const isZoomed = scale >= 0.85;
+    const isDeepZoom = scale >= 1.38;
+    const hasFilter = state.selectedBrands.size > 0;
+    const pinR = isDeepZoom ? 12.5 : (isZoomed ? 10.5 : (hasFilter ? 7.0 : 6.2));
+    const minGap = isZoomed ? 3.5 : 2.2;
+    const ring1 = isDeepZoom ? 27 : (isZoomed ? 22 : 14.5);
+    const ring2 = isDeepZoom ? 51 : (isZoomed ? 42 : 0);
+    const maxWanted = isDeepZoom ? 7 : (isZoomed ? 4 : (hasFilter ? 3 : 2));
+
+    const mapCafePins = [];
+    const ANGLES_12 = Array.from({ length: 12 }, (_, k) => -Math.PI * 0.75 + (k * Math.PI * 2) / 12);
+
+    for (const item of screenStations) {
+      const { s, sx, sy, sr, matchingCafes, matchesBrand } = item;
+      if (!matchesBrand || matchingCafes.length === 0) continue;
+      if (sy < safeBounds.topY - 6 || sy > safeBounds.botY + 6 || sx < padL - 6 || sx > padR + 6) continue;
+
+      const shown = selectDiverseCafes(matchingCafes, maxWanted);
+      let placedForStation = 0;
+      const rings = ring2 > 0 ? [ring1, ring2] : [ring1];
+
+      for (let cIdx = 0; cIdx < shown.length; cIdx++) {
+        const c = shown[cIdx];
+        const spec = getCafeBrandSpec(c[0], c[1]);
+        let placedPos = null;
+
+        outerRing:
+        for (const rad of rings) {
+          const offsetStep = (cIdx * 3) % ANGLES_12.length;
+          for (let a = 0; a < ANGLES_12.length; a++) {
+            const ang = ANGLES_12[(a + offsetStep) % ANGLES_12.length];
+            const px = sx + Math.cos(ang) * rad;
+            const py = sy + Math.sin(ang) * rad;
+            if (px - pinR < 6 || px + pinR > cw - 46 || py - pinR < safeBounds.topY || py + pinR > safeBounds.botY) continue;
+            if (hitCircles(px, py, pinR, minGap)) continue;
+            if (hitRectsByCircle(px, py, pinR, 2.5)) continue;
+            placedPos = { px, py };
+            break outerRing;
+          }
+        }
+        if (!placedPos) continue;
+
+        const { px, py } = placedPos;
+        placedForStation++;
+        occCircles.push({ x: px, y: py, r: pinR });
+
+        // Subtle leader line from station edge to cafe logo
+        const dx = px - sx, dy = py - sy, dist = Math.hypot(dx, dy) || 1;
+        ctx.save();
+        ctx.strokeStyle = isZoomed ? 'rgba(116, 70, 90, 0.34)' : 'rgba(130, 86, 102, 0.25)';
+        ctx.lineWidth = isZoomed ? 1.2 : 0.9;
+        ctx.beginPath();
+        ctx.moveTo(sx + (dx / dist) * sr, sy + (dy / dist) * sr);
+        ctx.lineTo(px - (dx / dist) * pinR, py - (dy / dist) * pinR);
+        ctx.stroke();
+
+        if (!isZoomed) {
+          ctx.fillStyle = spec.color;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(px, py, pinR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+          ctx.fillStyle = spec.ink || '#ffffff';
+          ctx.font = `900 ${hasFilter ? 7.8 : 7.0}px "Noto Sans KR", sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(spec.glyph, px, py + 0.4);
+        } else {
+          ctx.shadowColor = 'rgba(42, 24, 34, 0.20)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1.5;
+          ctx.fillStyle = spec.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.arc(px, py, pinR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.34)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(px, py, pinR - 2.0, Math.PI * 1.12, Math.PI * 1.68); ctx.stroke();
+
+          drawVectorBrandLogo(ctx, px, py, pinR, spec);
+        }
+        ctx.restore();
+
+        mapCafePins.push({ sx: px, sy: py, sr: pinR, stationId: s.id, cafeName: c[0], spec });
+      }
+
+      // If more matching cafes remain at this station, show a neat tiny "+N" indicator if space allows
+      const remain = matchingCafes.length - placedForStation;
+      if (isZoomed && remain > 0 && placedForStation > 0) {
+        const badgeTxt = `+${remain}`;
+        ctx.font = '800 9px "Noto Sans KR", sans-serif';
+        const bw = ctx.measureText(badgeTxt).width + 7, bh = 13;
+        const bx = sx + sr + 2, by = sy - sr - bh + 2;
+        const box = { x: bx, y: by, w: bw, h: bh };
+        if (bx + bw < cw - 46 && by > safeBounds.topY && !rectHitsRects(box, 2) && !rectHitsCircles(box, 1.5)) {
+          occRects.push(box);
+          ctx.fillStyle = '#362930'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2;
+          drawRoundRect(ctx, bx, by, bw, bh, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(badgeTxt, bx + bw / 2, by + bh / 2 + 0.5);
+        }
+      }
     }
     window.__CMS_MAP_CAFE_PINS__ = mapCafePins;
 
-    // 7. Sparkling Golden Bean Treasure Chests on Map!
+    // 10. Optional Micro Brand Name Labels at Deep Zoom (ONLY when 100% Collision-Free!)
+    if (isDeepZoom) {
+      ctx.font = '800 9px "Noto Sans KR", sans-serif';
+      ctx.textBaseline = 'middle';
+      for (const pin of mapCafePins) {
+        const txt = pin.spec.short;
+        const tw = ctx.measureText(txt).width;
+        const pw = tw + 7, ph = 13;
+        const px = pin.sx - pw / 2, py = pin.sy + pin.sr + 2.5;
+        if (px < 6 || px + pw > cw - 46 || py + ph > safeBounds.botY) continue;
+        const box = { x: px, y: py, w: pw, h: ph };
+        if (rectHitsRects(box, 2) || rectHitsCircles(box, 1.5)) continue;
+        occRects.push(box);
+        ctx.fillStyle = 'rgba(255, 253, 250, 0.96)';
+        ctx.strokeStyle = pin.spec.color; ctx.lineWidth = 1.0;
+        drawRoundRect(ctx, px, py, pw, ph, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#271e24'; ctx.textAlign = 'center';
+        ctx.fillText(txt, px + pw / 2, py + ph / 2 + 0.4);
+      }
+    }
+
+    // 11. Sparkling Golden Bean Treasure Chests in Screen Space (Collision-Free)
     state.treasures.forEach((tr, ti) => {
       const st = STATION_MAP[tr.stationId];
       if (!st) return;
-      const bob = Math.sin(t * 4.2 + ti * 2) * 4.5;
-      const tx = st.x + 24, ty = st.y - 26 + bob;
-      tr.wx = tx; tr.wy = ty;
+      const stSc = worldToScreen(st.x, st.y);
+      const bob = Math.sin(t * 4.2 + ti * 2) * 3;
+      const trR = 12;
+      let tx = null, ty = null;
+      for (const [ox, oy] of [[24, -22], [-24, -22], [26, 22], [-26, 22], [0, -34]]) {
+        const cx = stSc.x + ox, cy = stSc.y + oy + bob;
+        if (cx - trR < 10 || cx + trR > cw - 46 || cy - trR < safeBounds.topY || cy + trR > safeBounds.botY) continue;
+        if (!hitCircles(cx, cy, trR, 2) && !hitRectsByCircle(cx, cy, trR, 2)) { tx = cx; ty = cy; break; }
+      }
+      tr.sx = tx; tr.sy = ty;
+      if (tx == null) return;
+      occCircles.push({ x: tx, y: ty, r: trR });
       ctx.save();
-      ctx.shadowColor = 'rgba(242, 169, 34, 0.55)'; ctx.shadowBlur = 12;
-      ctx.fillStyle = '#fff5cc'; ctx.strokeStyle = '#e59b24'; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.arc(tx, ty, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowColor = 'rgba(242, 169, 34, 0.50)'; ctx.shadowBlur = 9;
+      ctx.fillStyle = '#fff5cc'; ctx.strokeStyle = '#e59b24'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(tx, ty, trR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.shadowBlur = 0;
-      ctx.font = '900 15px "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🎁', tx, ty + 1);
+      ctx.font = '900 13px "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🎁', tx, ty + 0.8);
       ctx.restore();
     });
 
-    // 8. Roaming AI Explorer NPCs
-    if (scale >= 0.65) {
+    // 12. Roaming AI Explorer NPCs in Screen Space (Compact 11px, Collision-Free)
+    if (scale >= 0.72) {
       NPCS.forEach(npc => {
         npc.t += npc.speed;
         if (npc.t >= 1) {
           npc.station = npc.nextStation;
           const nbrs = GRAPH[npc.station] || [];
-          npc.nextStation = nbrs.length ? nbrs[Math.floor(Math.random()*nbrs.length)].to : npc.station;
+          npc.nextStation = nbrs.length ? nbrs[Math.floor(Math.random() * nbrs.length)].to : npc.station;
           npc.t = 0;
         }
         const a = STATION_MAP[npc.station], b = STATION_MAP[npc.nextStation];
         if (!a || !b) return;
         npc.x = a.x + (b.x - a.x) * npc.t; npc.y = a.y + (b.y - a.y) * npc.t;
+        const nSc = worldToScreen(npc.x, npc.y);
+        const rad = 11;
+        const nx = nSc.x, ny = nSc.y - 14;
+        npc.sx = null; npc.sy = null;
+        if (nx - rad < 10 || nx + rad > cw - 46 || ny - rad < safeBounds.topY || ny + rad > safeBounds.botY) return;
+        if (hitCircles(nx, ny, rad, 2) || hitRectsByCircle(nx, ny, rad, 2)) return;
         const img = PORTRAIT_IMGS[npc.charId];
         if (img && img.complete) {
-          const rad = 14 / Math.max(0.85, Math.min(1.4, scale));
+          npc.sx = nx; npc.sy = ny;
+          occCircles.push({ x: nx, y: ny, r: rad });
           ctx.save();
-          ctx.beginPath(); ctx.arc(npc.x, npc.y - 16, rad, 0, Math.PI*2); ctx.clip();
-          ctx.drawImage(img, npc.x - rad, npc.y - 16 - rad, rad*2, rad*2);
+          ctx.beginPath(); ctx.arc(nx, ny, rad, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(img, nx - rad, ny - rad, rad * 2, rad * 2);
           ctx.restore();
-          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.arc(npc.x, npc.y - 16, rad, 0, Math.PI*2); ctx.stroke();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(nx, ny, rad, 0, Math.PI * 2); ctx.stroke();
         }
       });
     }
 
-    // 9. Player Character Avatar at Departure Station
-    const dep = STATION_MAP[state.depStation];
-    if (dep) {
-      const bob = Math.sin(t * 3.2) * 4;
-      const ax = dep.x, ay = dep.y - 38 + bob;
-      ctx.save();
-      ctx.strokeStyle = '#e54e7c'; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(dep.x, dep.y - 10); ctx.lineTo(ax, ay + 20); ctx.stroke();
-      ctx.setLineDash([]);
-      const pImg = PORTRAIT_IMGS[state.charId];
-      const rA = 22;
-      ctx.shadowColor = 'rgba(229,78,124,0.40)'; ctx.shadowBlur = 12;
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ax, ay, rA + 3, 0, Math.PI*2); ctx.fill();
-      ctx.shadowBlur = 0;
-      if (pImg && pImg.complete) {
-        ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, rA, 0, Math.PI*2); ctx.clip();
-        ctx.drawImage(pImg, ax - rA, ay - rA, rA*2, rA*2); ctx.restore();
-      }
-      ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(ax, ay, rA + 1, 0, Math.PI*2); ctx.stroke();
-      ctx.restore();
-    }
-
-    ctx.restore(); // back to screen space
-
-    // 10. Anti-Overlap Station Labels + Zoomed Brand Name Micro-Pills
-    const placedBoxes = [];
-    const fontSize = scale >= 1.15 ? 12 : (scale >= 0.78 ? 11 : 10);
-    ctx.font = `800 ${fontSize}px "Noto Sans KR", sans-serif`;
-    ctx.textBaseline = 'middle';
-
-    const sortedSt = visibleStations.slice().sort((a, b) => {
-      const score = s => (s.id === state.depStation ? 1000 : 0) +
-        (activeNodesSet && activeNodesSet.has(s.id) ? 500 : 0) +
-        ((CAFE_DB[s.id]||[]).length * 10) + (s.l.length * 25);
-      return score(b) - score(a);
-    });
-
-    const OFFSETS = [[0, 17], [0, -17], [15, 0], [-15, 0], [13, 14], [-13, 14], [13, -14], [-13, -14]];
-    const safeBounds = getSafeLabelBounds();
-
-    for (const s of sortedSt) {
-      const matches = stationMatchesFilter(s.id);
-      if (!matches && s.id !== state.depStation && !(activeNodesSet && activeNodesSet.has(s.id))) continue;
-      const isKey = s.id === state.depStation || s.l.length > 1 || (CAFE_DB[s.id]||[]).length >= 8 || state.selectedBrands.size > 0 || (activeNodesSet && activeNodesSet.has(s.id));
-      if (scale < 0.72 && !isKey) continue;
-
-      const sc = worldToScreen(s.x, s.y);
-      if (sc.y < safeBounds.topY || sc.y > safeBounds.botY || sc.x < 16 || sc.x > cw - 16) continue;
-
-      const label = s.id;
-      const tw = ctx.measureText(label).width;
-      const bw = tw + 11, bh = fontSize + 7;
-
-      let chosen = null;
-      for (const [ox, oy] of OFFSETS) {
-        const lx = ox === 0 ? sc.x - bw/2 : (ox > 0 ? sc.x + ox : sc.x + ox - bw);
-        const ly = sc.y + oy - bh/2;
-        const box = { x: lx, y: ly, w: bw, h: bh };
-        if (!placedBoxes.some(p => !(box.x + box.w + 3 < p.x || box.x > p.x + p.w + 3 || box.y + box.h + 2 < p.y || box.y > p.y + p.h + 2))) {
-          chosen = box; break;
-        }
-      }
-      if (!chosen) continue;
-      placedBoxes.push(chosen);
-
-      ctx.fillStyle = s.id === state.depStation ? '#e54e7c' : 'rgba(255,253,249,0.95)';
-      ctx.strokeStyle = s.id === state.depStation ? '#fff' : 'rgba(110,74,90,0.22)';
-      ctx.lineWidth = 1.1;
-      drawRoundRect(ctx, chosen.x, chosen.y, chosen.w, chosen.h, 7);
-      ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = s.id === state.depStation ? '#fff' : '#271e24';
-      ctx.textAlign = 'center';
-      ctx.fillText(label, chosen.x + chosen.w/2, chosen.y + chosen.h/2 + 0.5);
-    }
-
-    if (scale >= 1.04) {
-      ctx.font = '800 9.5px "Noto Sans KR", sans-serif';
-      for (const pin of mapCafePins) {
-        const sc = worldToScreen(pin.wx, pin.wy);
-        if (sc.y < safeBounds.topY || sc.y > safeBounds.botY - 18 || sc.x < 24 || sc.x > cw - 24) continue;
-        const txt = pin.spec.short;
-        const tw = ctx.measureText(txt).width;
-        const pw = tw + 8, ph = 14;
-        const px = sc.x - pw / 2, py = sc.y + pin.r * scale * 0.72 + 2;
-        const box = { x: px, y: py, w: pw, h: ph };
-        if (placedBoxes.some(p => !(box.x + box.w + 2 < p.x || box.x > p.x + p.w + 2 || box.y + box.h + 2 < p.y || box.y > p.y + p.h + 2))) continue;
-        placedBoxes.push(box);
-        ctx.fillStyle = 'rgba(255, 253, 250, 0.95)';
-        ctx.strokeStyle = pin.spec.color; ctx.lineWidth = 1.1;
-        drawRoundRect(ctx, px, py, pw, ph, 5); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#271e24'; ctx.textAlign = 'center';
-        ctx.fillText(txt, px + pw / 2, py + ph / 2 + 0.5);
-      }
-    }
-
-    // 11. Weather Particles + Celebration Confetti & Floating Score Popups
+    // 13. Weather Particles + Celebration Confetti & Floating Score Popups
     if (state.weather.code >= 51 || isSunset) {
       ctx.fillStyle = state.weather.code >= 71 ? 'rgba(255,255,255,0.85)' : (state.weather.code >= 51 ? 'rgba(130,180,235,0.5)' : 'rgba(255,190,210,0.45)');
       PARTICLES.forEach(p => { p.y = (p.y + p.sp) % 1; p.x = (p.x + p.sp * 0.25) % 1; ctx.beginPath(); ctx.arc(p.x * cw, p.y * ch, p.r, 0, Math.PI*2); ctx.fill(); });
@@ -2643,12 +2774,11 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
   function handleMapTap(sx, sy) {
     document.getElementById('searchDrop').classList.remove('show');
-    const w = screenToWorld(sx, sy);
 
-    // 1. Golden Bean Treasure Chest Tap!
+    // 1. Golden Bean Treasure Chest Tap (Screen Space)
     for (let i = state.treasures.length - 1; i >= 0; i--) {
       const tr = state.treasures[i];
-      if (tr.wx != null && Math.hypot(w.x - tr.wx, w.y - tr.wy) < 24 / Math.max(0.65, state.cam.scale)) {
+      if (tr.sx != null && Math.hypot(sx - tr.sx, sy - tr.sy) <= 20) {
         state.treasures.splice(i, 1);
         state.beans += tr.beans; state.exp += tr.exp;
         state.daily.treasures = (state.daily.treasures || 0) + 1;
@@ -2660,30 +2790,32 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       }
     }
 
-    // 2. NPC Cheer Tap
-    if (state.cam.scale >= 0.65) {
-      for (const npc of NPCS) {
-        if (Math.hypot(w.x - npc.x, w.y - (npc.y - 16)) < 22 / state.cam.scale) {
-          state.beans += 15; saveState(); updateHud();
-          spawnCelebration(sx, sy, '💖 +15 ☕');
-          showToast(`👏 ${npc.name} 탐험가를 응원했습니다! (+15 ☕ 원두)`);
-          return;
-        }
+    // 2. NPC Cheer Tap (Screen Space)
+    for (const npc of NPCS) {
+      if (npc.sx != null && Math.hypot(sx - npc.sx, sy - npc.sy) <= 18) {
+        state.beans += 15; saveState(); updateHud();
+        spawnCelebration(sx, sy, '💖 +15 ☕');
+        showToast(`👏 ${npc.name} 탐험가를 응원했습니다! (+15 ☕ 원두)`);
+        return;
       }
     }
 
-    // 3. Cafe Pin / Symbolic Logo Tap
+    // 3. Cafe Pin / Symbolic Logo Tap (Screen Space — exact pixel precision!)
     const pins = window.__CMS_MAP_CAFE_PINS__ || [];
     for (const p of pins) {
-      if (Math.hypot(w.x - p.wx, w.y - p.wy) <= (p.r + 5) / Math.max(0.75, state.cam.scale)) {
+      if (Math.hypot(sx - p.sx, sy - p.sy) <= Math.max(15, p.sr + 5)) {
         const st = STATION_MAP[p.stationId];
-        if (st) { focusPoint(st.x, st.y, Math.max(state.cam.scale, 1.32)); openStationModal(p.stationId, p.cafeName); return; }
+        if (st) { focusPoint(st.x, st.y, Math.max(state.cam.scale, 1.45)); openStationModal(p.stationId, p.cafeName); return; }
       }
     }
 
-    // 4. Station Tap
-    let best = null, bestD = 30 / state.cam.scale;
-    for (const s of STATIONS) { const d = Math.hypot(s.x - w.x, s.y - w.y); if (d < bestD) { bestD = d; best = s; } }
+    // 4. Station Tap (Screen Space)
+    let best = null, bestD = 26;
+    for (const s of STATIONS) {
+      const sc = worldToScreen(s.x, s.y);
+      const d = Math.hypot(sc.x - sx, sc.y - sy);
+      if (d < bestD) { bestD = d; best = s; }
+    }
     if (!best) return;
 
     if (state.pickDepMode) {
@@ -2691,7 +2823,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       showToast(`🚉 출발역이 '${stLabel(best.id)}'으로 설정되었습니다!`); return;
     }
 
-    focusPoint(best.x, best.y, Math.max(state.cam.scale, 1.2));
+    focusPoint(best.x, best.y, Math.max(state.cam.scale, 1.38));
     openStationModal(best.id, null);
   }
 
