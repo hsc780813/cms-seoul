@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CMS Seoul" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FFF7EE" id="meta-theme-color" />
+  <meta property="og:title" content="CMS [Coffee with Metro in Seoul]" />
+  <meta property="og:description" content="서울 15개 전 노선 스타벅스·유명 카페 & 미남·미녀 웹툰풍 RPG 탐험 지도" />
+  <title>CMS [Coffee with Metro in Seoul]</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. GHIBLI x 3D PIXAR PASTEL CLAYMORPHISM THEME TOKENS
+       ===================================================================== */
+    :root {
+      --app-h: 100dvh;
+      --map-bg: #FBF4E6;
+      --clay-bg: rgba(255, 251, 244, 0.94);
+      --clay-solid: #FFFBF4;
+      --clay-soft: #F7EBDD;
+      --ink: #3B2B24;
+      --ink-sub: #7C655A;
+      --accent-1: #FF87A8;
+      --accent-2: #F05E88;
+      --accent-deep: #C93C66;
+      --gold: #D49B4B;
+      --sage: #3E8E63;
+      --border: rgba(95, 65, 48, 0.13);
+      --clay-shadow: 0 8px 22px rgba(95, 65, 48, 0.13), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+      --pill-shadow: 0 5px 14px rgba(95, 65, 48, 0.12), inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    body[data-tod="morning"] {
+      --map-bg: #FFF7EC;
+      --clay-bg: rgba(255, 252, 246, 0.94);
+      --clay-solid: #FFFCF6;
+      --clay-soft: #F9EFE0;
+    }
+
+    body[data-tod="sunset"] {
+      --map-bg: #FCE6D6;
+      --clay-bg: rgba(255, 245, 236, 0.94);
+      --clay-solid: #FFF5EC;
+      --clay-soft: #F7DEC9;
+    }
+
+    body[data-tod="night"] {
+      --map-bg: #161B2E;
+      --clay-bg: rgba(28, 34, 56, 0.93);
+      --clay-solid: #1E243B;
+      --clay-soft: #29314E;
+      --ink: #F8F3EC;
+      --ink-sub: #B7BDD4;
+      --accent-deep: #FF94B4;
+      --border: rgba(255, 255, 255, 0.12);
+      --clay-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+      --pill-shadow: 0 5px 16px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: var(--app-h);
+      overflow: hidden;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--map-bg);
+      overscroll-behavior: none;
+    }
+
+    .font-cute {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .clay-surface {
+      background: var(--clay-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--clay-shadow);
+    }
+
+    .clay-pill {
+      background: var(--clay-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--pill-shadow);
+    }
+
+    .plush-pink {
+      background: linear-gradient(145deg, var(--accent-1), var(--accent-2));
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 5px 14px rgba(240, 94, 136, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .bouncy {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .bouncy:active { transform: scale(0.93); }
+
+    /* Zero-overflow flex input+button row helper */
+    .flex-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .flex-input-field {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 100%;
+    }
+    .flex-input-btn {
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Fullscreen 2D Illustrated Canvas */
+    #map-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: var(--app-h);
+      display: block;
+      touch-action: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Bulletproof Modal Overlay System (ZERO invisible blocking!) */
+    .modal-overlay {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(20, 14, 12, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-overlay.is-open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: calc(100% - 20px);
+      max-width: 420px;
+      max-height: 84dvh;
+      background: var(--clay-solid);
+      border-radius: 28px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 18px 46px rgba(30, 18, 12, 0.32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Bottom Sheet */
+    #sheet-backdrop {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.34);
+      z-index: 4000;
+    }
+    #sheet-backdrop.is-open {
+      display: block;
+      pointer-events: auto;
+    }
+
+    #bottom-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      background: var(--clay-solid);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 2px solid var(--border);
+      box-shadow: 0 -14px 40px rgba(45, 28, 20, 0.22);
+      z-index: 4500;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, height;
+    }
+    #bottom-sheet.dragging { transition: none !important; }
+    #bottom-sheet.state-hidden { transform: translate(-50%, 106%); height: 58%; pointer-events: none; }
+    #bottom-sheet.state-half   { transform: translate(-50%, 0%);   height: 58%; pointer-events: auto; }
+    #bottom-sheet.state-full   { transform: translate(-50%, 0%);   height: 90%; pointer-events: auto; }
+
+    /* SSR Character Card Shine */
+    .ssr-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ssr-card:active { transform: scale(0.96); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      top: calc(env(safe-area-inset-top, 0px) + 102px);
+      transform: translateX(-50%) translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100% - 32px);
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body data-tod="day">
+
+  <!-- =====================================================================
+       1. FULLSCREEN GHIBLI x 3D PIXAR 2D ILLUSTRATED SEOUL SUBWAY CANVAS
+       ===================================================================== -->
+  <canvas id="map-canvas"></canvas>
+
+  <!-- Subtle Brand Watermark -->
+  <div class="fixed left-3 z-10 pointer-events-none select-none opacity-55 text-[10px] font-extrabold tracking-tight" style="bottom: calc(122px + env(safe-area-inset-bottom, 0px)); color: var(--ink-sub);">
+    CMS · Coffee with Metro in Seoul
+  </div>
+
+  <!-- Pin Drop Banner -->
+  <div id="pin-mode-banner" class="hidden fixed left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full plush-pink text-xs font-extrabold flex items-center gap-2 shadow-lg whitespace-nowrap" style="top: calc(env(safe-area-inset-top, 0px) + 104px);">
+    <span>👆 지도에서 원하는 곳을 터치하세요!</span>
+    <button onclick="exitPinMode()" class="px-2 py-0.5 rounded-full bg-black/25 text-[10px]">취소</button>
+  </div>
+
+  <!-- =====================================================================
+       2. TOP COMPACT 2-ROW HUD (Search + Weather + Help '?' + Kakao + Heart)
+       ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-30 px-2.5 pointer-events-none" style="padding-top: calc(env(safe-area-inset-top, 0px) + 8px);">
+    <div class="max-w-lg mx-auto space-y-1.5 pointer-events-auto">
+      <div id="top-row-1" class="flex items-center gap-1.5">
+        <div class="relative flex-1 min-w-0">
+          <div class="h-10 rounded-full px-3 flex items-center gap-1.5 clay-pill w-full overflow-hidden">
+            <span class="text-xs shrink-0">🔍</span>
+            <input id="search-input" type="text" placeholder="역, 스벅, 블루보틀, 런던베이글..." class="flex-input-field bg-transparent text-[12px] font-bold outline-none" style="color: var(--ink);" autocomplete="off" />
+            <button id="btn-clear-search" onclick="clearSearch()" class="hidden text-xs font-bold px-1 opacity-60 shrink-0">✕</button>
+          </div>
+          <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 rounded-3xl clay-surface max-h-72 overflow-y-auto divide-y z-50" style="border-color: var(--border);"></div>
+        </div>
+
+        <button onclick="openWeatherModal()" class="h-10 px-2.5 rounded-full clay-pill flex items-center gap-1 text-[11px] font-extrabold shrink-0 bouncy" title="실시간 서울 날씨 · 시간대">
+          <span id="hud-weather-icon">☀️</span>
+          <span id="hud-weather-temp">12°</span>
+        </button>
+
+        <button onclick="openHowToModal(0)" class="w-9 h-10 rounded-full clay-pill flex items-center justify-center text-xs font-black shrink-0 bouncy" style="color: var(--accent-deep);" title="게임방법 안내" aria-label="게임방법">?</button>
+
+        <button onclick="openKakaoModal(null)" class="w-9 h-10 rounded-full flex items-center justify-center shrink-0 bouncy shadow-md" style="background: #FEE500; color: #191919; border: 1.5px solid rgba(255,255,255,0.6);" title="카카오톡 링크 공유">
+          <span class="text-sm leading-none">💬</span>
+        </button>
+
+        <button onclick="openSavedModal()" class="h-10 px-2 rounded-full clay-pill flex items-center gap-1 text-[11px] font-extrabold shrink-0 bouncy" title="찜한 역·카페">
+          <span>❤️</span>
+          <span id="hud-saved-cnt">0</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div class="h-8 p-0.5 rounded-full clay-pill flex items-center shrink-0 text-[10.5px] font-extrabold">
+          <button onclick="setFilterMode('zone')"  id="mode-zone"  class="px-2.5 h-7 rounded-full transition">📍권역</button>
+          <button onclick="setFilterMode('line')"  id="mode-line"  class="px-2.5 h-7 rounded-full transition">🚇노선</button>
+          <button onclick="setFilterMode('brand')" id="mode-brand" class="px-2.5 h-7 rounded-full transition">☕브랜드</button>
+        </div>
+        <div id="filter-chips" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. RIGHT FLOATING COMPACT CONTROLS
+       ===================================================================== -->
+  <div class="fixed right-3 z-20 flex flex-col items-center gap-2" style="bottom: calc(128px + env(safe-area-inset-bottom, 0px));">
+    <button onclick="zoomBy(1.32)" class="w-10 h-10 rounded-full clay-pill flex items-center justify-center font-extrabold text-lg bouncy" title="확대">+</button>
+    <button onclick="zoomBy(0.76)" class="w-10 h-10 rounded-full clay-pill flex items-center justify-center font-extrabold text-lg bouncy" title="축소">−</button>
+    <button onclick="resetView()" class="w-10 h-10 rounded-full clay-pill flex items-center justify-center text-sm bouncy" title="서울 전체 보기">🗺️</button>
+  </div>
+
+  <!-- =====================================================================
+       4. ULTRA-INTUITIVE 2-TIER BOTTOM DOCK
+       ===================================================================== -->
+  <div class="fixed left-2 right-2 z-20 max-w-md mx-auto flex flex-col gap-1.5 pointer-events-none" style="bottom: calc(10px + env(safe-area-inset-bottom, 0px));">
+    <!-- Tier 1: Slim Departure + Live Mission Bar / Route Close -->
+    <div class="flex items-center justify-between gap-1.5 pointer-events-auto">
+      <div class="h-8 px-2.5 rounded-full clay-pill flex items-center gap-1.5 text-[10.5px] font-extrabold shrink-0">
+        <span>🚉 <strong id="origin-pill-name" style="color: var(--accent-deep);">혜화</strong></span>
+        <button onclick="openOriginModal()" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold text-white bouncy" style="background: var(--accent-2);">변경</button>
+      </div>
+
+      <div id="mission-bar-wrap" class="flex-1 min-w-0 flex justify-end">
+        <button onclick="executeCurrentMission()" class="h-8 px-2.5 rounded-full clay-pill flex items-center gap-1.5 text-[10.5px] font-extrabold max-w-full bouncy">
+          <span id="mission-pill-text" class="truncate">🎯 미션 1: 미남·미녀 캐릭터 선택</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[9.5px] text-white shrink-0" style="background: var(--gold);">GO</span>
+        </button>
+      </div>
+
+      <div id="route-active-pill" class="hidden flex-1 min-w-0 h-8 px-2.5 rounded-full clay-pill flex items-center justify-between gap-1.5 text-[10.5px] font-extrabold">
+        <span id="route-active-text" class="truncate">경로 표시 중</span>
+        <button onclick="clearActiveRoute()" class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold text-white shrink-0 whitespace-nowrap" style="background: var(--accent-2);">경로 닫기 ✕</button>
+      </div>
+    </div>
+
+    <!-- Tier 2: 5 Crystal-Clear Tabs -->
+    <nav class="w-full grid grid-cols-5 gap-0.5 p-1.5 rounded-[24px] clay-surface pointer-events-auto" aria-label="하단 메인 메뉴">
+      <button id="btn-gps-auto" onclick="handleAutoGps(false)" class="flex flex-col items-center justify-center py-1.5 rounded-2xl bouncy" style="color: var(--ink);">
+        <span id="btn-gps-icon" class="text-[17px] leading-none">📍</span>
+        <span class="text-[10px] font-extrabold mt-1 leading-none">내위치</span>
+      </button>
+
+      <button onclick="openHeroModal('profile')" class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl bouncy" style="color: var(--ink);">
+        <span class="relative flex items-center justify-center">
+          <img id="hud-char-thumb" src="" alt="캐릭터" class="w-5 h-5 rounded-full object-cover border border-[#F05E88]" />
+          <span id="hud-lv" class="absolute -top-1.5 -right-4 px-1 py-0.5 rounded-full text-[8px] font-extrabold text-white leading-none" style="background: var(--accent-2);">Lv.1</span>
+        </span>
+        <span class="text-[10px] font-extrabold mt-1 leading-none">✨ 캐릭터</span>
+      </button>
+
+      <button onclick="openNearbyCafes()" class="flex flex-col items-center justify-center py-1.5 rounded-2xl bouncy" style="color: var(--ink);">
+        <span class="text-[17px] leading-none">☕</span>
+        <span class="text-[10px] font-extrabold mt-1 leading-none">주변카페</span>
+      </button>
+
+      <button onclick="openChatModal()" class="relative flex flex-col items-center justify-center py-1.5 rounded-2xl bouncy" style="color: var(--ink);">
+        <span class="relative text-[17px] leading-none">
+          💬
+          <span class="absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse"></span>
+        </span>
+        <span class="text-[10px] font-extrabold mt-1 leading-none">실시간톡</span>
+      </button>
+
+      <button id="tab-howto" onclick="openHowToModal(0)" class="flex flex-col items-center justify-center py-1.5 rounded-2xl bouncy" style="color: var(--ink);">
+        <span class="text-[17px] leading-none">❓</span>
+        <span class="text-[10px] font-extrabold mt-1 leading-none">게임방법</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       5. STATION & CAFE DETAIL BOTTOM SHEET (4 TABS)
+       ===================================================================== -->
+  <div id="sheet-backdrop" onclick="closeBottomSheet()"></div>
+  <aside id="bottom-sheet" class="state-hidden">
+    <div id="sheet-handle" class="pt-2.5 pb-2 px-4 flex flex-col items-center shrink-0 cursor-grab select-none">
+      <div class="w-10 h-1.5 rounded-full mb-2" style="background: var(--border);"></div>
+      <div class="w-full flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <h2 id="sheet-station-name" class="font-cute text-xl leading-none truncate">역 이름</h2>
+          <div id="sheet-line-badges" class="flex items-center gap-1 flex-wrap"></div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sheet-fav" onclick="toggleStationFav()" class="w-8 h-8 rounded-full flex items-center justify-center text-sm bouncy" style="background: var(--clay-soft);">♡</button>
+          <button onclick="openKakaoModal(state.selectedId)" class="px-2.5 h-8 rounded-full text-[11px] font-extrabold bouncy" style="background: #FEE500; color: #191919;">💬 공유</button>
+          <button onclick="closeBottomSheet()" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold" style="background: var(--clay-soft);">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 pb-2 shrink-0 border-b" style="border-color: var(--border);">
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl" style="background: var(--clay-soft);">
+        <button onclick="switchSheetTab('cafes')"    id="tab-cafes"    class="py-1.5 rounded-xl text-[11px] font-extrabold transition">☕ 유명 카페</button>
+        <button onclick="switchSheetTab('hotspots')" id="tab-hotspots" class="py-1.5 rounded-xl text-[11px] font-extrabold transition">✨ 취향 핫플</button>
+        <button onclick="switchSheetTab('course')"   id="tab-course"   class="py-1.5 rounded-xl text-[11px] font-extrabold transition">🗓️ 반나절 코스</button>
+        <button onclick="switchSheetTab('links')"    id="tab-links"    class="py-1.5 rounded-xl text-[11px] font-extrabold transition">🔗 지도·SNS</button>
+      </div>
+    </div>
+
+    <div id="sheet-content" class="flex-1 overflow-y-auto px-4 py-3.5 space-y-3"></div>
+  </aside>
+
+  <!-- =====================================================================
+       6. BULLETPROOF MODALS (ALL USE .modal-overlay + .is-open)
+       ===================================================================== -->
+  <!-- Interactive 4-Step Game Guide Modal (modal-howto) -->
+  <div id="modal-howto" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-howto')">
+    <div class="modal-card">
+      <div class="p-4 pb-2.5 flex items-center justify-between border-b shrink-0" style="border-color: var(--border);">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold text-white" style="background: var(--accent-2);">❓ 게임방법</span>
+          <h3 class="font-cute text-base leading-none">CMS 10초 마스터 가이드</h3>
+        </div>
+        <button onclick="closeModal('modal-howto')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+
+      <!-- 4 Step Tabs -->
+      <div class="px-3.5 py-2 border-b shrink-0" style="border-color: var(--border);">
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl" style="background: var(--clay-soft);">
+          <button onclick="setHowToStep(0)" id="ht-tab-0" class="py-1.5 rounded-xl text-[10px] font-extrabold transition">1. 캐릭터</button>
+          <button onclick="setHowToStep(1)" id="ht-tab-1" class="py-1.5 rounded-xl text-[10px] font-extrabold transition">2. 역·카페</button>
+          <button onclick="setHowToStep(2)" id="ht-tab-2" class="py-1.5 rounded-xl text-[10px] font-extrabold transition">3. 탑승·체크인</button>
+          <button onclick="setHowToStep(3)" id="ht-tab-3" class="py-1.5 rounded-xl text-[10px] font-extrabold transition">4. 날씨·공유</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Step Content -->
+      <div id="howto-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <!-- Fixed Footer -->
+      <div class="p-3.5 pt-2.5 border-t space-y-2.5 shrink-0" style="border-color: var(--border); padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));">
+        <label class="flex items-center justify-center gap-2 text-[11px] font-bold cursor-pointer select-none" style="color: var(--ink-sub);">
+          <input id="howto-dont-show" type="checkbox" class="w-4 h-4 accent-[#F05E88] rounded" />
+          <span>다음부터 시작할 때 자동 팝업 보지 않기</span>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="howto-prev-btn" onclick="stepHowTo(-1)" class="py-2.5 rounded-2xl text-xs font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">◀ 이전</button>
+          <button id="howto-next-btn" onclick="stepHowTo(1)" class="py-2.5 rounded-2xl plush-pink text-xs font-extrabold bouncy">다음 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SSR Character & Adventurer Hub Modal (modal-hero) -->
+  <div id="modal-hero" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-hero')">
+    <div class="modal-card">
+      <div class="p-4 pb-2.5 flex items-start justify-between gap-2 border-b shrink-0" style="border-color: var(--border);">
+        <div class="min-w-0">
+          <h3 class="font-cute text-lg leading-tight">✨ 미남·미녀 캐릭터 & 모험가 센터</h3>
+          <p class="text-[11px] font-semibold mt-0.5" style="color: var(--ink-sub);">SSR 미남·미녀 탐험가를 선택하고 서울 카페를 정복하세요!</p>
+        </div>
+        <button onclick="closeModal('modal-hero')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div class="px-3 py-2 border-b shrink-0" style="border-color: var(--border);">
+        <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl" style="background: var(--clay-soft);">
+          <button onclick="switchHeroTab('profile')" id="hero-tab-profile" class="py-1.5 rounded-xl text-[9.5px] font-extrabold">✨ 캐릭터</button>
+          <button onclick="switchHeroTab('quests')"  id="hero-tab-quests"  class="py-1.5 rounded-xl text-[9.5px] font-extrabold">📜 퀘스트</button>
+          <button onclick="switchHeroTab('codex')"   id="hero-tab-codex"   class="py-1.5 rounded-xl text-[9.5px] font-extrabold">📖 도감</button>
+          <button onclick="switchHeroTab('rank')"    id="hero-tab-rank"    class="py-1.5 rounded-xl text-[9.5px] font-extrabold">🏆 랭킹</button>
+          <button onclick="switchHeroTab('install')" id="hero-tab-install" class="py-1.5 rounded-xl text-[9.5px] font-extrabold">📲 APK</button>
+        </div>
+      </div>
+      <div id="hero-body" class="flex-1 overflow-y-auto p-4 space-y-3" style="padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));"></div>
+    </div>
+  </div>
+
+  <!-- NPC Quick Cheer Modal (modal-npc) -->
+  <div id="modal-npc" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-npc')">
+    <div class="modal-card max-w-[330px] p-5 text-center space-y-3">
+      <div class="flex justify-center">
+        <img id="npc-modal-img" src="" alt="NPC" class="w-20 h-20 rounded-full object-cover border-4 border-[#FF87A8] shadow-md" />
+      </div>
+      <div>
+        <div id="npc-modal-name" class="font-cute text-lg">성수라떼요정</div>
+        <p id="npc-modal-say" class="text-xs font-bold mt-1" style="color: var(--ink-sub);">"성수 어니언 팡도르 방금 나왔어요! 🥐"</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeModal('modal-npc')" class="py-2.5 rounded-2xl text-xs font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">닫기</button>
+        <button onclick="cheerActiveNpc()" class="py-2.5 rounded-2xl plush-pink text-xs font-extrabold bouncy">👏 응원하기 (+15 ☕)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Weather & Time Modal (modal-weather) -->
+  <div id="modal-weather" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-weather')">
+    <div class="modal-card p-4 space-y-3.5 overflow-y-auto" style="padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute text-lg">🌤️ 서울 실시간 날씨 · 시간대</h3>
+        <button onclick="closeModal('modal-weather')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div id="weather-live-card" class="p-3.5 rounded-2xl space-y-1.5" style="background: var(--clay-soft);"></div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold">🕒 시간대 무드 전환</div>
+        <div class="grid grid-cols-5 gap-1">
+          <button onclick="setManualTod('auto')"    class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">자동</button>
+          <button onclick="setManualTod('morning')" class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌅 아침</button>
+          <button onclick="setManualTod('day')"     class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">☀️ 낮</button>
+          <button onclick="setManualTod('sunset')"  class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌇 노을</button>
+          <button onclick="setManualTod('night')"   class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌙 밤</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold">🌦️ 날씨 파티클 & EXP 버프</div>
+        <div class="grid grid-cols-5 gap-1">
+          <button onclick="setManualWeather('clear')"   class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">☀️ 맑음</button>
+          <button onclick="setManualWeather('blossom')" class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌸 벚꽃</button>
+          <button onclick="setManualWeather('rain')"    class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌧️ 비</button>
+          <button onclick="setManualWeather('snow')"    class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">❄️ 눈</button>
+          <button onclick="setManualWeather('fog')"     class="py-2 rounded-xl text-[10.5px] font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">🌫️ 안개</button>
+        </div>
+      </div>
+      <button onclick="fetchLiveSeoulWeather(true)" class="w-full py-2.5 rounded-2xl plush-pink text-xs font-extrabold bouncy">🔄 서울 실시간 날씨 다시 불러오기</button>
+    </div>
+  </div>
+
+  <!-- Live World Chat Modal (modal-chat) -->
+  <div id="modal-chat" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-chat')">
+    <div class="modal-card h-[74dvh]">
+      <div class="p-4 pb-2.5 flex items-start justify-between gap-2 border-b shrink-0" style="border-color: var(--border);">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <h3 class="font-cute text-lg leading-tight">💬 서울 카페 실시간톡</h3>
+          </div>
+          <p class="text-[11px] font-semibold mt-0.5" style="color: var(--ink-sub);">웨이팅·추천을 나누는 실시간 수다방 (AI 탐험가 참여)</p>
+        </div>
+        <button onclick="closeModal('modal-chat')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div class="px-4 py-2 border-b shrink-0" style="border-color: var(--border);">
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl" style="background: var(--clay-soft);">
+          <button onclick="setChatChannel('all')"     id="chat-ch-all"     class="py-1 rounded-xl text-[11px] font-extrabold">🌍 전체</button>
+          <button onclick="setChatChannel('guild')"   id="chat-ch-guild"   class="py-1 rounded-xl text-[11px] font-extrabold">🛡️ 길드</button>
+          <button onclick="setChatChannel('waiting')" id="chat-ch-waiting" class="py-1 rounded-xl text-[11px] font-extrabold">🥐 웨이팅제보</button>
+        </div>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+      <div class="p-3 border-t shrink-0" style="border-color: var(--border); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));">
+        <div class="flex-input-row">
+          <input id="chat-input" type="text" placeholder="메시지 입력..." class="flex-input-field h-10 px-3.5 rounded-full text-xs font-bold border outline-none" style="background: var(--clay-soft); border-color: var(--border); color: var(--ink);" onkeydown="if(event.key==='Enter') sendChatMessage()" />
+          <button onclick="sendChatMessage()" class="flex-input-btn h-10 px-4 rounded-full plush-pink text-xs font-extrabold bouncy">전송</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kakao Share Studio Modal (modal-kakao) -->
+  <div id="modal-kakao" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-kakao')">
+    <div class="modal-card p-4 space-y-3.5 overflow-y-auto" style="padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute text-lg">💬 카카오톡 링크 공유 스튜디오</h3>
+        <button onclick="closeModal('modal-kakao')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div class="p-3.5 rounded-2xl space-y-2" style="background: #BACEE0;">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm text-[#191919]">
+          <div class="h-24 p-3 flex flex-col justify-end text-white" style="background: linear-gradient(135deg, #FF87A8, #D49B4B);">
+            <span class="text-[10px] font-extrabold opacity-90">CMS [Coffee with Metro in Seoul]</span>
+            <div id="kakao-preview-title" class="font-cute text-base leading-tight mt-0.5">서울 지하철 카페 탐험 지도</div>
+          </div>
+          <div class="p-3 space-y-1">
+            <p id="kakao-preview-desc" class="text-[11px] text-gray-600 leading-relaxed">15개 전 노선 스타벅스·유명 카페 & 미남·미녀 RPG 탐험 지도!</p>
+            <div class="pt-1.5">
+              <div class="w-full py-1.5 rounded-lg bg-[#F5F5F5] text-center text-[11px] font-extrabold">지도로 바로 보기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <button onclick="executeKakaoShare('native')" class="w-full py-3 rounded-2xl text-xs font-extrabold bouncy shadow-sm" style="background: #FEE500; color: #191919;">💬 카카오톡 / 공유 시트로 바로 보내기</button>
+        <button onclick="executeKakaoShare('copy')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">📋 초대장 + 딥링크 복사하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Favorites Modal (modal-saved) -->
+  <div id="modal-saved" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-saved')">
+    <div class="modal-card">
+      <div class="p-4 flex items-center justify-between border-b shrink-0" style="border-color: var(--border);">
+        <h3 class="font-cute text-lg">❤️ 내 취향 찜 리스트</h3>
+        <button onclick="closeModal('modal-saved')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div id="saved-body" class="flex-1 overflow-y-auto p-4 space-y-3" style="padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));"></div>
+    </div>
+  </div>
+
+  <!-- Origin Station & Location Picker Modal (modal-origin) -->
+  <div id="modal-origin" class="modal-overlay" onclick="if(event.target===this) closeModal('modal-origin')">
+    <div class="modal-card p-4 space-y-3" style="padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));">
+      <div class="flex items-center justify-between shrink-0">
+        <h3 class="font-cute text-lg">🚉 출발역 · 내 위치 설정</h3>
+        <button onclick="closeModal('modal-origin')" class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bouncy" style="background: var(--clay-soft);">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 shrink-0">
+        <button onclick="closeModal('modal-origin'); handleAutoGps(false);" class="py-2.5 px-2 rounded-2xl plush-pink text-xs font-extrabold bouncy">📡 GPS 자동찾기</button>
+        <button onclick="closeModal('modal-origin'); enterPinMode();" class="py-2.5 px-2 rounded-2xl text-xs font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">👆 지도 터치로 찍기</button>
+      </div>
+      <div class="flex-input-row shrink-0">
+        <input id="origin-search" type="text" placeholder="🔍 역 이름 검색 (예: 혜화, 성수, 강남)" class="flex-input-field h-10 px-3.5 rounded-full text-xs font-bold border outline-none" style="background: var(--clay-soft); border-color: var(--border); color: var(--ink);" oninput="renderOriginList()" />
+      </div>
+      <div id="origin-list" class="grid grid-cols-3 gap-1.5 flex-1 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="px-4 py-2 rounded-full text-xs font-extrabold text-white shadow-xl text-center" style="background: #3B2B24;"></div>
+
+  <script>
+    /* =====================================================================
+       1. ENVIRONMENT SYNC, BULLETPROOF MODAL MANAGER & SAFE HELPERS
+       ===================================================================== */
+    function syncViewport() {
+      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-h', `${h}px`);
+    }
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewport);
+
+    (function adjustIframeTopPadding() {
+      try {
+        if (window.self !== window.top) document.getElementById('top-row-1').style.paddingLeft = '56px';
+      } catch (e) {
+        document.getElementById('top-row-1').style.paddingLeft = '56px';
+      }
+    })();
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('is-open'));
+    }
+    function openModal(id) {
+      closeAllModals();
+      const el = document.getElementById(id);
+      if (el) el.classList.add('is-open');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('is-open');
+    }
+
+    function safeGet(k, fallback) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      ctx.lineTo(x + rr, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+      ctx.lineTo(x, y + rr);
+      ctx.quadraticCurveTo(x, y, x + rr, y);
+      ctx.closePath();
+    }
+
+    let cmsIconDataUrl = '';
+    (function generateCms3DIcon() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 512, 512);
+      bg.addColorStop(0, '#FF9BB6'); bg.addColorStop(0.5, '#F05E88'); bg.addColorStop(1, '#8C4A3E');
+      drawRoundRect(g, 0, 0, 512, 512, 112); g.fillStyle = bg; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 10;
+      drawRoundRect(g, 22, 22, 468, 468, 96); g.stroke();
+      g.fillStyle = '#FFF7EC'; drawRoundRect(g, 146, 175, 220, 215, 42); g.fill();
+      g.fillStyle = '#C97B4B'; g.beginPath(); g.ellipse(256, 178, 108, 30, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#FFFDF9'; g.beginPath(); g.ellipse(256, 178, 66, 18, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#00A84D'; drawRoundRect(g, 110, 285, 292, 54, 27); g.fill();
+      g.fillStyle = '#FFFFFF'; g.font = '900 30px sans-serif'; g.textAlign = 'center'; g.fillText('CMS SEOUL', 256, 322);
+      g.font = '46px serif'; g.fillText('☕', 256, 130);
+      cmsIconDataUrl = c.toDataURL('image/png');
+      try {
+        const iconLink = document.createElement('link'); iconLink.rel = 'icon'; iconLink.href = cmsIconDataUrl; document.head.appendChild(iconLink);
+        const manifest = { name: 'CMS [Coffee with Metro in Seoul]', short_name: 'CMS Seoul', start_url: location.href.split('#')[0], display: 'standalone', background_color: '#FFF7EE', theme_color: '#F05E88', icons: [{ src: cmsIconDataUrl, sizes: '512x512', type: 'image/png' }] };
+        const ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' })); document.head.appendChild(ml);
+      } catch (e) {}
+    })();
+
+    /* =====================================================================
+       2. 6 HIGH-CRAFT KOREAN WEBTOON / ANIME SSR PORTRAITS (미녀 3 + 미남 3)
+       ===================================================================== */
+    const CHARACTERS = {
+      seoyeon: {
+        id:'seoyeon', name:'서연', gender:'female', tag:'✨ 미녀',
+        role:'라떼 뮤즈 · 성수 에디터',
+        aura:'#F06595', bg1:'#FFE6F0', bg2:'#FAD0C4',
+        hairMain:'#5B3427', hairDark:'#3D2017', hairHi:'#965D48',
+        eyeTop:'#5C3018', eyeBot:'#E6A15C', lip:'#E86F82',
+        skin:'#FFF0E6', skinShade:'#F4D3C2',
+        outfitMain:'#FFF6EB', outfitSub:'#E8D1BC', hairStyle:'longWave',
+        skillTitle:'스위트 라떼 뮤즈', skillDesc:'스타벅스·라떼 매장 체크인 시 EXP +35%',
+        bonusBrand:['starbucks','franchise'], expMult:1.35, beanMult:1.0, rideSpeed:1.0, weatherMult:1.0
+      },
+      kangmin: {
+        id:'kangmin', name:'강민', gender:'male', tag:'✨ 미남',
+        role:'에스프레소 디렉터 · 청담 바리스타',
+        aura:'#4C6EF5', bg1:'#E5EDFF', bg2:'#C5D5F8',
+        hairMain:'#1E222E', hairDark:'#10131A', hairHi:'#46526E',
+        eyeTop:'#1A2A52', eyeBot:'#5D8BF4', lip:'#C9847C',
+        skin:'#FCEEE4', skinShade:'#E8CBB8',
+        outfitMain:'#2A2D38', outfitSub:'#181A22', hairStyle:'comma',
+        skillTitle:'청담 로스터리 마스터', skillDesc:'스페셜티·블루보틀 체크인 시 EXP +40%',
+        bonusBrand:['specialty','bluebottle'], expMult:1.40, beanMult:1.0, rideSpeed:1.0, weatherMult:1.0
+      },
+      yuna: {
+        id:'yuna', name:'유나', gender:'female', tag:'✨ 미녀',
+        role:'베이커리 여신 · 안국 플로리스트',
+        aura:'#F59F00', bg1:'#FFF4DC', bg2:'#FFE0B2',
+        hairMain:'#B88872', hairDark:'#8A5D4B', hairHi:'#E6BEA8',
+        eyeTop:'#2B5E44', eyeBot:'#8CD49B', lip:'#EE7C88',
+        skin:'#FFF1E8', skinShade:'#F5D6C6',
+        outfitMain:'#FFF0B8', outfitSub:'#FFFFFF', hairStyle:'layeredBob',
+        skillTitle:'황금 크루아상 축복', skillDesc:'베이커리·디저트 카페 체크인 시 ☕원두 +50%',
+        bonusBrand:['bakery'], expMult:1.0, beanMult:1.50, rideSpeed:1.0, weatherMult:1.0
+      },
+      dohyun: {
+        id:'dohyun', name:'도현', gender:'male', tag:'✨ 미남',
+        role:'로스터리 프린스 · 한남 건축가',
+        aura:'#C68B59', bg1:'#FBF0E4', bg2:'#EBD0B3',
+        hairMain:'#6E5343', hairDark:'#4A3529', hairHi:'#A3826D',
+        eyeTop:'#4E321D', eyeBot:'#D49B54', lip:'#CC887E',
+        skin:'#FCEEE5', skinShade:'#EAD0BE',
+        outfitMain:'#C69A6B', outfitSub:'#FFFFFF', hairStyle:'asPerm',
+        skillTitle:'한남 익스프레스', skillDesc:'지하철 이동속도 1.8배 + 전구간 EXP +20%',
+        bonusBrand:['starbucks','bluebottle','specialty','bakery','premium','local','franchise'], expMult:1.20, beanMult:1.0, rideSpeed:1.8, weatherMult:1.0
+      },
+      harin: {
+        id:'harin', name:'하린', gender:'female', tag:'✨ 미녀',
+        role:'리저브 퀸 · 압구정 스타일리스트',
+        aura:'#9C36B5', bg1:'#F3E8FF', bg2:'#DFC5F7',
+        hairMain:'#1B1A24', hairDark:'#0E0D14', hairHi:'#4E4968',
+        eyeTop:'#3B1E6E', eyeBot:'#B48CF2', lip:'#D4486A',
+        skin:'#FFF2EB', skinShade:'#F2D2C7',
+        outfitMain:'#2B2033', outfitSub:'#E9D8FD', hairStyle:'jetStraight',
+        skillTitle:'로열 리저브 아우라', skillDesc:'프리미엄·리저브 매장 체크인 시 EXP +45%',
+        bonusBrand:['premium','starbucks'], expMult:1.45, beanMult:1.0, rideSpeed:1.0, weatherMult:1.0
+      },
+      jihoo: {
+        id:'jihoo', name:'지후', gender:'male', tag:'✨ 미남',
+        role:'콜드브루 아티스트 · 연남 포토그래퍼',
+        aura:'#1C7ED6', bg1:'#E3F2FD', bg2:'#BBDDFB',
+        hairMain:'#8C96A6', hairDark:'#5E6775', hairHi:'#D2DAE6',
+        eyeTop:'#1D4E89', eyeBot:'#66B8FF', lip:'#C78680',
+        skin:'#FDF0E8', skinShade:'#E8D0C4',
+        outfitMain:'#2B4162', outfitSub:'#FFFFFF', hairStyle:'silverMessy',
+        skillTitle:'연남 감성 렌즈', skillDesc:'날씨 버프 2배 + 감성로컬 EXP +35%',
+        bonusBrand:['local'], expMult:1.35, beanMult:1.0, rideSpeed:1.0, weatherMult:2.0
+      }
+    };
+
+    function buildPortraitSvg(id) {
+      const c = CHARACTERS[id] || CHARACTERS.seoyeon;
+      const isF = c.gender === 'female';
+      const uid = `p_${c.id}`;
+
+      // Back hair silhouette per style
+      let backHair = '';
+      if (c.hairStyle === 'longWave') {
+        backHair = `<path d="M52 108 C36 160, 28 228, 46 278 L194 278 C212 228, 204 160, 188 108 C182 54, 154 28, 120 28 C86 28, 58 54, 52 108 Z" fill="${c.hairDark}"/>
+        <path d="M58 112 C44 162, 42 224, 56 278 L184 278 C198 224, 196 162, 182 112 C176 62, 152 34, 120 34 C88 34, 64 62, 58 112 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'layeredBob') {
+        backHair = `<path d="M56 104 C44 148, 52 198, 72 216 L168 216 C188 198, 196 148, 184 104 C178 52, 152 30, 120 30 C88 30, 62 52, 56 104 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'jetStraight') {
+        backHair = `<path d="M56 96 L44 278 L196 278 L184 96 C178 48, 154 28, 120 28 C86 28, 62 48, 56 96 Z" fill="${c.hairDark}"/>
+        <path d="M62 100 L52 278 L188 278 L178 100 C172 54, 150 34, 120 34 C90 34, 68 54, 62 100 Z" fill="${c.hairMain}"/>`;
+      } else {
+        backHair = `<path d="M64 110 C58 72, 76 34, 120 32 C164 34, 182 72, 176 110 C174 134, 168 152, 162 162 L78 162 C72 152, 66 134, 64 110 Z" fill="${c.hairMain}"/>`;
+      }
+
+      // Luxury outfit per character
+      let outfit = '';
+      if (c.id === 'seoyeon') {
+        outfit = `<path d="M40 280 C44 228, 78 210, 120 210 C162 210, 196 228, 200 280 Z" fill="${c.outfitMain}" stroke="${c.outfitSub}" stroke-width="2"/>
+          <path d="M98 212 L120 250 L142 212 Z" fill="#FFFFFF"/>
+          <path d="M108 228 L120 240 L132 228" fill="none" stroke="${c.aura}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="120" cy="240" r="4" fill="${c.aura}"/>
+          <circle cx="72" cy="176" r="4" fill="#FFFDF9" stroke="#E8D1BC" stroke-width="1.2"/>
+          <circle cx="168" cy="176" r="4" fill="#FFFDF9" stroke="#E8D1BC" stroke-width="1.2"/>`;
+      } else if (c.id === 'kangmin') {
+        outfit = `<path d="M32 280 C36 226, 74 206, 120 206 C166 206, 204 226, 208 280 Z" fill="${c.outfitMain}"/>
+          <path d="M96 204 L144 204 L138 258 L102 258 Z" fill="${c.outfitSub}"/>
+          <path d="M94 208 L112 268 L84 268 Z" fill="#3B3F4F"/>
+          <path d="M146 208 L128 268 L156 268 Z" fill="#3B3F4F"/>
+          <rect x="68" y="160" width="4" height="7" rx="2" fill="#E2E8F0"/>`;
+      } else if (c.id === 'yuna') {
+        outfit = `<path d="M42 280 C48 228, 78 212, 120 212 C162 212, 192 228, 198 280 Z" fill="${c.outfitMain}"/>
+          <path d="M96 212 Q120 244 144 212 Z" fill="#FFFFFF"/>
+          <path d="M102 214 Q120 232 138 214" fill="none" stroke="#E5B94C" stroke-width="1.6"/>
+          <circle cx="120" cy="224" r="3.5" fill="#F59F00"/>`;
+      } else if (c.id === 'dohyun') {
+        outfit = `<path d="M32 280 C36 226, 74 206, 120 206 C166 206, 204 226, 208 280 Z" fill="${c.outfitMain}"/>
+          <path d="M98 206 L120 248 L142 206 Z" fill="#FFFFFF"/>
+          <path d="M84 212 L114 266 L76 266 Z" fill="#B08456"/>
+          <path d="M156 212 L126 266 L164 266 Z" fill="#B08456"/>`;
+      } else if (c.id === 'harin') {
+        outfit = `<path d="M40 280 C46 228, 78 210, 120 210 C162 210, 194 228, 200 280 Z" fill="${c.outfitMain}"/>
+          <path d="M96 210 L120 254 L144 210 Z" fill="#FFF2EB"/>
+          <path d="M102 202 Q120 210 138 202" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+          <circle cx="120" cy="208" r="4" fill="#FFFDF9"/>`;
+      } else {
+        outfit = `<path d="M34 280 C38 226, 76 208, 120 208 C164 208, 202 226, 206 280 Z" fill="${c.outfitMain}"/>
+          <path d="M98 208 Q120 226 142 208 L138 265 L102 265 Z" fill="#FFFFFF"/>`;
+      }
+
+      // Front bangs & side framing locks
+      let frontHair = '';
+      if (c.hairStyle === 'longWave') {
+        frontHair = `<path d="M64 106 C64 56, 88 34, 120 34 C152 34, 176 56, 176 106 C164 82, 144 74, 122 86 C100 74, 78 84, 64 106 Z" fill="${c.hairMain}"/>
+          <path d="M66 96 C60 138, 64 182, 74 208 C72 170, 74 134, 78 106 Z" fill="${c.hairMain}"/>
+          <path d="M174 96 C180 138, 176 182, 166 208 C168 170, 166 134, 162 106 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'layeredBob') {
+        frontHair = `<path d="M64 104 C66 56, 90 36, 120 36 C150 36, 174 56, 176 104 C160 88, 142 86, 126 100 C118 86, 102 86, 92 100 C82 88, 72 92, 64 104 Z" fill="${c.hairMain}"/>
+          <path d="M64 98 C58 134, 64 174, 78 192 C74 162, 74 132, 78 106 Z" fill="${c.hairMain}"/>
+          <path d="M176 98 C182 134, 176 174, 162 192 C166 162, 166 132, 162 106 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'jetStraight') {
+        frontHair = `<path d="M64 102 C66 54, 90 34, 120 34 C150 34, 174 54, 176 102 C164 78, 142 74, 124 94 C112 76, 86 78, 64 102 Z" fill="${c.hairMain}"/>
+          <path d="M64 96 L58 214 L76 204 L76 104 Z" fill="${c.hairMain}"/>
+          <path d="M176 96 L182 214 L164 204 L164 104 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'comma') {
+        frontHair = `<path d="M64 110 C64 56, 86 34, 120 34 C154 34, 176 56, 176 110 C166 84, 152 72, 134 74 C146 86, 144 104, 128 112 C134 94, 128 78, 110 74 C90 78, 76 92, 64 110 Z" fill="${c.hairMain}"/>`;
+      } else if (c.hairStyle === 'asPerm') {
+        frontHair = `<path d="M64 112 C62 56, 88 32, 120 32 C152 32, 178 56, 176 112 C164 88, 148 76, 126 92 C122 80, 118 80, 114 92 C92 76, 76 88, 64 112 Z" fill="${c.hairMain}"/>`;
+      } else {
+        frontHair = `<path d="M62 114 C62 54, 88 32, 120 32 C152 32, 178 54, 178 114 C166 90, 154 88, 142 108 C134 86, 124 84, 116 108 C104 86, 90 88, 80 108 C72 94, 66 100, 62 114 Z" fill="${c.hairMain}"/>`;
+      }
+
+      // Glasses for Jihoo
+      const glasses = c.id === 'jihoo' ? `
+        <g stroke="#CBD5E1" stroke-width="2" fill="rgba(255,255,255,0.14)">
+          <rect x="76" y="122" width="36" height="24" rx="10"/>
+          <rect x="128" y="122" width="36" height="24" rx="10"/>
+          <line x1="112" y1="133" x2="128" y2="133"/>
+        </g>` : '';
+
+      // Face contour: V-line for women, sculpted jaw for men
+      const facePath = isF
+        ? 'M74 110 C74 156, 92 186, 120 192 C148 186, 166 156, 166 110 C166 74, 146 58, 120 58 C94 58, 74 74, 74 110 Z'
+        : 'M72 108 C72 150, 84 178, 104 190 L120 196 L136 190 C156 178, 168 150, 168 108 C168 72, 148 56, 120 56 C92 56, 72 72, 72 108 Z';
+
+      const neckW = isF ? 28 : 36;
+      const eyeRy = isF ? 10.5 : 8.2;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+        <defs>
+          <linearGradient id="${uid}_bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c.bg1}"/><stop offset="100%" stop-color="${c.bg2}"/>
+          </linearGradient>
+          <radialGradient id="${uid}_eye" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stop-color="${c.eyeBot}"/><stop offset="65%" stop-color="${c.eyeTop}"/><stop offset="100%" stop-color="#1A1215"/>
+          </radialGradient>
+        </defs>
+        <!-- Dreamy Golden-Hour Bokeh Backdrop -->
+        <rect width="240" height="280" fill="url(#${uid}_bg)"/>
+        <circle cx="46" cy="52" r="28" fill="#FFFFFF" opacity="0.35"/>
+        <circle cx="204" cy="76" r="20" fill="#FFFFFF" opacity="0.28"/>
+        <circle cx="190" cy="184" r="32" fill="${c.aura}" opacity="0.16"/>
+        <circle cx="40" cy="196" r="22" fill="#FFFFFF" opacity="0.24"/>
+
+        ${backHair}
+
+        <!-- Neck & Collarbone -->
+        <rect x="${120 - neckW/2}" y="176" width="${neckW}" height="44" rx="10" fill="${c.skin}"/>
+        <path d="M${120 - neckW/2} 184 Q120 198 ${120 + neckW/2} 184 L${120 + neckW/2} 176 L${120 - neckW/2} 176 Z" fill="${c.skinShade}"/>
+
+        ${outfit}
+
+        <!-- Ears -->
+        <ellipse cx="72" cy="142" rx="6" ry="11" fill="${c.skin}"/>
+        <ellipse cx="168" cy="142" rx="6" ry="11" fill="${c.skin}"/>
+
+        <!-- Sculpted Anime Face -->
+        <path d="${facePath}" fill="${c.skin}"/>
+
+        <!-- Soft Cheek Blush -->
+        <ellipse cx="90" cy="150" rx="11" ry="5.5" fill="#FF8FA3" opacity="${isF ? 0.34 : 0.16}"/>
+        <ellipse cx="150" cy="150" rx="11" ry="5.5" fill="#FF8FA3" opacity="${isF ? 0.34 : 0.16}"/>
+
+        <!-- Eyebrows -->
+        <path d="M84 115 Q96 ${isF ? 110 : 112} 109 116" fill="none" stroke="${c.hairDark}" stroke-width="${isF ? 2.2 : 3}" stroke-linecap="round"/>
+        <path d="M156 115 Q144 ${isF ? 110 : 112} 131 116" fill="none" stroke="${c.hairDark}" stroke-width="${isF ? 2.2 : 3}" stroke-linecap="round"/>
+
+        <!-- Luminous Multi-Layer Anime Eyes -->
+        <!-- Left Eye -->
+        <ellipse cx="96" cy="134" rx="11" ry="${eyeRy}" fill="#FFFFFF"/>
+        <ellipse cx="97" cy="134.5" rx="7.6" ry="${eyeRy - 1}" fill="url(#${uid}_eye)"/>
+        <circle cx="97" cy="135" r="3.4" fill="#181216"/>
+        <circle cx="93.5" cy="131" r="2.6" fill="#FFFFFF"/>
+        <circle cx="100.5" cy="138" r="1.2" fill="#FFFFFF"/>
+        <path d="M83 131 Q96 ${isF ? 120 : 123} 109 131" fill="none" stroke="#1E1418" stroke-width="${isF ? 3.2 : 2.8}" stroke-linecap="round"/>
+        ${isF ? '<path d="M83 131 L79 127" stroke="#1E1418" stroke-width="2" stroke-linecap="round"/>' : ''}
+
+        <!-- Right Eye -->
+        <ellipse cx="144" cy="134" rx="11" ry="${eyeRy}" fill="#FFFFFF"/>
+        <ellipse cx="143" cy="134.5" rx="7.6" ry="${eyeRy - 1}" fill="url(#${uid}_eye)"/>
+        <circle cx="143" cy="135" r="3.4" fill="#181216"/>
+        <circle cx="139.5" cy="131" r="2.6" fill="#FFFFFF"/>
+        <circle cx="146.5" cy="138" r="1.2" fill="#FFFFFF"/>
+        <path d="M131 131 Q144 ${isF ? 120 : 123} 157 131" fill="none" stroke="#1E1418" stroke-width="${isF ? 3.2 : 2.8}" stroke-linecap="round"/>
+        ${isF ? '<path d="M157 131 L161 127" stroke="#1E1418" stroke-width="2" stroke-linecap="round"/>' : ''}
+
+        <!-- Delicate Nose -->
+        <path d="M120 144 L118 153 L122 154" fill="none" stroke="#D5A996" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Sculpted Lips -->
+        <path d="M111 168 Q120 ${isF ? 174 : 172} 129 168" fill="none" stroke="${c.lip}" stroke-width="${isF ? 2.8 : 2.2}" stroke-linecap="round"/>
+        ${isF ? `<ellipse cx="120" cy="171.5" rx="5.5" ry="2.2" fill="${c.lip}" opacity="0.45"/>` : ''}
+
+        ${glasses}
+        ${frontHair}
+
+        <!-- Glossy Anime Crescent Hair Highlight -->
+        <path d="M86 68 Q120 56 154 68" fill="none" stroke="${c.hairHi}" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+        <path d="M98 63 Q120 56 142 63" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+      </svg>`;
+    }
+
+    // Preload all 6 SSR Portrait SVG Data URLs & Canvas Image Objects
+    const PORTRAIT_URLS = {};
+    const PORTRAIT_IMGS = {};
+    Object.keys(CHARACTERS).forEach(id => {
+      const svg = buildPortraitSvg(id);
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      PORTRAIT_URLS[id] = url;
+      const img = new Image();
+      img.src = url;
+      PORTRAIT_IMGS[id] = img;
+    });
+
+    /* =====================================================================
+       3. SEOUL 15 SUBWAY LINES & COMPREHENSIVE REAL CAFE DATABASE
+       ===================================================================== */
+    const LINES = {
+      '1':  { name:'1호선', color:'#0052A4' },
+      '2':  { name:'2호선', color:'#00A84D' },
+      '3':  { name:'3호선', color:'#EF7C1C' },
+      '4':  { name:'4호선', color:'#00A5DE' },
+      '5':  { name:'5호선', color:'#996CAC' },
+      '6':  { name:'6호선', color:'#CD7C2F' },
+      '7':  { name:'7호선', color:'#747F00' },
+      '8':  { name:'8호선', color:'#E6186C' },
+      '9':  { name:'9호선', color:'#BDB092' },
+      'SB': { name:'신분당', color:'#D4003B' },
+      'SU': { name:'수인분당', color:'#F5A200' },
+      'KJ': { name:'경의중앙', color:'#77C4A3' },
+      'AR': { name:'공항철도', color:'#0090D2' },
+      'UI': { name:'우이신설', color:'#B0CE18' },
+      'SL': { name:'신림선', color:'#6789CA' }
+    };
+
+    const BRAND_META = {
+      starbucks: { name:'스타벅스', icon:'⭐', color:'#00704A' },
+      bluebottle:{ name:'블루보틀', icon:'💧', color:'#00A0DF' },
+      specialty: { name:'스페셜티', icon:'🫘', color:'#7B4B2A' },
+      bakery:    { name:'베이커리', icon:'🥐', color:'#D97724' },
+      premium:   { name:'프리미엄', icon:'👑', color:'#A87C2D' },
+      local:     { name:'트렌디·로컬', icon:'🩷', color:'#E85D88' },
+      franchise: { name:'프랜차이즈', icon:'☕', color:'#5C6B73' }
+    };
+
+    const ZONES = [
+      { id:'all',      label:'🗺️ 서울전체', lat:37.552, lng:126.988, zoom:1.05 },
+      { id:'seongsu',  label:'☕ 성수·건대', lat:37.544, lng:127.056, zoom:2.35 },
+      { id:'anguk',    label:'🏯 안국·종로', lat:37.573, lng:126.985, zoom:2.35 },
+      { id:'hyehwa',   label:'🎭 혜화·대학로', lat:37.582, lng:127.002, zoom:2.35 },
+      { id:'gangnam',  label:'👑 강남·압구정', lat:37.515, lng:127.032, zoom:2.15 },
+      { id:'hongdae',  label:'🎨 홍대·연남', lat:37.554, lng:126.922, zoom:2.35 },
+      { id:'yeouido',  label:'🌊 여의도',   lat:37.524, lng:126.925, zoom:2.35 },
+      { id:'jamsil',   label:'🗼 잠실·송파', lat:37.511, lng:127.104, zoom:2.35 },
+      { id:'hannam',   label:'🥂 한남·이태원', lat:37.537, lng:126.998, zoom:2.35 }
+    ];
+
+    const LINE_SEQUENCES = {
+      '1':  ['도봉산','창동','광운대','석계','회기','청량리','제기동','신설동','동묘앞','동대문','종로5가','종로3가','종각','시청','서울역','남영','용산','노량진','대방','신길','영등포','신도림','구로','온수','가산디지털단지','금천구청'],
+      '2':  ['시청','을지로입구','을지로3가','을지로4가','동대문역사문화공원','신당','상왕십리','왕십리','한양대','뚝섬','성수','건대입구','구의','강변','잠실나루','잠실','잠실새내','종합운동장','삼성','선릉','역삼','강남','교대','서초','방배','사당','낙성대','서울대입구','봉천','신림','구로디지털단지','대림','신도림','문래','영등포구청','당산','합정','홍대입구','신촌','이대','아현','충정로','시청'],
+      '3':  ['구파발','연신내','불광','홍제','독립문','경복궁','안국','종로3가','을지로3가','충무로','동대입구','약수','금호','옥수','압구정','신사','잠원','고속터미널','교대','남부터미널','양재','도곡','대치','수서','가락시장','오금'],
+      '4':  ['당고개','노원','창동','쌍문','수유','미아','미아사거리','길음','성신여대입구','한성대입구','혜화','동대문','동대문역사문화공원','충무로','명동','회현','서울역','숙대입구','삼각지','신용산','이촌','동작','총신대입구','사당','남태령'],
+      '5':  ['방화','김포공항','마곡','발산','화곡','까치산','목동','오목교','영등포구청','신길','여의도','여의나루','마포','공덕','충정로','서대문','광화문','종로3가','을지로4가','동대문역사문화공원','청구','왕십리','답십리','군자','아차산','광나루','천호','강동','상일동','올림픽공원','오금','마천'],
+      '6':  ['응암','불광','연신내','디지털미디어시티','월드컵경기장','마포구청','망원','합정','상수','광흥창','대흥','공덕','효창공원앞','삼각지','녹사평','이태원','한강진','약수','청구','신당','동묘앞','창신','보문','안암','고려대','석계','태릉입구','봉화산'],
+      '7':  ['도봉산','노원','하계','공릉','태릉입구','상봉','군자','어린이대공원','건대입구','뚝섬유원지','청담','강남구청','학동','논현','반포','고속터미널','내방','총신대입구','숭실대입구','보라매','대림','가산디지털단지','온수'],
+      '8':  ['암사','천호','강동구청','몽촌토성','잠실','석촌','송파','가락시장','문정','장지','복정'],
+      '9':  ['개화','김포공항','마곡나루','가양','염창','선유도','당산','국회의사당','여의도','샛강','노량진','노들','흑석','동작','구반포','신반포','고속터미널','신논현','언주','선정릉','삼성중앙','봉은사','종합운동장','석촌','송파나루','올림픽공원','중앙보훈병원'],
+      'SB': ['신사','논현','신논현','강남','양재','양재시민의숲','청계산입구'],
+      'SU': ['청량리','왕십리','서울숲','압구정로데오','강남구청','선정릉','선릉','한티','도곡','수서','복정'],
+      'KJ': ['디지털미디어시티','가좌','홍대입구','서강대','공덕','효창공원앞','용산','이촌','한남','옥수','왕십리','청량리','회기','상봉','양원'],
+      'AR': ['김포공항','마곡나루','디지털미디어시티','홍대입구','공덕','서울역'],
+      'UI': ['북한산우이','4.19민주묘지','정릉','성신여대입구','보문','신설동'],
+      'SL': ['샛강','대방','보라매','보라매공원','신림','관악산']
+    };
+
+    const ANCHOR_COORDS = {
+      '도봉산':[37.6894,127.0462],'창동':[37.6531,127.0477],'광운대':[37.6236,127.0618],'석계':[37.6148,127.0658],
+      '회기':[37.5897,127.0579],'청량리':[37.5801,127.0468],'제기동':[37.5781,127.0349],'신설동':[37.5752,127.0249],
+      '동묘앞':[37.5732,127.0165],'동대문':[37.5714,127.0097],'종로5가':[37.5709,127.0019],'종로3가':[37.5704,126.9921],
+      '종각':[37.5702,126.9831],'시청':[37.5657,126.9769],'서울역':[37.5547,126.9706],'용산':[37.5298,126.9647],
+      '노량진':[37.5142,126.9424],'대방':[37.5133,126.9264],'신길':[37.5171,126.9171],'영등포':[37.5155,126.9076],
+      '신도림':[37.5088,126.8912],'구로':[37.5030,126.8819],'온수':[37.4922,126.8233],'가산디지털단지':[37.4815,126.8826],
+      '금천구청':[37.4557,126.8940],'을지로입구':[37.5660,126.9826],'을지로3가':[37.5663,126.9910],'을지로4가':[37.5669,126.9978],
+      '동대문역사문화공원':[37.5651,127.0079],'신당':[37.5659,127.0178],'왕십리':[37.5612,127.0370],'뚝섬':[37.5471,127.0474],
+      '성수':[37.5446,127.0560],'건대입구':[37.5404,127.0692],'강변':[37.5351,127.0947],'잠실나루':[37.5207,127.1037],
+      '잠실':[37.5133,127.1001],'종합운동장':[37.5109,127.0736],'삼성':[37.5088,127.0631],'선릉':[37.5045,127.0490],
+      '역삼':[37.5006,127.0364],'강남':[37.4979,127.0276],'교대':[37.4934,127.0140],'사당':[37.4765,126.9816],
+      '서울대입구':[37.4812,126.9527],'신림':[37.4842,126.9297],'구로디지털단지':[37.4852,126.9014],'대림':[37.4929,126.8958],
+      '문래':[37.5179,126.8947],'영등포구청':[37.5249,126.8959],'당산':[37.5343,126.9022],'합정':[37.5495,126.9138],
+      '홍대입구':[37.5571,126.9244],'신촌':[37.5551,126.9369],'이대':[37.5567,126.9460],'충정로':[37.5599,126.9636],
+      '구파발':[37.6367,126.9188],'연신내':[37.6190,126.9210],'불광':[37.6104,126.9298],'경복궁':[37.5758,126.9735],
+      '안국':[37.5765,126.9854],'충무로':[37.5612,126.9943],'동대입구':[37.5590,127.0056],'약수':[37.5543,127.0106],
+      '옥수':[37.5406,127.0179],'압구정':[37.5270,127.0284],'신사':[37.5163,127.0201],'잠원':[37.5127,127.0112],
+      '고속터미널':[37.5049,127.0049],'남부터미널':[37.4850,127.0162],'양재':[37.4842,127.0346],'도곡':[37.4908,127.0553],
+      '수서':[37.4873,127.1018],'가락시장':[37.4925,127.1182],'오금':[37.5021,127.1281],'당고개':[37.6702,127.0790],
+      '노원':[37.6551,127.0613],'수유':[37.6380,127.0257],'미아':[37.6266,127.0260],'미아사거리':[37.6132,127.0300],
+      '성신여대입구':[37.5926,127.0164],'한성대입구':[37.5884,127.0062],'혜화':[37.5820,127.0019],'명동':[37.5609,126.9863],
+      '회현':[37.5585,126.9782],'삼각지':[37.5347,126.9731],'신용산':[37.5291,126.9678],'이촌':[37.5222,126.9743],
+      '동작':[37.5029,126.9793],'총신대입구':[37.4862,126.9822],'남태령':[37.4638,126.9891],'방화':[37.5774,126.8127],
+      '김포공항':[37.5624,126.8010],'까치산':[37.5317,126.8466],'목동':[37.5260,126.8642],'오목교':[37.5244,126.8751],
+      '여의도':[37.5216,126.9242],'여의나루':[37.5271,126.9329],'마포':[37.5395,126.9459],'공덕':[37.5432,126.9515],
+      '광화문':[37.5710,126.9765],'청구':[37.5602,127.0138],'군자':[37.5571,127.0795],'천호':[37.5383,127.1235],
+      '강동':[37.5358,127.1324],'상일동':[37.5567,127.1664],'올림픽공원':[37.5160,127.1308],'마천':[37.4949,127.1527],
+      '응암':[37.5986,126.9155],'디지털미디어시티':[37.5766,126.9009],'망원':[37.5560,126.9101],'상수':[37.5477,126.9228],
+      '효창공원앞':[37.5392,126.9613],'녹사평':[37.5346,126.9866],'이태원':[37.5345,126.9946],'한강진':[37.5396,127.0017],
+      '보문':[37.5852,127.0193],'안암':[37.5862,127.0290],'태릉입구':[37.6179,127.0751],'봉화산':[37.6172,127.0914],
+      '상봉':[37.5963,127.0850],'뚝섬유원지':[37.5315,127.0667],'청담':[37.5193,127.0533],'강남구청':[37.5171,127.0412],
+      '학동':[37.5142,127.0316],'논현':[37.5110,127.0214],'보라매':[37.4998,126.9204],'암사':[37.5502,127.1275],
+      '석촌':[37.5054,127.1069],'복정':[37.4700,127.1266],'개화':[37.5786,126.7981],'마곡나루':[37.5673,126.8294],
+      '선유도':[37.5380,126.8933],'샛강':[37.5172,126.9284],'노들':[37.5128,126.9532],'흑석':[37.5087,126.9637],
+      '신논현':[37.5045,127.0250],'언주':[37.5072,127.0338],'선정릉':[37.5102,127.0438],'송파나루':[37.5101,127.1131],
+      '중앙보훈병원':[37.5296,127.1427],'청계산입구':[37.4472,127.0556],'서울숲':[37.5436,127.0447],'압구정로데오':[37.5274,127.0405],
+      '양원':[37.6065,127.1079],'북한산우이':[37.6632,127.0127],'정릉':[37.6026,127.0135],'관악산':[37.4691,126.9450]
+    };
+
+    const C = (name, brand, exit, walk, sig, tip) => ({ name, brand, exit, walk, sig, tip });
+
+    const CURATED_DATA = {
+      '시청': { mood:'환구단 한옥 스벅·덕수궁 돌담길·정동길', cafes:[C('스타벅스 환구단점','starbucks','6번 출구',2,'환구단 한옥 뷰 · 전용 MD','전통 문살 스페셜'),C('스타벅스 소공동점','starbucks','7번 출구',3,'도심 클래식 오피스','조용한 좌석'),C('리에제 와플 정동','bakery','1번 출구',4,'벨기에 리에주 와플','덕수궁 돌담길 명물')], spots:['🎨 서울시립미술관(SeMA)','🥂 정동길 테라스 브런치','🛍️ 정동 감성 편집숍','🌿 덕수궁 돌담길'], course:['13:00 스타벅스 환구단점','14:30 서울시립미술관','16:30 덕수궁 돌담길'] },
+      '제기동': { mood:'경동1960 폐극장 스벅·뉴트로 시장 투어', cafes:[C('스타벅스 경동1960점','starbucks','2번 출구',5,'옛 경동극장 개조 · 계단식 좌석','서울 최고 레트로 스페셜'),C('스타벅스 제기동역점','starbucks','3번 출구',2,'초역세권 데일리','깔끔한 좌석')], spots:['🎨 금성전파사 새로고침센터','🥂 경동시장 청년몰','🛍️ 서울한방진흥센터','🌿 한옥 한방 족욕'], course:['13:30 스타벅스 경동1960점','15:00 금성전파사 체험','16:00 한옥 한방 족욕'] },
+      '동대입구': { mood:'장충라운지R 대저택·믹솔로지 바·태극당', cafes:[C('스타벅스 장충라운지R점','starbucks','2번 출구',4,'1960년대 대저택 · 믹솔로지 바','국내 최초 칵테일 리저브'),C('태극당 본점','bakery','2번 출구',2,'모나카 아이스크림 · 버터케이크','1946년 서울 최고령 빵집')], spots:['🎨 장충동 건축 산책','🥂 신라호텔 라운지','🛍️ 태극당 레트로 굿즈','🌿 장충단공원 산책'], course:['13:30 장충라운지R 믹솔로지','15:00 태극당 모나카','16:00 장충단공원 산책'] },
+      '이대': { mood:'대한민국 스타벅스 1호점·ECC 캠퍼스', cafes:[C('스타벅스 이대R점 (1호점)','starbucks','2번 출구',3,'1999년 한국 1호점 · 배꽃 엠블럼','전용 리저브 메뉴'),C('스타벅스 이대역점','starbucks','1번 출구',1,'초역세권 카공','넓은 좌석')], spots:['🎨 이화여대 ECC 건축','🥂 이대 골목 브런치','🛍️ 감성 문구·소품샵','🌿 이화 캠퍼스 산책'], course:['13:30 스타벅스 1호점','15:00 이화여대 ECC','16:30 골목 디저트'] },
+      '종각': { mood:'더종로R 국내 최대 리저브·청계천', cafes:[C('스타벅스 더종로R점','starbucks','3-1번 출구',1,'25m 그랜드 리저브 바 · 350석','국내 최대급 리저브'),C('스타벅스 종각역점','starbucks','4번 출구',1,'초역세권 오피스','빠른 픽업'),C('오우야 에스프레소바 종로','specialty','3번 출구',4,'콘파냐 · 크림 에스프레소','감각적 바')], spots:['🎨 인사동 쌈지길','🥂 센트로폴리스 브런치','🛍️ 영풍문고 종로본점','🌿 청계천 산책로'], course:['13:30 스타벅스 더종로R','15:00 인사동 쌈지길','16:30 청계천 산책'] },
+      '명동': { mood:'스타벅스 별다방·명동성당·리사르·커피리브레', cafes:[C('스타벅스 별다방점','starbucks','3번 출구',2,'한국어 애칭 공식 매장 · 벽난로','스테이트타워 남산'),C('스타벅스 명동길점','starbucks','6번 출구',3,'명동 메인 거리','넓은 2층 좌석'),C('블루보틀 명동 카페','bluebottle','8번 출구',4,'뉴올리언스 · 테이크아웃 바','모던 스페셜티'),C('커피리브레 명동성당점','specialty','8번 출구',5,'배드블러드 블렌드','명동성당 지하'),C('센터커피 명동점','specialty','8번 출구',4,'게이샤 드립 · 명동성당 뷰','스페셜티 명소'),C('리사르커피 명동점','specialty','5번 출구',5,'카페 피에노 · 에스프레소바','이탈리안 바')], spots:['🎨 명동성당 & 미디어파사드','🥂 1898광장 브런치','🛍️ 올리브영 명동타운','🌿 남산 케이블카'], course:['13:30 센터커피 명동성당뷰','15:00 올리브영 명동타운','16:30 스타벅스 별다방점'] },
+      '압구정로데오': { mood:'리저브 도산·바샤커피·누데이크·런던베이글', cafes:[C('스타벅스 리저브 도산점','starbucks','5번 출구',5,'도산공원 리저브 · 칵테일 바','럭셔리 스페셜'),C('스타벅스 청담스타R점','starbucks','4번 출구',5,'1000호점 기념 · 3층 루프탑','전용 디저트'),C('바샤커피 청담 플래그십','premium','3번 출구',6,'1910 커피 · 시그니처 크루아상','모로코 골드 럭셔리'),C('누데이크 하우스도산','premium','5번 출구',6,'피크 케이크 · 말차 라떼','젠틀몬스터 공간'),C('런던베이글뮤지엄 도산','bakery','5번 출구',6,'포테이토치즈 베이글','캐치테이블 필수'),C('카페 노티드 청담','bakery','5번 출구',5,'우유생크림 도넛','도넛 성지'),C('카멜커피 청담 · 펠트 도산','specialty','5번 출구',5,'카멜커피 · 펠트 라떼','도산공원 핫플')], spots:['🎨 하우스도산 & 송은 아트스페이스','🥂 꽁티드툴레아 도산','🛍️ 탬버린즈·디올·조말론','🌿 도산공원 산책'], course:['12:30 꽁티드툴레아 브런치','14:00 하우스도산 & 누데이크','16:00 바샤커피 or 리저브 도산'] },
+      '고속터미널': { mood:'파미에파크R 유리돔·신세계 스위트파크', cafes:[C('스타벅스 파미에파크R점','starbucks','4번 출구',3,'웅장한 유리 돔 천장 · 리저브 바','도심 속 커피의 숲'),C('폴바셋 신세계강남점','franchise','8번 출구',3,'상하목장 아이스크림 라떼','백화점 직결'),C('신세계 스위트파크','bakery','8번 출구',3,'글로벌 디저트 총집합','국내 최대 디저트존')], spots:['🎨 신세계 강남 아트월','🥂 하우스오브신세계','🛍️ 신세계 럭셔리 뷰티','🌿 반포 한강 무지개분수'], course:['13:00 하우스오브신세계','14:30 스위트파크 & 파미에파크R','16:30 반포 한강 산책'] },
+      '여의도': { mood:'더여의도R·더현대 서울·블루보틀·카멜커피', cafes:[C('스타벅스 더여의도R점','starbucks','3번 출구',4,'220석 초대형 리저브 바','비즈니스·주말 최적'),C('스타벅스 여의도IFC몰(L1)점','starbucks','3번 출구',3,'IFC몰 지하 직결','쾌적한 몰링'),C('블루보틀 여의도 (더현대)','bluebottle','3번 출구',7,'놀라 · 5층 사운즈포레스트 뷰','실내 정원 뷰'),C('카멜커피 더현대 서울','specialty','3번 출구',7,'카멜커피 · 엠에스지알','지하 2층 핫플'),C('테디뵈르하우스 & 노티드 더현대','bakery','3번 출구',7,'크루아상 · 생크림 도넛','더현대 디저트')], spots:['🎨 더현대 ALT.1 전시 & B2 팝업','🥂 세상의모든아침 50층 뷰','🛍️ 더현대 비클린·향수존','🌿 여의도 한강공원'], course:['13:00 더현대 ALT.1 & 팝업','15:00 블루보틀 사운즈포레스트','17:00 한강공원 노을 산책'] },
+      '성수': { mood:'블루보틀·어니언·누데이크·디올 성수 팝업 성지', cafes:[C('스타벅스 성수역점','starbucks','3번 출구',2,'넓은 좌석 · 콘센트 풍부','카공·미팅 최적'),C('스타벅스 성수이로점','starbucks','3번 출구',4,'연무장길 인근 쾌적 라운지','쇼핑 휴식'),C('블루보틀 성수 카페','bluebottle','1번 출구',4,'뉴올리언스 · 놀라 플로트','붉은벽돌 1호점'),C('카페 어니언 성수','bakery','2번 출구',3,'팡도르 · 아보카도 바게트','루프탑 핫플'),C('누데이크 성수','premium','3번 출구',6,'피크 케이크 · 오니와상','아트 디저트'),C('디올 성수 카페','premium','4번 출구',5,'디올 시그니처 디저트','럭셔리 인생샷'),C('카멜커피 & 로우키 & 마일스톤','specialty','4번 출구',5,'카멜커피 · 비엔나 커피','성수 로스터리')], spots:['🎨 디올 성수 & 연무장길 팝업','🥂 성수 내추럴 와인바','🛍️ 올리브영N 성수·탬버린즈','🌿 LCDC 복합문화공간'], course:['13:00 어니언 or 블루보틀','14:30 올리브영N & 팝업 투어','16:00 누데이크 & 디올 성수'] },
+      '뚝섬': { mood:'블루보틀 성수 초근접·로우키·서울숲 연결', cafes:[C('스타벅스 뚝섬역교차로점','starbucks','1번 출구',2,'성수동 서쪽 대표 스벅','쾌적한 복층'),C('블루보틀 성수 카페 (초근접)','bluebottle','1번 출구',2,'뉴올리언스 · 싱글 오리진','뚝섬 1번 출구 바로 앞')], spots:['🎨 성수동 디자인 편집숍','🥂 뚝섬 골목 브런치','🛍️ 감성 소품샵','🌿 서울숲 도보 연계'], course:['13:00 블루보틀 성수','14:30 뚝섬 골목 편집숍','16:00 서울숲 산책'] },
+      '서울숲': { mood:'센터커피 숲뷰·디뮤지엄·아뜰리에길', cafes:[C('스타벅스 서울숲역점','starbucks','1번 출구',2,'아크로포레스트 통창 뷰','주차 편리'),C('센터커피 서울숲점','specialty','4번 출구',4,'게이샤 드립 · 2층 숲 통창 뷰','서울숲 뷰 1티어')], spots:['🎨 디뮤지엄(D MUSEUM)','🥂 아뜰리에길 브런치','🛍️ 서울숲 향수·소품샵','🌿 서울숲 피크닉'], course:['13:00 디뮤지엄 전시','14:40 센터커피 서울숲','16:00 서울숲 산책'] },
+      '안국': { mood:'런던베이글·어니언 한옥·블루보틀 삼청·도토리가든', cafes:[C('스타벅스 안국역점','starbucks','6번 출구',2,'인사동·북촌 입구','한옥 감성'),C('스타벅스 북촌로점','starbucks','2번 출구',4,'북촌 한옥마을 진입로','고즈넉한 무드'),C('블루보틀 삼청 카페','bluebottle','1번 출구',10,'싱글 오리진 · 기와뷰 통창','삼청동 랜드마크'),C('런던베이글뮤지엄 안국','bakery','2번 출구',5,'포테이토치즈 베이글 · 스프','캐치테이블 필수'),C('카페 어니언 안국','bakery','3번 출구',2,'팡도르 · 한옥 마당 라떼','한옥 좌식 명당'),C('프릳츠 원서점','specialty','3번 출구',4,'아라리오 한옥 드립','정원 로스터리')], spots:['🎨 국립현대미술관(MMCA)','🥂 북촌 한옥 다이닝','🛍️ 탬버린즈 삼청·그랑핸드','🌿 창덕궁 돌담길'], course:['11:30 런던베이글 or 어니언','13:30 탬버린즈 삼청 시향','15:00 MMCA & 블루보틀 삼청'] },
+      '광화문': { mood:'테라로사·블루보틀·펠트·교보문고 스벅', cafes:[C('스타벅스 광화문점','starbucks','5번 출구',2,'광화문 광장 뷰','도심 핵심'),C('스타벅스 광화문교보문고점','starbucks','3번 출구',1,'교보문고 지하 직결','독서·혼카 최적'),C('블루보틀 광화문 카페','bluebottle','5번 출구',2,'뉴올리언스 · 청계광장 뷰','모던 바'),C('테라로사 광화문점','specialty','2번 출구',3,'오늘의 드립 · 레몬 치즈케이크','웅장한 도서관 무드'),C('펠트커피 광화문','specialty','2번 출구',4,'펠트 라떼 · 에스프레소','D타워 핫플')], spots:['🎨 세종문화회관 미술관','🥂 D타워 빌즈 브런치','🛍️ 교보문고 핫트랙스','🌿 청계천 산책로'], course:['13:00 D타워 빌즈 브런치','14:30 교보문고 & 테라로사','16:30 세종문화회관 전시'] },
+      '혜화': { mood:'대학로 연극·학림다방·독일주택·낙산공원', cafes:[C('스타벅스 대학로점','starbucks','4번 출구',2,'공연장 앞 넓은 좌석','연극 전후 최적'),C('스타벅스 마로니에공원점','starbucks','2번 출구',2,'마로니에 공원 뷰','여유로운 창가석'),C('학림다방','local','3번 출구',2,'비엔나 커피 · 크림치즈 케이크','1956년 레트로 명소'),C('독일주택','local','2번 출구',4,'한옥 마당 커피 & 크래프트','조용한 감성')], spots:['🎨 대학로 소극장 연극·뮤지컬','🥂 혜화 감성 파스타·와인','🛍️ 이화동 벽화마을 소품샵','🌿 낙산공원 성곽길 노을'], course:['14:00 학림다방 비엔나 커피','15:30 대학로 연극 관람','18:00 낙산공원 노을 산책'] },
+      '강남': { mood:'강남R·GT타워·빈브라더스·폴바셋·심야 카공', cafes:[C('스타벅스 강남R점','starbucks','11번 출구',3,'리저브 바 · 심야 23시','강남 대표 거점'),C('스타벅스 강남GT타워점','starbucks','6번 출구',3,'곡선 건축물 내 모던 스벅','넓은 좌석'),C('빈브라더스 강남','specialty','11번 출구',5,'스페셜티 드립 · 에스프레소','커피 마니아 추천'),C('알베르(ALVER)','local','11번 출구',6,'티라미수 · 4층 정원 테라스','대형 감성 카페'),C('폴바셋 강남삼성타운점','franchise','8번 출구',3,'아이스크림 라떼','서초타운')], spots:['🎨 일상비일상의틈 팝업','🥂 강남 루프탑 와인바','🛍️ 올리브영 강남타운','🌿 국기원 공원 산책'], course:['14:00 알베르 or 강남R','15:30 올리브영 강남타운','17:00 강남 감성 다이닝'] },
+      '역삼': { mood:'블루보틀 역삼·베통 소금빵·센터필드', cafes:[C('스타벅스 역삼이마트점','starbucks','2번 출구',4,'테헤란로 대형 스벅','쾌적한 좌석'),C('블루보틀 역삼 카페','bluebottle','1번 출구',3,'뉴올리언스 · 미니멀 바','테헤란로 감성'),C('베통(BETON) 역삼','bakery','3번 출구',5,'트러플 소금빵 · 바질 소금빵','소금빵 끝판왕')], spots:['🎨 센터필드 아트 로비','🥂 조선팰리스 라운지','🛍️ 센터필드 편집숍','🌿 역삼 공원 산책'], course:['13:00 베통 소금빵 겟','14:30 블루보틀 역삼','16:00 센터필드 라운지'] },
+      '삼성': { mood:'코엑스몰·별마당 도서관·센터커피·테라로사', cafes:[C('스타벅스 삼성역섬유센터R점','starbucks','4번 출구',2,'리저브 전용 바','비즈니스 핵심'),C('스타벅스 코엑스몰점','starbucks','6번 출구',2,'별마당 도서관 인접','몰 직결'),C('테라로사 코엑스점','specialty','6번 출구',4,'핸드드립 · 피칸파이','코엑스 1층'),C('센터커피 삼성점','specialty','5번 출구',5,'게이샤 스페셜티','조용한 로스터리')], spots:['🎨 코엑스 별마당 도서관','🥂 파르나스몰 다이닝','🛍️ 시코르·논픽션 파르나스','🌿 봉은사 사찰 산책'], course:['13:00 별마당 도서관','14:30 테라로사 or 센터커피','16:00 봉은사 산책'] },
+      '잠실': { mood:'롯데월드몰R·블루보틀·런던베이글·노티드월드', cafes:[C('스타벅스 롯데월드몰R점','starbucks','1번 출구',4,'월드몰 리저브 플래그십','쇼핑 휴식'),C('스타벅스 잠실대교남단R점','starbucks','2번 출구',3,'타워 뷰 150석 리저브','석촌호수 인접'),C('블루보틀 잠실 카페','bluebottle','1번 출구',4,'놀라 플로트 · 싱글 오리진','월드몰 1층'),C('런던베이글뮤지엄 잠실','bakery','1번 출구',4,'쪽파 프레첼 베이글','원격줄서기 필수'),C('카페 노티드 월드','bakery','1번 출구',5,'우유생크림 도넛','초대형 복층')], spots:['🎨 롯데뮤지엄 & 서울스카이','🥂 시그니엘 애프터눈티','🛍️ 월드몰 마뗑킴·이미스','🌿 석촌호수 둘레길'], course:['13:00 런던베이글 or 블루보틀','14:30 롯데뮤지엄 & 쇼핑','16:30 석촌호수 노을'] },
+      '홍대입구': { mood:'블루보틀 연남·테일러·리브레·하이웨스트·랜디스', cafes:[C('스타벅스 홍대공항철도역사점','starbucks','5번 출구',1,'공항철도 직결','초역세권'),C('스타벅스 홍대삼거리점','starbucks','9번 출구',4,'홍대 메인 랜드마크','심야 운영'),C('블루보틀 연남 카페','bluebottle','3번 출구',6,'뉴올리언스 · 연남동 감성','경의선 숲길'),C('커피리브레 연남점','specialty','3번 출구',5,'스페셜티 로스터리 원조','레슬링 마스크 로고'),C('테일러커피 연남점','specialty','3번 출구',6,'크림모카 · 코코프레도','크림커피 원조'),C('카페 하이웨스트 연남','bakery','3번 출구',7,'테디베어 케이크 · 스콘','유럽 주택 감성')], spots:['🎨 KT&G 상상마당 & 오브젝트','🥂 연남동 루프탑 와인바','🛍️ 올리브영 홍대타운','🌿 경의선 숲길 산책'], course:['13:30 연트럴파크 브런치','15:00 테일러커피 or 블루보틀','16:30 연남 소품샵 투어'] },
+      '합정': { mood:'합정폴리스R·블루보틀 서교·앤트러사이트·빈브라더스', cafes:[C('스타벅스 합정폴리스R점','starbucks','8번 출구',1,'210석 리저브 · 교보 직결','콘센트 완벽'),C('블루보틀 서교 카페','bluebottle','2번 출구',4,'싱글 오리진 드립','서교동 감성'),C('앤트러사이트 합정점','specialty','7번 출구',6,'공기와 꿈 · 신발공장 개조','인더스트리얼 원조')], spots:['🎨 당인리 책발전소','🥂 합정 와인 비스트로','🛍️ 메세나폴리스 우산길','🌿 망원 한강 연결'], course:['13:30 앤트러사이트 합정','15:00 당인리 책발전소','16:30 합정 비스트로'] },
+      '한강진': { mood:'한남동R·블루보틀·테라로사·앤트러사이트·마일스톤', cafes:[C('스타벅스 한남동R점','starbucks','3번 출구',4,'갤러리 무드 리저브','조용한 고급 라운지'),C('블루보틀 한남 카페','bluebottle','1번 출구',3,'지브롤터 · 통창 채광','혼카 추천'),C('테라로사 한남점','specialty','1번 출구',5,'핸드드립 · 베이커리','사운즈한남 인접'),C('앤트러사이트 한남점','specialty','1번 출구',6,'공기와 꿈 · 3층 우드 감성','한남동 필수'),C('마일스톤커피 한남','specialty','3번 출구',5,'비엔나 커피 · 티라미수','크림 맛집')], spots:['🎨 리움미술관 & 페이스갤러리','🥂 오스테리아 오르조 와인','🛍️ 논픽션·이솝·르라보','🌿 현대카드 뮤직라이브러리'], course:['13:00 리움미술관 전시','15:00 앤트러사이트 or 마일스톤','16:30 논픽션 향수 & 와인바'] },
+      '신용산': { mood:'용리단길·테디뵈르하우스·도토리가든·APMA', cafes:[C('스타벅스 신용산역점','starbucks','2번 출구',1,'아모레퍼시픽 본사 직결','건축 명소'),C('테디뵈르하우스 용산','bakery','1번 출구',4,'피스타치오 퀸아망 · 크루아상','유럽 테디베어 감성'),C('도토리가든 용산','bakery','1번 출구',5,'지브리풍 그릭요거트 · 마들렌','동화 속 카페')], spots:['🎨 아모레퍼시픽 미술관(APMA)','🥂 용리단길 다이닝 바','🛍️ 아모레 용산 뷰티','🌿 용산공원 산책'], course:['13:00 APMA 전시','15:00 테디뵈르 or 도토리가든','16:30 용리단길 다이닝'] },
+      '신사': { mood:'가로수길·랄프스커피·카페 키츠네·마일스톤·누데이크', cafes:[C('스타벅스 가로수길점','starbucks','8번 출구',4,'가로수길 메인 테라스','만남의 거점'),C('랄프스커피 가로수길','premium','8번 출구',5,'랄프스 브라우니 · 그린 머그','랄프로렌 플래그십'),C('카페 키츠네 가로수길','premium','8번 출구',6,'여우 쿠키 · 대나무 정원','메종키츠네 감성'),C('마일스톤커피 가로수길','specialty','8번 출구',7,'비엔나 커피 · 티라미수','크림 맛집')], spots:['🎨 탬버린즈·젠틀몬스터 신사','🥂 세로수길 브런치','🛍️ 이솝·르라보·아더에러','🌿 잠원 한강 산책'], course:['13:00 세로수길 브런치','14:30 랄프스커피 or 마일스톤','16:00 카페 키츠네 & 쇼핑'] },
+      '을지로3가': { mood:'커피한약방·펠트 청계천·오우야·힙지로', cafes:[C('스타벅스 을지로3가역점','starbucks','1번 출구',1,'초역세권 오피스','깔끔한 휴식'),C('커피한약방 & 혜민당','local','1번 출구',3,'필터커피 · 자개장 레트로','을지로 필수 코스'),C('펠트커피 청계천점','specialty','1번 출구',4,'펠트 에스프레소 · 라떼','모던 로스터리')], spots:['🎨 을지로 숨은 갤러리','🥂 힙지로 내추럴 와인바','🛍️ 을지로 빈티지 조명거리','🌿 청계천 수표교'], course:['15:00 커피한약방 필터커피','16:30 청계천 산책','18:00 힙지로 와인바'] },
+      '종로3가': { mood:'익선동 한옥거리·하이웨스트·청수당·자연도소금빵', cafes:[C('스타벅스 종로3가점','starbucks','1번 출구',1,'3개 노선 환승 초역세권','만남의 광장'),C('카페 하이웨스트 익선점','bakery','4번 출구',3,'스콘 · 캐릭터 케이크','한옥+유럽 감성'),C('청수당 익선','local','4번 출구',4,'수플레 카스테라 · 대나무 정원','포토존 명소')], spots:['🎨 익선동 한옥 포토존','🥂 익선동 한옥 파스타','🛍️ 익선동 향수 공방','🌿 종묘 돌담길'], course:['13:00 익선동 한옥 런치','14:30 하이웨스트 or 청수당','16:00 향수 공방 투어'] },
+      '공덕': { mood:'프릳츠 도화 본점·공덕오거리 스벅·경의선 숲길', cafes:[C('스타벅스 공덕오거리점','starbucks','5번 출구',1,'4개 노선 환승 거점','넓은 좌석'),C('프릳츠 커피 컴퍼니 도화점(본점)','specialty','8번 출구',4,'잘 되어가시나 · 크루아상','물개 로고 한옥 본점')], spots:['🎨 경의선 책거리','🥂 도화동 와인 비스트로','🛍️ 공덕 플라워 카페','🌿 경의선 숲길 산책'], course:['13:30 프릳츠 본점','15:00 경의선 숲길','16:30 도화동 다이닝'] },
+      '약수': { mood:'리사르커피 에스프레소바 본점·약수 스벅', cafes:[C('리사르커피 약수본점','specialty','7번 출구',4,'카페 피에노 · 오네로소','한국 에스프레소바 성지'),C('스타벅스 약수역점','starbucks','7번 출구',1,'3·6호선 환승 초역세권','쾌적한 좌석')], spots:['🎨 약수동 로컬 갤러리','🥂 약수 숨은 와인바','🛍️ 신당동 도보 연계','🌿 남산 자락 산책'], course:['14:00 리사르커피 본점','15:30 약수동 골목 산책','17:00 저녁 다이닝'] },
+      '학동': { mood:'이디야커피랩 초대형 플래그십·논현 가구거리', cafes:[C('이디야커피랩(EDIYA COFFEE LAB)','franchise','3번 출구',5,'500평 초대형 로스터리 · 베이커리','강남 숨은 대형 명소'),C('스타벅스 학동역점','starbucks','4번 출구',1,'초역세권 오피스','깔끔한 좌석')], spots:['🎨 논현 인테리어 쇼룸','🥂 학동 브런치','🛍️ 디자인 가구 거리','🌿 도산공원 도보권'], course:['13:30 이디야커피랩 투어','15:30 논현 쇼룸 구경','17:00 감성 저녁'] },
+      '구파발': { mood:'스타벅스 더북한산점·은평한옥마을', cafes:[C('스타벅스 더북한산점','starbucks','1번 출구',10,'북한산 파노라마 루프탑 뷰','버스 704·34번 10분')], spots:['🎨 은평한옥마을','🥂 1인1잔 한옥 다이닝','🛍️ 은평 역사한옥박물관','🌿 북한산 둘레길'], course:['12:30 은평한옥마을','14:00 스타벅스 더북한산점','16:00 진관사 계곡'] },
+      '잠원': { mood:'스타벅스 서울웨이브아트센터점·한강 선상 카페', cafes:[C('스타벅스 서울웨이브아트센터점','starbucks','4번 출구',10,'한강 위 선상 스벅 · 노을 명소','SNS 최강 리버뷰')], spots:['🎨 서울웨이브아트센터','🥂 잠원 한강 피크닉','🛍️ 가로수길 도보 연계','🌿 잠원 한강공원'], course:['15:00 잠원 한강 산책','16:00 서울웨이브아트센터 스벅','17:30 한강 선상 노을'] },
+      '뚝섬유원지': { mood:'스타벅스 뚝섬한강공원점·자양 한강 뷰', cafes:[C('스타벅스 뚝섬한강공원점','starbucks','2번 출구',3,'한강 바로 앞 리버뷰 스벅','자양동 힐링')], spots:['🎨 뚝섬 자벌레 전망대','🥂 한강 피크닉','🛍️ 건대 커먼그라운드 연계','🌿 뚝섬 한강공원'], course:['15:00 뚝섬 한강공원','16:00 스타벅스 뚝섬한강공원점','17:30 한강 야경'] },
+      '영등포': { mood:'타임스퀘어R·영등포신세계·커피리브레', cafes:[C('스타벅스 타임스퀘어R점','starbucks','5번 출구',4,'타임스퀘어 아트리움 리저브','대형 복합몰'),C('커피리브레 영등포타임스퀘어점','specialty','5번 출구',4,'스페셜티 드립 · 싱글 오리진','로스터리 명가')], spots:['🎨 타임스퀘어 아트리움','🥂 신세계 영등포 다이닝','🛍️ 영등포 원스톱 쇼핑','🌿 영등포 공원'], course:['13:30 타임스퀘어 쇼핑','15:00 타임스퀘어R or 리브레','17:00 시네마 & 저녁'] },
+      '양재': { mood:'프릳츠 양재·양재천 카페거리·꽃시장', cafes:[C('프릳츠 커피 컴퍼니 양재점','specialty','2번 출구',5,'스페셜티 드립 · 크루핀','햇살 좋은 2층'),C('스타벅스 양재역점','starbucks','1번 출구',2,'넓은 비즈니스 라운지','양재천 인접')], spots:['🎨 양재천 로컬 갤러리','🥂 양재천 테라스 브런치','🛍️ 양재 꽃시장(aT)','🌿 양재 시민의숲'], course:['13:00 프릳츠 양재점','14:30 양재천 카페거리','16:00 양재 꽃시장'] },
+      '남부터미널': { mood:'예술의전당·테라로사 예술의전당점', cafes:[C('테라로사 예술의전당점','specialty','5번 출구',8,'핸드드립 · 티라미수','전시 관람 필수'),C('스타벅스 남부터미널역점','starbucks','5번 출구',2,'공연 전 빠른 픽업','쾌적한 좌석')], spots:['🎨 예술의전당 한가람미술관','🥂 서초 이탈리안 다이닝','🛍️ 한가람 아트숍','🌿 음악분수 광장'], course:['13:00 한가람미술관 전시','15:00 테라로사 예술의전당','16:30 아트숍 & 저녁'] },
+      '노들': { mood:'노들섬 한강 뷰·테라로사 노들섬점', cafes:[C('테라로사 노들섬점','specialty','2번 출구',9,'한강뷰 핸드드립 · 피칸파이','노을 명소')], spots:['🎨 노들갤러리 & 노들서가','🥂 노들섬 잔디 피크닉','🛍️ 주말 플리마켓','🌿 한강 노을 산책'], course:['15:00 노들서가 책 구경','16:10 테라로사 노들섬','17:30 한강 노을'] },
+      '압구정': { mood:'압구정R·블루보틀 압구정·현대백화점 본점', cafes:[C('스타벅스 압구정R점','starbucks','4번 출구',2,'압구정 리저브 플래그십','럭셔리 라운지'),C('블루보틀 압구정 카페','bluebottle','3번 출구',4,'놀라 · 안다즈 지하 감성','조용한 무드')], spots:['🎨 현대백화점 갤러리','🥂 안다즈 조각보 브런치','🛍️ 현대백화점 럭셔리 뷰티','🌿 잠원 한강 산책'], course:['13:00 안다즈 브런치','14:30 블루보틀 압구정','16:00 현대백화점 쇼핑'] }
+    };
+
+    const STATIONS = [];
+    const STATION_MAP = {};
+    const GRAPH = {};
+    const BRAND_COUNTS = { starbucks:0, bluebottle:0, specialty:0, bakery:0, premium:0, local:0, franchise:0 };
+
+    (function buildMetroNetwork() {
+      Object.entries(LINE_SEQUENCES).forEach(([lineCode, seq]) => {
+        const knownIdx = [];
+        seq.forEach((name, idx) => { if (ANCHOR_COORDS[name]) knownIdx.push(idx); });
+
+        seq.forEach((name, idx) => {
+          let lat = 37.55, lng = 126.98;
+          if (ANCHOR_COORDS[name]) {
+            [lat, lng] = ANCHOR_COORDS[name];
+          } else if (knownIdx.length >= 2) {
+            let prev = knownIdx[0], next = knownIdx[knownIdx.length - 1];
+            for (let k = 0; k < knownIdx.length; k++) {
+              if (knownIdx[k] < idx) prev = knownIdx[k];
+              if (knownIdx[k] > idx) { next = knownIdx[k]; break; }
+            }
+            if (prev === next) {
+              [lat, lng] = ANCHOR_COORDS[seq[prev]];
+              lat += (idx - prev) * 0.004; lng += (idx - prev) * 0.005;
+            } else {
+              const t = (idx - prev) / (next - prev);
+              const [lat1, lng1] = ANCHOR_COORDS[seq[prev]];
+              const [lat2, lng2] = ANCHOR_COORDS[seq[next]];
+              lat = lat1 + (lat2 - lat1) * t;
+              lng = lng1 + (lng2 - lng1) * t;
+            }
+          }
+          if (!STATION_MAP[name]) {
+            const st = { id: name, name, lat, lng, lines: [], wx: 0, wy: 0 };
+            STATION_MAP[name] = st; STATIONS.push(st); GRAPH[name] = [];
+          }
+          if (!STATION_MAP[name].lines.includes(lineCode)) STATION_MAP[name].lines.push(lineCode);
+        });
+
+        for (let i = 0; i < seq.length - 1; i++) {
+          const a = seq[i], b = seq[i + 1];
+          GRAPH[a].push({ to: b, line: lineCode });
+          GRAPH[b].push({ to: a, line: lineCode });
+        }
+      });
+
+      const cLat = 37.552, cLng = 126.988;
+      STATIONS.forEach(st => {
+        const dLat = st.lat - cLat, dLng = st.lng - cLng;
+        const expand = 1 + 0.42 / (1 + Math.hypot(dLat * 1.18, dLng) * 22);
+        st.wx = 1000 + dLng * 5600 * expand;
+        st.wy = 750 - dLat * 6600 * expand;
+
+        if (CURATED_DATA[st.name]) {
+          const cd = CURATED_DATA[st.name];
+          st.mood = cd.mood; st.cafes = cd.cafes; st.spots = cd.spots; st.course = cd.course; st.isHot = true;
+        } else {
+          const h = st.name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+          const extraTypes = ['local', 'bakery', 'franchise'];
+          const b2 = extraTypes[h % extraTypes.length];
+          const b2Name = b2 === 'franchise' ? `투썸플레이스 ${st.name}역점` : b2 === 'bakery' ? `${st.name} 아티장 베이커리` : `${st.name} 감성 로스터리`;
+          st.mood = `${st.name}역 초역세권 스타벅스 & 로컬 카페`;
+          st.cafes = [
+            C(`스타벅스 ${st.name}역점`, 'starbucks', `${(h % 4) + 1}번 출구`, (h % 3) + 1, '아이스 아메리카노 · 시즌 라떼', '콘센트·카공 쾌적'),
+            C(b2Name, b2, `${((h + 2) % 6) + 1}번 출구`, (h % 4) + 2, '시그니처 라떼 · 수제 디저트', '동네 추천 핫플')
+          ];
+          st.spots = [`🎨 ${st.name} 감성 포토스팟`, `🥂 ${st.name} 브런치 & 와인`, `🛍️ ${st.name} 라이프스타일 숍`, `🌿 ${st.name} 힐링 산책로`];
+          st.course = [`13:30 스타벅스 ${st.name}역점`, `15:00 ${st.name} 골목 산책`, `16:30 ${b2Name} 디저트`];
+          st.isHot = false;
+        }
+        st.cafes.forEach(cf => { if (BRAND_COUNTS[cf.brand] !== undefined) BRAND_COUNTS[cf.brand]++; });
+      });
+    })();
+
+    /* =====================================================================
+       4. APP STATE, PLAYABLE HERO, AI NPCS (USING SSR PORTRAITS)
+       ===================================================================== */
+    const state = {
+      originId: safeGet('cms_v12_origin', '혜화'),
+      selectedId: null,
+      activeTab: 'cafes',
+      sheetState: 'hidden',
+      filterMode: 'zone',
+      activeZone: 'all',
+      activeLine: null,
+      activeBrand: null,
+      pinMode: false,
+      activeRoute: null,
+      savedStations: safeGet('cms_v12_fav_st', []),
+      rpg: safeGet('cms_v12_rpg', {
+        charId: 'seoyeon',
+        nick: '서연',
+        lv: 1,
+        exp: 0,
+        beans: 80,
+        guild: '☕ 얼죽아 기사단',
+        conquered: [],
+        tutStep: 0,
+        quests: [
+          { id:'q1', title:'스타벅스 매장 2곳 정복 체크인', cur:0, goal:2, reward:180, done:false },
+          { id:'q2', title:'베이커리 카페 1곳 정복 체크인', cur:0, goal:1, reward:150, done:false },
+          { id:'q3', title:'AI 탐험가 1회 응원하기', cur:0, goal:1, reward:100, done:false }
+        ]
+      }),
+      tod: 'day',
+      todManual: false,
+      weather: { type:'clear', temp:12, desc:'맑음', buff:'×1.2 EXP', manual:false },
+      chatChannel: 'all',
+      chatLogs: [
+        { ch:'all', nick:'Lv.9 서연 (성수에디터)', text:'성수 어니언 팡도르 방금 나왔어요! 🥐' },
+        { ch:'waiting', nick:'Lv.11 강민 (청담바리스타)', text:'안국 런던베이글 지금 캐치테이블 25분 대기 중!' },
+        { ch:'guild', nick:'Lv.12 하린 (리저브퀸)', text:'길드원분들 오늘 일일 퀘스트 같이 깨요 ⚔️' }
+      ],
+      cam: { x: 1000, y: 740, zoom: 1.05, tx: 1000, ty: 740, tzoom: 1.05 },
+      kakaoTargetId: null,
+      howtoStep: 0,
+      activeNpc: null
+    };
+
+    if (!CHARACTERS[state.rpg.charId]) state.rpg.charId = 'seoyeon';
+
+    const playerAvatar = {
+      wx: STATION_MAP[state.originId]?.wx || 1000,
+      wy: STATION_MAP[state.originId]?.wy || 740,
+      riding: false,
+      ridePath: [],
+      rideIdx: 0,
+      rideT: 0,
+      speech: '',
+      speechUntil: 0,
+      trails: []
+    };
+
+    const TRAINS = ['1','2','2','3','4','5','6','7','8','9','SB','AR'].map((code, idx) => ({
+      line: code, seq: LINE_SEQUENCES[code],
+      seg: (idx * 3) % Math.max(1, LINE_SEQUENCES[code].length - 1),
+      t: Math.random(), dir: idx % 2 === 0 ? 1 : -1, speed: 0.008 + (idx % 3) * 0.002
+    }));
+
+    const CHAR_IDS = Object.keys(CHARACTERS);
+    const NPC_NAMES = ['성수라떼뮤즈','청담에스프레소','안국베이글여신','한남로스터리','압구정리저브퀸','연남콜드브루','혜화연극러','광화문북카페','여의도노을','잠실타워뷰','을지로힙스터','신사가로수길','망원빵순이','이태원루프탑'];
+    const NPC_LINES = ['성수 어니언 팡도르 최고🥐','안국 런던베이글 웨이팅 20분!','혜화 학림다방 비엔나☕','강남R 자리 여유 있어요','연남 테일러 크림모카👍','여의도 더현대 블루보틀💧'];
+    const NPCS = NPC_NAMES.map((name, i) => {
+      const hotKeys = Object.keys(CURATED_DATA);
+      const st = STATION_MAP[hotKeys[i % hotKeys.length]] || STATIONS[0];
+      return {
+        id: i, name, charId: CHAR_IDS[i % CHAR_IDS.length],
+        wx: st.wx + (Math.random() - 0.5) * 38, wy: st.wy + (Math.random() - 0.5) * 38,
+        targetId: hotKeys[(i + 5) % hotKeys.length],
+        say: NPC_LINES[i % NPC_LINES.length]
+      };
+    });
+
+    const floatTexts = [];
+    const weatherParticles = [];
+    for (let i = 0; i < 65; i++) {
+      weatherParticles.push({ x: Math.random() * 1400, y: Math.random() * 900, vx: (Math.random() - 0.5) * 1.4, vy: 1.5 + Math.random() * 3.5, size: 2 + Math.random() * 3.5, rot: Math.random() * Math.PI * 2 });
+    }
+
+    /* =====================================================================
+       5. INTERACTIVE 4-STEP "HOW TO PLAY" GUIDE (100% WORKING!)
+       ===================================================================== */
+    const HOWTO_STEPS = [
+      {
+        title: '1단계 · 미남·미녀 캐릭터 선택',
+        desc: '한국 웹툰풍 SSR 미남 3명 · 미녀 3명 중 내 탐험가를 골라보세요! 캐릭터마다 스타벅스·블루보틀·베이커리·지하철 속도 등 고유 버프 스킬이 적용됩니다.',
+        btnLabel: '✨ 미남·미녀 캐릭터 고르기 →',
+        action: () => { closeModal('modal-howto'); openHeroModal('profile'); },
+        previewHtml: () => `
+          <div class="flex items-center justify-center gap-2 py-1">
+            ${['seoyeon','kangmin','yuna','dohyun'].map(id => `<img src="${PORTRAIT_URLS[id]}" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-md" />`).join('')}
+          </div>`
+      },
+      {
+        title: '2단계 · 역 터치 & 스타벅스·유명 카페 보기',
+        desc: '지도에서 원하는 지하철역을 누르면 주변 스타벅스 스페셜/리저브와 블루보틀·런던베이글·어니언 등 유명 카페가 바로 펼쳐집니다.',
+        btnLabel: '☕ 성수역 핫플 바로 보기 →',
+        action: () => { closeModal('modal-howto'); selectStation('성수', true, 'cafes'); },
+        previewHtml: () => `<div class="text-4xl py-1">🚇 ➡️ ☕🥐💧⭐</div>`
+      },
+      {
+        title: '3단계 · 지하철 타고 이동 & 정복 체크인',
+        desc: '카페 카드의 [🚂 타고 이동]을 누르면 내 캐릭터가 실제 노선을 따라 달려가요! 도착 후 [⚔️ 체크인]을 누르면 EXP와 ☕원두를 얻어 레벨업합니다.',
+        btnLabel: '🚂 출발역에서 성수역 타보기 →',
+        action: () => { closeModal('modal-howto'); rideSubwayTo('성수', '스타벅스 성수역점'); },
+        previewHtml: () => `<div class="text-4xl py-1">🚂💨 ⚔️ +162 EXP ✨</div>`
+      },
+      {
+        title: '4단계 · 실시간 날씨 버프 & 카톡 공유',
+        desc: '서울 실시간 날씨와 시간대에 따라 EXP 보너스 버프가 자동 적용되며, 마음에 드는 역과 카페 코스를 카카오톡 초대장으로 친구에게 바로 보낼 수 있어요.',
+        btnLabel: '💬 카톡 초대장 미리보기 →',
+        action: () => { closeModal('modal-howto'); openKakaoModal('성수'); },
+        previewHtml: () => `<div class="text-4xl py-1">🌤️ 🌸 🌧️ 💬</div>`
+      }
+    ];
+
+    function openHowToModal(step = 0) {
+      state.howtoStep = step;
+      document.getElementById('howto-dont-show').checked = !!safeGet('cms_v12_hide_howto', false);
+      renderHowToStep();
+      openModal('modal-howto');
+    }
+
+    function setHowToStep(idx) {
+      state.howtoStep = idx;
+      renderHowToStep();
+    }
+
+    function renderHowToStep() {
+      const s = HOWTO_STEPS[state.howtoStep];
+      [0,1,2,3].forEach(i => {
+        const b = document.getElementById(`ht-tab-${i}`);
+        if (i === state.howtoStep) { b.style.background = 'var(--clay-solid)'; b.style.color = 'var(--accent-deep)'; }
+        else { b.style.background = 'transparent'; b.style.color = 'var(--ink-sub)'; }
+      });
+
+      document.getElementById('howto-body').innerHTML = `
+        <div class="p-4 rounded-3xl text-center space-y-2.5" style="background: var(--clay-soft);">
+          ${s.previewHtml()}
+          <div class="font-cute text-lg leading-snug" style="color: var(--accent-deep);">${s.title}</div>
+          <p class="text-xs font-semibold leading-relaxed" style="color: var(--ink);">${s.desc}</p>
+        </div>
+        <button onclick="HOWTO_STEPS[${state.howtoStep}].action()" class="w-full py-3 rounded-2xl text-xs font-extrabold border-2 bouncy" style="background: var(--clay-solid); border-color: var(--accent-1); color: var(--accent-deep);">
+          ${s.btnLabel}
+        </button>
+      `;
+      document.getElementById('howto-prev-btn').style.opacity = state.howtoStep === 0 ? '0.45' : '1';
+      document.getElementById('howto-next-btn').textContent = state.howtoStep === 3 ? '🎮 지금 바로 시작!' : '다음 ▶';
+    }
+
+    function stepHowTo(dir) {
+      safeSet('cms_v12_hide_howto', document.getElementById('howto-dont-show').checked);
+      if (dir < 0 && state.howtoStep === 0) return;
+      if (dir > 0 && state.howtoStep === 3) { closeModal('modal-howto'); return; }
+      state.howtoStep += dir;
+      renderHowToStep();
+    }
+
+    function updateMissionBar() {
+      const el = document.getElementById('mission-pill-text');
+      const t = state.rpg.tutStep;
+      if (t === 0) el.textContent = '🎯 미션 1: 미남·미녀 캐릭터 선택';
+      else if (t === 1) el.textContent = '🎯 미션 2: 역 터치해 카페 보기';
+      else if (t === 2) el.textContent = '🎯 미션 3: [🚂 타고 이동] 해보기';
+      else if (t === 3) el.textContent = '🎯 미션 4: 첫 카페 체크인하기';
+      else {
+        const nextQ = state.rpg.quests.find(q => !q.done);
+        el.textContent = nextQ ? `📜 ${nextQ.title} (${nextQ.cur}/${nextQ.goal})` : '🏆 오늘의 모든 미션 완료!';
+      }
+    }
+
+    function executeCurrentMission() {
+      const t = state.rpg.tutStep;
+      if (t === 0) { openHeroModal('profile'); showToast('마음에 드는 미남·미녀 캐릭터를 골라보세요! ✨'); }
+      else if (t === 1) { selectStation('성수', true, 'cafes'); showToast('성수역의 스타벅스와 유명 카페를 구경해보세요! ☕'); }
+      else if (t === 2) { selectStation('안국', true, 'cafes'); showToast('카페 카드의 [🚂 타고 이동] 버튼을 눌러보세요!'); }
+      else if (t === 3) { selectStation(state.originId || '성수', true, 'cafes'); showToast('카페 카드의 [⚔️ 체크인] 버튼을 눌러보세요!'); }
+      else { openHeroModal('quests'); }
+    }
+
+    function advanceTutorial(stepDone) {
+      if (state.rpg.tutStep === stepDone) {
+        state.rpg.tutStep = stepDone + 1;
+        addExp(40, 15);
+        saveRpg();
+        updateMissionBar();
+      }
+    }
+
+    /* =====================================================================
+       6. DIJKSTRA SHORTEST-TRANSFER SUBWAY ROUTING ENGINE
+       ===================================================================== */
+    function findShortestRoute(startId, endId) {
+      if (!STATION_MAP[startId] || !STATION_MAP[endId] || startId === endId) return null;
+      const dist = {}, prev = {}, pq = [{ id: startId, line: null, cost: 0 }];
+      dist[`${startId}|null`] = 0;
+      let bestEndKey = null, bestEndCost = Infinity;
+
+      while (pq.length) {
+        pq.sort((a, b) => a.cost - b.cost);
+        const cur = pq.shift();
+        const curKey = `${cur.id}|${cur.line}`;
+        if (cur.cost > (dist[curKey] ?? Infinity)) continue;
+        if (cur.id === endId) {
+          if (cur.cost < bestEndCost) { bestEndCost = cur.cost; bestEndKey = curKey; }
+          break;
+        }
+        for (const edge of (GRAPH[cur.id] || [])) {
+          const isTransfer = cur.line && cur.line !== edge.line;
+          const nextCost = cur.cost + 2.2 + (isTransfer ? 5.5 : 0);
+          const nextKey = `${edge.to}|${edge.line}`;
+          if (nextCost < (dist[nextKey] ?? Infinity)) {
+            dist[nextKey] = nextCost;
+            prev[nextKey] = { key: curKey };
+            pq.push({ id: edge.to, line: edge.line, cost: nextCost });
+          }
+        }
+      }
+      if (!bestEndKey) return null;
+
+      const path = [];
+      let k = bestEndKey;
+      while (k) {
+        const [id, line] = k.split('|');
+        path.unshift({ id, line: line === 'null' ? null : line });
+        k = prev[k] ? prev[k].key : null;
+      }
+      const transfers = [];
+      for (let i = 1; i < path.length - 1; i++) {
+        if (path[i].line && path[i + 1].line && path[i].line !== path[i + 1].line) {
+          transfers.push({ station: path[i].id, from: path[i].line, to: path[i + 1].line });
+        }
+      }
+      const mins = Math.max(3, Math.round((path.length - 1) * 2.2 + transfers.length * 4));
+      return { path, transfers, mins };
+    }
+
+    function navigateToCafe(stationId, cafeName) {
+      const origin = state.originId || '혜화';
+      if (origin === stationId) { showToast(`이미 [${stationId}역]에 계세요! 바로 출구로 이동해보세요 ☕`); return; }
+      const route = findShortestRoute(origin, stationId);
+      if (!route) { showToast('경로를 계산할 수 없어요.'); return; }
+      state.activeRoute = { ...route, destId: stationId, destCafe: cafeName };
+
+      document.getElementById('route-active-text').textContent = `${origin}→${stationId} (${route.mins}분·환승${route.transfers.length})`;
+      document.getElementById('route-active-pill').classList.remove('hidden');
+      document.getElementById('mission-bar-wrap').classList.add('hidden');
+
+      const s1 = STATION_MAP[origin], s2 = STATION_MAP[stationId];
+      state.cam.tx = (s1.wx + s2.wx) / 2; state.cam.ty = (s1.wy + s2.wy) / 2; state.cam.tzoom = 1.65;
+      closeBottomSheet();
+      showToast(`🚇 ${origin}역 → ${stationId}역 (약 ${route.mins}분) 경로를 지도에 표시했어요!`);
+    }
+
+    function rideSubwayTo(stationId, cafeName) {
+      const origin = state.originId || '혜화';
+      const route = origin === stationId ? { path: [{ id: stationId, line: null }], transfers: [], mins: 0 } : findShortestRoute(origin, stationId);
+      if (!route) return;
+      state.activeRoute = route.path.length > 1 ? { ...route, destId: stationId, destCafe: cafeName } : null;
+      if (state.activeRoute) {
+        document.getElementById('route-active-text').textContent = `🚂 ${origin}→${stationId} 탑승 중!`;
+        document.getElementById('route-active-pill').classList.remove('hidden');
+        document.getElementById('mission-bar-wrap').classList.add('hidden');
+      }
+      playerAvatar.riding = true;
+      playerAvatar.ridePath = route.path.map(p => STATION_MAP[p.id]);
+      playerAvatar.rideIdx = 0; playerAvatar.rideT = 0;
+      playerAvatar.speech = '출발~🚂'; playerAvatar.speechUntil = performance.now() + 2200;
+      closeBottomSheet();
+      advanceTutorial(2);
+      showToast(`🚂 [${stationId}역]으로 지하철을 타고 출발합니다!`);
+    }
+
+    function clearActiveRoute() {
+      state.activeRoute = null;
+      document.getElementById('route-active-pill').classList.add('hidden');
+      document.getElementById('mission-bar-wrap').classList.remove('hidden');
+    }
+
+    /* =====================================================================
+       7. HIGH-DPI 2D CANVAS RENDERER (PORTRAIT MEDALLIONS + ZERO OCCLUSION)
+       ===================================================================== */
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    let viewW = window.innerWidth, viewH = window.innerHeight;
+    let screenStations = [], screenCafePins = [], screenNpcs = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function worldToScreen(wx, wy) {
+      return { sx: (wx - state.cam.x) * state.cam.zoom + viewW / 2, sy: (wy - state.cam.y) * state.cam.zoom + viewH / 2 };
+    }
+    function screenToWorld(sx, sy) {
+      return { wx: (sx - viewW / 2) / state.cam.zoom + state.cam.x, wy: (sy - viewH / 2) / state.cam.zoom + state.cam.y };
+    }
+    function rectsOverlap(a, b) {
+      return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
+    }
+
+    function getPalette() {
+      if (state.tod === 'night') return { bg:'#161B2E', hill:'#202945', river:'#1D3A5F', labelBg:'rgba(24,30,50,0.92)', labelText:'#F8F3EC', labelBorder:'rgba(255,255,255,0.22)' };
+      if (state.tod === 'sunset') return { bg:'#FCE6D6', hill:'#F2CEB8', river:'#8AB8D0', labelBg:'rgba(255,250,245,0.95)', labelText:'#3B2B24', labelBorder:'rgba(140,94,74,0.25)' };
+      if (state.tod === 'morning') return { bg:'#FFF7EC', hill:'#E7F2E2', river:'#9CD4EB', labelBg:'rgba(255,255,255,0.95)', labelText:'#3B2B24', labelBorder:'rgba(95,65,48,0.18)' };
+      return { bg:'#FBF4E6', hill:'#E3EEDB', river:'#98D2E8', labelBg:'rgba(255,253,249,0.95)', labelText:'#3B2B24', labelBorder:'rgba(95,65,48,0.18)' };
+    }
+
+    function drawPortraitMedallion(x, y, radius, charId, borderColor, alpha = 1) {
+      const img = PORTRAIT_IMGS[charId];
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, radius - 1.5, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(img, x - radius, y - radius * 0.95, radius * 2, radius * 2.33);
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = radius > 14 ? 2.6 : 1.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMapFrame(now) {
+      state.cam.x += (state.cam.tx - state.cam.x) * 0.14;
+      state.cam.y += (state.cam.ty - state.cam.y) * 0.14;
+      state.cam.zoom += (state.cam.tzoom - state.cam.zoom) * 0.14;
+
+      const pal = getPalette();
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      // PASS 1: Ghibli Pastel Hills & Han River
+      ctx.save();
+      ctx.fillStyle = pal.hill;
+      [[980,320,210,95],[1020,775,115,65],[810,1180,190,90],[1520,620,140,80]].forEach(([hx,hy,rx,ry]) => {
+        const p = worldToScreen(hx, hy);
+        ctx.beginPath(); ctx.ellipse(p.sx, p.sy, rx * state.cam.zoom, ry * state.cam.zoom, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      const riverPts = [[120,760],[420,835],[680,880],[920,910],[1140,865],[1380,810],[1620,765],[1880,720]];
+      ctx.beginPath();
+      riverPts.forEach(([rx,ry], i) => { const p = worldToScreen(rx, ry); if (i === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); });
+      ctx.strokeStyle = pal.river; ctx.lineWidth = Math.max(22, 42 * state.cam.zoom); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+
+      const duckT = (now * 0.00018) % 1;
+      const duckP = worldToScreen(680 + Math.sin(duckT * Math.PI * 2) * 140, 892 + Math.cos(duckT * Math.PI * 2) * 8);
+      ctx.font = `${Math.max(12, 14 * state.cam.zoom)}px serif`; ctx.textAlign = 'center'; ctx.fillText('🐤', duckP.sx, duckP.sy);
+      ctx.restore();
+
+      // PASS 2: Cute Landmarks
+      ctx.save(); ctx.globalAlpha = 0.72;
+      [{wx:1015,wy:772,e:'🗼'},{wx:1530,wy:885,e:'🏙️'},{wx:925,wy:585,e:'🏯'},{wx:650,wy:890,e:'🏢'},{wx:1325,wy:725,e:'☕'},{wx:1105,wy:640,e:'🛸'}].forEach(lm => {
+        const p = worldToScreen(lm.wx, lm.wy);
+        ctx.font = `${Math.max(14, 18 * Math.min(state.cam.zoom, 1.5))}px serif`; ctx.textAlign = 'center'; ctx.fillText(lm.e, p.sx, p.sy);
+      });
+      ctx.restore();
+
+      // PASS 3: 15 Seoul Subway Lines
+      Object.entries(LINE_SEQUENCES).forEach(([code, seq]) => {
+        const isLineSel = !state.activeLine || state.activeLine === code;
+        ctx.save(); ctx.beginPath();
+        seq.forEach((name, idx) => {
+          const st = STATION_MAP[name]; if (!st) return;
+          const p = worldToScreen(st.wx, st.wy);
+          if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        });
+        ctx.strokeStyle = LINES[code].color;
+        ctx.lineWidth = (code === '2' ? 4.8 : 3.6) * Math.min(Math.max(state.cam.zoom * 0.75, 0.8), 1.55);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.globalAlpha = state.activeRoute ? 0.25 : (isLineSel ? 0.88 : 0.14);
+        ctx.stroke(); ctx.restore();
+      });
+
+      if (state.activeRoute && state.activeRoute.path.length > 1) {
+        ctx.save(); ctx.beginPath();
+        state.activeRoute.path.forEach((step, idx) => {
+          const st = STATION_MAP[step.id]; const p = worldToScreen(st.wx, st.wy);
+          if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        });
+        ctx.strokeStyle = '#FF5E8A'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.shadowColor = '#FF5E8A'; ctx.shadowBlur = 14; ctx.stroke(); ctx.restore();
+      }
+
+      // PASS 4: Animated Mini Trains
+      TRAINS.forEach(tr => {
+        tr.t += tr.speed;
+        if (tr.t >= 1) { tr.t = 0; tr.seg += tr.dir; if (tr.seg >= tr.seq.length - 1) { tr.seg = tr.seq.length - 2; tr.dir = -1; } if (tr.seg < 0) { tr.seg = 0; tr.dir = 1; } }
+        const sA = STATION_MAP[tr.seq[tr.seg]], sB = STATION_MAP[tr.seq[tr.seg + 1]];
+        if (!sA || !sB) return;
+        const p = worldToScreen(sA.wx + (sB.wx - sA.wx) * tr.t, sA.wy + (sB.wy - sA.wy) * tr.t);
+        if (p.sx < -20 || p.sx > viewW + 20 || p.sy < -20 || p.sy > viewH + 20) return;
+        ctx.save(); ctx.fillStyle = LINES[tr.line].color; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.5;
+        drawRoundRect(ctx, p.sx - 6, p.sy - 4, 12, 8, 4); ctx.fill(); ctx.stroke(); ctx.restore();
+      });
+
+      // PASS 5: Station Dots
+      screenStations = [];
+      const visibleStations = [];
+      STATIONS.forEach(st => {
+        const p = worldToScreen(st.wx, st.wy);
+        if (p.sx < -40 || p.sx > viewW + 40 || p.sy < -40 || p.sy > viewH + 40) return;
+        const isMatch = (!state.activeLine || st.lines.includes(state.activeLine)) && (!state.activeBrand || st.cafes.some(c => c.brand === state.activeBrand));
+        const isTransfer = st.lines.length > 1, isOrigin = st.id === state.originId, isSelected = st.id === state.selectedId;
+        const isConquered = state.rpg.conquered.includes(st.id);
+        let prio = isSelected || isOrigin ? 100 : (st.isHot ? 60 : (isTransfer ? 40 : 1));
+        const showLabel = isSelected || isOrigin || (state.cam.zoom >= 1.55) || (state.cam.zoom >= 1.15 && (st.isHot || isTransfer)) || (st.isHot && isMatch);
+
+        screenStations.push({ st, sx: p.sx, sy: p.sy });
+        visibleStations.push({ st, sx: p.sx, sy: p.sy, prio, showLabel, isMatch, isTransfer, isSelected, isOrigin });
+
+        ctx.save(); ctx.globalAlpha = isMatch ? 1 : 0.2;
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, isTransfer ? 5.5 : 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = isConquered ? '#FFD166' : '#FFFFFF'; ctx.fill();
+        ctx.lineWidth = isTransfer ? 2.4 : 1.8;
+        ctx.strokeStyle = isSelected ? '#F05E88' : (isTransfer ? '#3B2B24' : LINES[st.lines[0]].color);
+        ctx.stroke(); ctx.restore();
+      });
+
+      // PASS 6: PRE-COMPUTE STATION NAME LABELS FIRST (8-DIRECTION SMART PLACEMENT)
+      const occupiedLabelRects = [], placedLabels = [];
+      const hudTop = 94, hudBottom = viewH - 124, hudLeft = 6, hudRight = viewW - 6;
+      ctx.font = '800 10.5px "Noto Sans KR", sans-serif';
+      visibleStations.filter(v => v.showLabel && v.isMatch).sort((a, b) => b.prio - a.prio).forEach(v => {
+        const text = v.st.name, tw = ctx.measureText(text).width, pw = tw + 12, ph = 18;
+        const dirs = [[0,14],[pw/2+10,0],[-(pw/2+10),0],[0,-16],[pw/2+8,12],[-(pw/2+8),12],[pw/2+8,-12],[-(pw/2+8),-12]];
+        for (const [dx, dy] of dirs) {
+          const rx = v.sx + dx - pw / 2, ry = v.sy + dy - ph / 2;
+          if (rx < hudLeft || rx + pw > hudRight || ry < hudTop || ry + ph > hudBottom) continue;
+          const padded = { x: rx - 4, y: ry - 4, w: pw + 8, h: ph + 8 };
+          if (!occupiedLabelRects.some(o => rectsOverlap(o, padded))) {
+            occupiedLabelRects.push(padded); placedLabels.push({ v, rx, ry, pw, ph, text }); break;
+          }
+        }
+      });
+
+      // PASS 7: SLIM CAFE BRAND PINS (12-ANGLE PLACEMENT AVOIDING STATION LABELS)
+      screenCafePins = [];
+      if (state.cam.zoom >= 1.45 || state.activeBrand) {
+        visibleStations.filter(v => v.isMatch && (v.st.isHot || state.cam.zoom >= 1.85 || state.activeBrand)).forEach(v => {
+          const cafes = state.activeBrand ? v.st.cafes.filter(c => c.brand === state.activeBrand) : v.st.cafes.slice(0, 2);
+          cafes.forEach((cafe, cIdx) => {
+            const bm = BRAND_META[cafe.brand] || BRAND_META.local;
+            const pinR = 9.5, distR = 20 + cIdx * 3;
+            for (let a = 0; a < 12; a++) {
+              const ang = (-Math.PI / 2) + (a * Math.PI * 2 / 12) + cIdx * 0.52;
+              const px = v.sx + Math.cos(ang) * distR, py = v.sy + Math.sin(ang) * distR;
+              if (px < hudLeft + 10 || px > hudRight - 10 || py < hudTop + 10 || py > hudBottom - 10) continue;
+              const pinRect = { x: px - pinR - 2, y: py - pinR - 2, w: (pinR + 2) * 2, h: (pinR + 2) * 2 };
+              if (!occupiedLabelRects.some(o => rectsOverlap(o, pinRect))) {
+                occupiedLabelRects.push(pinRect);
+                ctx.save(); ctx.strokeStyle = bm.color; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.55;
+                ctx.beginPath(); ctx.moveTo(v.sx, v.sy); ctx.lineTo(px, py); ctx.stroke(); ctx.restore();
+                ctx.save(); ctx.beginPath(); ctx.arc(px, py, pinR, 0, Math.PI * 2);
+                ctx.fillStyle = bm.color; ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
+                ctx.font = '10px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(bm.icon, px, py + 0.5); ctx.restore();
+                screenCafePins.push({ x: px, y: py, r: pinR + 4, stationId: v.st.id });
+                break;
+              }
+            }
+          });
+        });
+      }
+
+      // PASS 8: 14 ROAMING AI EXPLORER NPCS (REAL SSR PORTRAIT MEDALLIONS!)
+      screenNpcs = [];
+      NPCS.forEach(npc => {
+        const tgt = STATION_MAP[npc.targetId];
+        if (tgt) {
+          const dx = tgt.wx - npc.wx, dy = tgt.wy - npc.wy, d = Math.hypot(dx, dy);
+          if (d < 6) { const keys = Object.keys(CURATED_DATA); npc.targetId = keys[Math.floor(Math.random() * keys.length)]; }
+          else { npc.wx += (dx / d) * 0.42; npc.wy += (dy / d) * 0.42; }
+        }
+        const p = worldToScreen(npc.wx, npc.wy);
+        if (p.sx < -20 || p.sx > viewW + 20 || p.sy < -20 || p.sy > viewH + 20) return;
+        const behindLabel = occupiedLabelRects.some(o => rectsOverlap(o, { x: p.sx - 12, y: p.sy - 12, w: 24, h: 24 }));
+        screenNpcs.push({ npc, x: p.sx, y: p.sy, r: 15 });
+        const nChar = CHARACTERS[npc.charId] || CHARACTERS.seoyeon;
+        drawPortraitMedallion(p.sx, p.sy, 11.5, npc.charId, nChar.aura, behindLabel ? 0.35 : 0.96);
+      });
+
+      // PASS 9: STATION NAME LABELS (HIGH Z-ORDER)
+      placedLabels.forEach(({ v, rx, ry, pw, ph, text }) => {
+        ctx.save();
+        drawRoundRect(ctx, rx, ry, pw, ph, 9);
+        ctx.fillStyle = v.isSelected ? '#F05E88' : pal.labelBg; ctx.fill();
+        ctx.strokeStyle = v.isSelected ? '#FFFFFF' : pal.labelBorder; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.font = '800 10.5px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = v.isSelected ? '#FFFFFF' : pal.labelText;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, rx + pw / 2, ry + ph / 2 + 0.5);
+        ctx.restore();
+      });
+
+      // PASS 10: PLAYABLE SSR PORTRAIT MEDALLION (BOBBING + SPARKLE TRAIL + COLLISION-FREE OFFSET)
+      const ch = CHARACTERS[state.rpg.charId] || CHARACTERS.seoyeon;
+      if (playerAvatar.riding && playerAvatar.ridePath.length > 1) {
+        playerAvatar.rideT += 0.045 * ch.rideSpeed;
+        if (Math.random() < 0.45) {
+          const sp = worldToScreen(playerAvatar.wx, playerAvatar.wy);
+          playerAvatar.trails.push({ x: sp.sx, y: sp.sy, alpha: 0.9, r: 4 });
+        }
+        if (playerAvatar.rideT >= 1) {
+          playerAvatar.rideT = 0; playerAvatar.rideIdx++;
+          if (playerAvatar.rideIdx >= playerAvatar.ridePath.length - 1) {
+            const dest = playerAvatar.ridePath[playerAvatar.ridePath.length - 1];
+            playerAvatar.wx = dest.wx; playerAvatar.wy = dest.wy; playerAvatar.riding = false;
+            playerAvatar.speech = `${dest.name} 도착!✨`; playerAvatar.speechUntil = performance.now() + 2600;
+            setOriginStation(dest.id, true);
+            showToast(`🎉 [${dest.name}역]에 도착했어요! 카페 체크인을 해보세요!`);
+          }
+        }
+        if (playerAvatar.riding) {
+          const a = playerAvatar.ridePath[playerAvatar.rideIdx], b = playerAvatar.ridePath[playerAvatar.rideIdx + 1];
+          playerAvatar.wx = a.wx + (b.wx - a.wx) * playerAvatar.rideT;
+          playerAvatar.wy = a.wy + (b.wy - a.wy) * playerAvatar.rideT;
+        }
+      }
+
+      for (let i = playerAvatar.trails.length - 1; i >= 0; i--) {
+        const tr = playerAvatar.trails[i];
+        tr.alpha -= 0.035; tr.r *= 0.96;
+        if (tr.alpha <= 0) { playerAvatar.trails.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = tr.alpha; ctx.fillStyle = ch.aura;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+
+      const avBase = worldToScreen(playerAvatar.wx, playerAvatar.wy);
+      if (avBase.sx > -60 && avBase.sx < viewW + 60 && avBase.sy > -60 && avBase.sy < viewH + 60) {
+        const badgeText = `Lv.${state.rpg.lv} ${state.rpg.nick}`;
+        ctx.font = '800 10px "Noto Sans KR", sans-serif';
+        const bw = ctx.measureText(badgeText).width + 14, bh = 17;
+        const bob = Math.sin(now * 0.005) * 2.5;
+        const offsets = [[0,-38],[40,-24],[-40,-24],[0,42],[46,16],[-46,16],[54,-38],[-54,-38]];
+        let ax = avBase.sx, ay = avBase.sy - 38;
+        for (const [ox, oy] of offsets) {
+          const cx = avBase.sx + ox, cy = avBase.sy + oy;
+          const totalBox = { x: cx - Math.max(bw/2, 18), y: cy - 20 - bh - 4, w: Math.max(bw, 36), h: 40 + bh };
+          if (totalBox.x < hudLeft || totalBox.x + totalBox.w > hudRight || totalBox.y < hudTop || totalBox.y + totalBox.h > hudBottom) continue;
+          if (!occupiedLabelRects.some(o => rectsOverlap(o, totalBox))) { ax = cx; ay = cy; break; }
+        }
+        ay += bob;
+
+        const pulseR = 6 + ((now * 0.014) % 12);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(avBase.sx, avBase.sy, pulseR, 0, Math.PI * 2);
+        ctx.strokeStyle = ch.aura; ctx.globalAlpha = Math.max(0, 1 - pulseR / 18); ctx.lineWidth = 2; ctx.stroke();
+        ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.setLineDash([3, 3]);
+        ctx.moveTo(avBase.sx, avBase.sy); ctx.lineTo(ax, ay); ctx.strokeStyle = ch.aura; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+        ctx.restore();
+
+        // Real SSR Portrait Medallion!
+        drawPortraitMedallion(ax, ay, 18.5, ch.id, ch.aura, 1);
+
+        // Name badge ABOVE head
+        ctx.save();
+        const bx = ax - bw / 2, by = ay - 21 - bh;
+        drawRoundRect(ctx, bx, by, bw, bh, 8.5);
+        ctx.fillStyle = '#3B2B24'; ctx.fill(); ctx.strokeStyle = '#FFD166'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.font = '800 10px "Noto Sans KR", sans-serif'; ctx.fillStyle = '#FFE4A0';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(badgeText, ax, by + bh / 2 + 0.5);
+
+        if (playerAvatar.speech && now < playerAvatar.speechUntil) {
+          const sw = ctx.measureText(playerAvatar.speech).width + 14;
+          drawRoundRect(ctx, ax - sw / 2, by - 21, sw, 18, 9);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = ch.aura; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = '#3B2B24'; ctx.fillText(playerAvatar.speech, ax, by - 12);
+        }
+        ctx.restore();
+      }
+
+      // PASS 11: Floating EXP & Weather Particles
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        const ft = floatTexts[i]; ft.y -= 0.9; ft.alpha -= 0.018;
+        if (ft.alpha <= 0) { floatTexts.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = ft.alpha; ctx.font = '900 13px "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#F05E88'; ctx.textAlign = 'center'; ctx.fillText(ft.text, ft.x, ft.y); ctx.restore();
+      }
+
+      if (state.weather.type !== 'clear') {
+        ctx.save();
+        if (state.weather.type === 'fog') {
+          ctx.fillStyle = 'rgba(235, 240, 248, 0.22)'; ctx.fillRect(0, 0, viewW, viewH);
+        } else {
+          weatherParticles.forEach(wp => {
+            wp.x += wp.vx; wp.y += wp.vy;
+            if (wp.y > viewH) { wp.y = -10; wp.x = Math.random() * viewW; }
+            if (wp.x < 0) wp.x = viewW; if (wp.x > viewW) wp.x = 0;
+            if (state.weather.type === 'rain') {
+              ctx.strokeStyle = 'rgba(100, 165, 225, 0.55)'; ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.moveTo(wp.x, wp.y); ctx.lineTo(wp.x - 2, wp.y + 11); ctx.stroke();
+            } else if (state.weather.type === 'snow') {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.beginPath(); ctx.arc(wp.x, wp.y, wp.size * 0.7, 0, Math.PI * 2); ctx.fill();
+            } else if (state.weather.type === 'blossom') {
+              ctx.fillStyle = 'rgba(255, 175, 200, 0.82)'; ctx.beginPath(); ctx.ellipse(wp.x, wp.y, wp.size * 1.1, wp.size * 0.6, wp.rot, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(drawMapFrame);
+    }
+
+    /* =====================================================================
+       8. CANVAS GESTURES, FILTER CHIPS & SEARCH
+       ===================================================================== */
+    (function initCanvasGestures() {
+      let dragging = false, moved = false, sx = 0, sy = 0, pinchDist = 0;
+      function handleTap(clientX, clientY) {
+        if (state.pinMode) {
+          const w = screenToWorld(clientX, clientY);
+          let nearest = STATIONS[0], minD = Infinity;
+          STATIONS.forEach(st => { const d = Math.hypot(st.wx - w.wx, st.wy - w.wy); if (d < minD) { minD = d; nearest = st; } });
+          setOriginStation(nearest.id, false); exitPinMode(); return;
+        }
+        for (const pin of screenCafePins) {
+          if (Math.hypot(clientX - pin.x, clientY - pin.y) <= pin.r + 4) { selectStation(pin.stationId, true, 'cafes'); return; }
+        }
+        for (const n of screenNpcs) {
+          if (Math.hypot(clientX - n.x, clientY - n.y) <= n.r) { openNpcModal(n.npc); return; }
+        }
+        let best = null, bestD = 28;
+        for (const s of screenStations) {
+          const d = Math.hypot(clientX - s.sx, clientY - s.sy);
+          if (d < bestD) { bestD = d; best = s.st; }
+        }
+        if (best) selectStation(best.id, true, 'cafes');
+        else { closeBottomSheet(); document.getElementById('search-dropdown').classList.add('hidden'); }
+      }
+
+      canvas.addEventListener('mousedown', e => { dragging = true; moved = false; sx = e.clientX; sy = e.clientY; });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.hypot(dx, dy) > 4) moved = true;
+        state.cam.tx -= dx / state.cam.zoom; state.cam.ty -= dy / state.cam.zoom;
+        state.cam.x = state.cam.tx; state.cam.y = state.cam.ty; sx = e.clientX; sy = e.clientY;
+      });
+      window.addEventListener('mouseup', e => { if (dragging && !moved) handleTap(e.clientX, e.clientY); dragging = false; });
+      canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.15 : 0.87); }, { passive: false });
+
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) { dragging = true; moved = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+        else if (e.touches.length === 2) { dragging = false; moved = true; pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches.length === 1 && dragging) {
+          const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+          if (Math.hypot(dx, dy) > 5) moved = true;
+          state.cam.tx -= dx / state.cam.zoom; state.cam.ty -= dy / state.cam.zoom;
+          state.cam.x = state.cam.tx; state.cam.y = state.cam.ty; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        } else if (e.touches.length === 2) {
+          e.preventDefault();
+          const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          if (pinchDist > 0) zoomBy(d / pinchDist); pinchDist = d;
+        }
+      }, { passive: false });
+      canvas.addEventListener('touchend', e => {
+        if (dragging && !moved && e.changedTouches.length === 1) handleTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        dragging = false; pinchDist = 0;
+      });
+    })();
+
+    function zoomBy(factor) { state.cam.tzoom = Math.min(Math.max(state.cam.tzoom * factor, 0.72), 3.4); }
+    function resetView() {
+      state.activeLine = null; state.activeBrand = null; state.activeZone = 'all';
+      state.cam.tx = 1000; state.cam.ty = 740; state.cam.tzoom = 1.05;
+      renderFilterChips(); showToast('🗺️ 서울 전체 노선도로 맞췄어요!');
+    }
+
+    function setFilterMode(mode) {
+      state.filterMode = mode;
+      ['zone','line','brand'].forEach(m => {
+        const b = document.getElementById(`mode-${m}`);
+        if (m === mode) { b.style.background = 'var(--accent-2)'; b.style.color = '#fff'; }
+        else { b.style.background = 'transparent'; b.style.color = 'var(--ink)'; }
+      });
+      renderFilterChips();
+    }
+
+    function renderFilterChips() {
+      const box = document.getElementById('filter-chips');
+      if (state.filterMode === 'zone') {
+        box.innerHTML = ZONES.map(z => {
+          const active = state.activeZone === z.id && !state.activeLine && !state.activeBrand;
+          return `<button onclick="selectZone('${z.id}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 bouncy ${active ? 'plush-pink' : 'clay-pill'}">${z.label}</button>`;
+        }).join('');
+      } else if (state.filterMode === 'line') {
+        box.innerHTML = [
+          `<button onclick="selectLine(null)" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 bouncy ${!state.activeLine ? 'plush-pink' : 'clay-pill'}">전체 노선</button>`,
+          ...Object.entries(LINES).map(([code, l]) => {
+            const active = state.activeLine === code;
+            return `<button onclick="selectLine('${code}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 bouncy" style="${active ? `background:${l.color};color:#fff;` : 'background:var(--clay-bg);color:var(--ink);border:1.5px solid var(--border);'}">${l.name}</button>`;
+          })
+        ].join('');
+      } else {
+        const totalAll = Object.values(BRAND_COUNTS).reduce((a, b) => a + b, 0);
+        box.innerHTML = [
+          `<button onclick="selectBrand(null)" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 bouncy ${!state.activeBrand ? 'plush-pink' : 'clay-pill'}">전체 (${totalAll})</button>`,
+          ...Object.entries(BRAND_META).map(([k, b]) => {
+            const active = state.activeBrand === k;
+            return `<button onclick="selectBrand('${k}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold shrink-0 bouncy" style="${active ? `background:${b.color};color:#fff;` : 'background:var(--clay-bg);color:var(--ink);border:1.5px solid var(--border);'}">${b.icon} ${b.name} (${BRAND_COUNTS[k]})</button>`;
+          })
+        ].join('');
+      }
+    }
+
+    function selectZone(id) {
+      const z = ZONES.find(v => v.id === id); if (!z) return;
+      state.activeZone = id; state.activeLine = null; state.activeBrand = null;
+      const dLat = z.lat - 37.552, dLng = z.lng - 126.988;
+      const expand = 1 + 0.42 / (1 + Math.hypot(dLat * 1.18, dLng) * 22);
+      state.cam.tx = 1000 + dLng * 5600 * expand; state.cam.ty = 750 - dLat * 6600 * expand; state.cam.tzoom = z.zoom;
+      renderFilterChips();
+    }
+    function selectLine(code) {
+      state.activeLine = code; state.activeBrand = null; renderFilterChips();
+      if (code) {
+        const list = LINE_SEQUENCES[code].map(n => STATION_MAP[n]).filter(Boolean);
+        if (list.length) { state.cam.tx = list.reduce((a, b) => a + b.wx, 0) / list.length; state.cam.ty = list.reduce((a, b) => a + b.wy, 0) / list.length; state.cam.tzoom = 1.45; }
+      }
+    }
+    function selectBrand(brand) {
+      state.activeBrand = brand; state.activeLine = null; renderFilterChips();
+      if (brand) { state.cam.tzoom = Math.max(state.cam.tzoom, 1.55); showToast(`${BRAND_META[brand].icon} ${BRAND_META[brand].name} (${BRAND_COUNTS[brand]}곳) 표시 중!`); }
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const searchDrop = document.getElementById('search-dropdown');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.getElementById('btn-clear-search').classList.toggle('hidden', !q);
+      if (!q) { searchDrop.classList.add('hidden'); return; }
+      const hits = STATIONS.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.lines.some(l => LINES[l].name.includes(q)) ||
+        s.cafes.some(c => c.name.toLowerCase().includes(q) || c.sig.toLowerCase().includes(q)) ||
+        s.mood.toLowerCase().includes(q)
+      ).slice(0, 9);
+      searchDrop.innerHTML = hits.length ? hits.map(s => {
+        const matchCafe = s.cafes.find(c => c.name.toLowerCase().includes(q) || c.sig.toLowerCase().includes(q)) || s.cafes[0];
+        return `
+          <button onclick="pickSearch('${s.id}')" class="w-full px-3.5 py-2.5 text-left flex items-center justify-between hover:opacity-80">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">${s.name}역 <span class="text-[10.5px] font-bold" style="color:var(--accent-deep);">· ${matchCafe.name}</span></div>
+              <div class="text-[10.5px] truncate" style="color:var(--ink-sub);">${matchCafe.sig} · ${s.mood}</div>
+            </div>
+            <div class="flex gap-1 shrink-0 ml-2">${s.lines.slice(0,2).map(l=>`<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold text-white" style="background:${LINES[l].color}">${LINES[l].name}</span>`).join('')}</div>
+          </button>
+        `;
+      }).join('') : `<div class="p-4 text-center text-xs" style="color:var(--ink-sub);">검색 결과가 없어요. (예: 환구단, 런던베이글, 블루보틀, 리사르)</div>`;
+      searchDrop.classList.remove('hidden');
+    });
+    function clearSearch() { searchInput.value = ''; document.getElementById('btn-clear-search').classList.add('hidden'); searchDrop.classList.add('hidden'); }
+    function pickSearch(id) { clearSearch(); selectStation(id, true, 'cafes'); }
+
+    // Silent 4-Step Auto GPS
+    function findNearestStation(lat, lng) {
+      let best = STATIONS[0], minD = Infinity;
+      STATIONS.forEach(st => { const d = Math.hypot((st.lat - lat) * 111000, (st.lng - lng) * 88000); if (d < minD) { minD = d; best = st; } });
+      return best;
+    }
+    function applyAutoLocation(lat, lng, label, silent) {
+      const nearest = findNearestStation(lat, lng);
+      setOriginStation(nearest.id, true);
+      state.cam.tx = nearest.wx; state.cam.ty = nearest.wy; state.cam.tzoom = 2.05;
+      if (!silent) showToast(`📍 ${label}: 가장 가까운 [${nearest.name}역]으로 이동했어요!`);
+    }
+    async function handleAutoGps(silent = false) {
+      const icon = document.getElementById('btn-gps-icon'); icon.textContent = '⏳';
+      const done = () => { icon.textContent = '📍'; };
+      if (window.AndroidGPS && typeof window.AndroidGPS.getLatLng === 'function') {
+        try { const res = JSON.parse(window.AndroidGPS.getLatLng()); if (res && res.lat && res.lng) { applyAutoLocation(res.lat, res.lng, '네이티브 GPS', silent); done(); return; } } catch (e) {}
+      }
+      if (navigator.geolocation) {
+        const ok = await new Promise(resolve => {
+          navigator.geolocation.getCurrentPosition(
+            pos => { const { latitude, longitude } = pos.coords; if (Math.hypot(latitude - 37.55, longitude - 126.98) < 0.45) { applyAutoLocation(latitude, longitude, '내 GPS 위치', silent); resolve(true); } else resolve(false); },
+            () => resolve(false), { enableHighAccuracy: true, timeout: 3500 }
+          );
+        });
+        if (ok) { done(); return; }
+      }
+      try {
+        const r = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(2500) });
+        if (r.ok) { const j = await r.json(); if (j.latitude && j.longitude && Math.hypot(j.latitude - 37.55, j.longitude - 126.98) < 0.45) { applyAutoLocation(j.latitude, j.longitude, '자동 추정 위치', silent); done(); return; } }
+      } catch (e) {}
+      const fb = STATION_MAP[state.originId] || STATION_MAP['혜화'];
+      state.cam.tx = fb.wx; state.cam.ty = fb.wy; state.cam.tzoom = 2.0;
+      if (!silent) showToast(`📍 현재 설정된 [${fb.name}역]으로 이동했어요!`);
+      done();
+    }
+
+    /* =====================================================================
+       9. STATION DETAIL BOTTOM SHEET
+       ===================================================================== */
+    function selectStation(id, focus = true, tab = 'cafes') {
+      const st = STATION_MAP[id]; if (!st) return;
+      state.selectedId = id; state.activeTab = tab;
+      if (focus) { state.cam.tx = st.wx; state.cam.ty = st.wy + 42 / Math.max(state.cam.tzoom, 1.5); state.cam.tzoom = Math.max(state.cam.tzoom, 1.9); }
+      try { history.replaceState(null, '', `#station=${encodeURIComponent(id)}`); } catch (e) {}
+      advanceTutorial(1);
+
+      document.getElementById('sheet-station-name').textContent = `${st.name}역`;
+      document.getElementById('sheet-line-badges').innerHTML = st.lines.map(l =>
+        `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-extrabold text-white" style="background:${LINES[l].color}">${LINES[l].name}</span>`
+      ).join('');
+      updateSheetFavBtn();
+      switchSheetTab(tab);
+      setSheetState('half');
+    }
+
+    function switchSheetTab(tab) {
+      state.activeTab = tab;
+      ['cafes','hotspots','course','links'].forEach(t => {
+        const b = document.getElementById(`tab-${t}`);
+        if (t === tab) { b.style.background = 'var(--clay-solid)'; b.style.color = 'var(--accent-deep)'; }
+        else { b.style.background = 'transparent'; b.style.color = 'var(--ink-sub)'; }
+      });
+      const st = STATION_MAP[state.selectedId]; if (!st) return;
+      const body = document.getElementById('sheet-content');
+
+      if (tab === 'cafes') {
+        const qSbAll = encodeURIComponent(`${st.name}역 스타벅스`);
+        const qCfAll = encodeURIComponent(`${st.name}역 카페`);
+        body.innerHTML = `
+          <div class="text-xs font-bold" style="color: var(--ink-sub);">✨ ${st.mood} (수록 매장 ${st.cafes.length}곳)</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <a href="https://m.map.naver.com/search2/search.naver?query=${qSbAll}" target="_blank" rel="noopener" class="py-2 px-2 rounded-xl text-[10.5px] font-extrabold text-white text-center truncate" style="background:#00704A;">🟢 네이버 ${st.name} 스타벅스 전체</a>
+            <a href="https://m.map.naver.com/search2/search.naver?query=${qCfAll}" target="_blank" rel="noopener" class="py-2 px-2 rounded-xl text-[10.5px] font-extrabold text-center truncate border" style="background:var(--clay-soft); border-color:var(--border);">☕ ${st.name} 주변 카페 전체</a>
+          </div>
+          <div class="space-y-2.5 pb-4">
+            ${st.cafes.map(c => {
+              const bm = BRAND_META[c.brand] || BRAND_META.local;
+              const isConq = state.rpg.conquered.includes(`${st.id}:${c.name}`);
+              return `
+                <div class="p-3.5 rounded-2xl border space-y-2" style="background: var(--clay-soft); border-color: var(--border);">
+                  <div class="min-w-0">
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold text-white" style="background:${bm.color}">${bm.icon} ${bm.name}</span>
+                    <div class="font-extrabold text-sm mt-1 leading-snug">${c.name}</div>
+                    <div class="text-[11px] font-semibold mt-0.5" style="color: var(--ink-sub);">${c.exit} 도보 ${c.walk}분 · ${c.tip}</div>
+                  </div>
+                  <div class="text-xs font-bold">☕ ${c.sig}</div>
+                  <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button onclick="navigateToCafe('${st.id}','${c.name.replace(/'/g,"\\'")}')" class="py-2 rounded-xl text-[10.5px] font-extrabold text-white bouncy" style="background:#00A84D;">🚇 지하철 가는법</button>
+                    <button onclick="rideSubwayTo('${st.id}','${c.name.replace(/'/g,"\\'")}')" class="py-2 rounded-xl text-[10.5px] font-extrabold text-white bouncy" style="background:#5A67D8;">🚂 타고 이동</button>
+                    <button onclick="conquerCafe('${st.id}','${c.name.replace(/'/g,"\\'")}','${c.brand}')" class="py-2 rounded-xl text-[10.5px] font-extrabold bouncy ${isConq ? 'bg-emerald-600 text-white' : 'plush-pink'}">${isConq ? '✓ 정복완료' : '⚔️ 체크인'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (tab === 'hotspots') {
+        body.innerHTML = `<div class="space-y-2.5 pb-4">${st.spots.map(sp => `<div class="p-3.5 rounded-2xl border font-bold text-xs leading-relaxed" style="background: var(--clay-soft); border-color: var(--border);">${sp}</div>`).join('')}</div>`;
+      } else if (tab === 'course') {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl space-y-3" style="background: var(--clay-soft);">
+            <div class="font-extrabold text-xs" style="color: var(--accent-deep);">🗓️ ${st.name}역 2040 감성 반나절 코스</div>
+            <div class="space-y-2.5">
+              ${st.course.map((step, i) => `<div class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center shrink-0" style="background: var(--accent-2);">${i + 1}</span><div class="text-xs font-bold leading-snug">${step}</div></div>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const qPlace = encodeURIComponent(`${st.name}역 ${st.cafes[0].name}`), qSt = encodeURIComponent(`${st.name}역`), qTag = encodeURIComponent(`${st.name}카페`);
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-2 pb-4">
+            <a href="https://m.map.naver.com/search2/search.naver?query=${qPlace}" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-white" style="background:#03C75A;">네이버지도</a>
+            <a href="https://m.map.kakao.com/actions/searchView?q=${qPlace}" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-[#191919]" style="background:#FEE500;">카카오맵</a>
+            <a href="https://m.search.daum.net/search?w=tot&q=${qSt}+지하철+실시간" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-[#191919]" style="background:#FFD400;">🟡 카카오지하철</a>
+            <a href="https://www.instagram.com/explore/tags/${qTag}/" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-white" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);">인스타그램</a>
+            <a href="https://www.facebook.com/search/top?q=${qPlace}" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-white" style="background:#1877F2;">페이스북</a>
+            <a href="https://m.search.naver.com/search.naver?query=${qSt}+캐치테이블" target="_blank" rel="noopener" class="py-3 rounded-2xl text-center text-[11px] font-extrabold text-white" style="background:#FF3D00;">캐치테이블</a>
+          </div>
+        `;
+      }
+    }
+
+    function setSheetState(next) {
+      const el = document.getElementById('bottom-sheet');
+      el.classList.remove('state-hidden', 'state-half', 'state-full');
+      el.classList.add(`state-${next}`); state.sheetState = next;
+      document.getElementById('sheet-backdrop').classList.toggle('is-open', next !== 'hidden');
+    }
+    function closeBottomSheet() { setSheetState('hidden'); }
+
+    (function initSheetSwipe() {
+      const h = document.getElementById('sheet-handle'), s = document.getElementById('bottom-sheet');
+      let sy = 0;
+      h.addEventListener('touchstart', e => { sy = e.touches[0].clientY; s.classList.add('dragging'); }, { passive: true });
+      h.addEventListener('touchend', e => {
+        s.classList.remove('dragging');
+        const dy = e.changedTouches[0].clientY - sy;
+        if (dy < -45) setSheetState('full');
+        else if (dy > 50) setSheetState(state.sheetState === 'full' ? 'half' : 'hidden');
+      });
+    })();
+
+    /* =====================================================================
+       10. SSR CHARACTER SELECTOR, CONQUER CHECK-IN, NPC CHEER & APK CENTER
+       ===================================================================== */
+    function conquerCafe(stId, cafeName, brand) {
+      const key = `${stId}:${cafeName}`;
+      if (state.rpg.conquered.includes(key)) { showToast('이미 정복 체크인한 매장입니다! ☕'); return; }
+      const ch = CHARACTERS[state.rpg.charId] || CHARACTERS.seoyeon;
+      const baseW = state.weather.type === 'rain' || state.weather.type === 'snow' ? 1.3 : 1.2;
+      const wMult = 1 + (baseW - 1) * (ch.weatherMult || 1);
+      const cExpMult = ch.bonusBrand.includes(brand) ? ch.expMult : 1.0;
+      const cBeanMult = ch.bonusBrand.includes(brand) ? ch.beanMult : 1.0;
+
+      const gainExp = Math.round(120 * wMult * cExpMult);
+      const gainBeans = Math.round(25 * cBeanMult);
+
+      state.rpg.conquered.push(key);
+      if (!state.rpg.conquered.includes(stId)) state.rpg.conquered.push(stId);
+      addExp(gainExp, gainBeans);
+      advanceTutorial(3);
+      if (brand === 'starbucks') progressQuest('q1', 1);
+      if (brand === 'bakery') progressQuest('q2', 1);
+
+      playerAvatar.speech = `+${gainExp} EXP!✨`;
+      playerAvatar.speechUntil = performance.now() + 2400;
+      const st = STATION_MAP[stId];
+      if (st) { const p = worldToScreen(st.wx, st.wy); floatTexts.push({ x: p.sx, y: p.sy - 16, text: `+${gainExp} EXP ✨`, alpha: 1 }); }
+      saveRpg();
+      switchSheetTab('cafes');
+      showToast(`⚔️ [${cafeName}] 정복! (+${gainExp} EXP · +${gainBeans} ☕)`);
+    }
+
+    function addExp(exp, beans) {
+      state.rpg.exp += exp; state.rpg.beans += beans;
+      while (state.rpg.exp >= state.rpg.lv * 200) {
+        state.rpg.exp -= state.rpg.lv * 200; state.rpg.lv++;
+        showToast(`🎉 레벨 업! Lv.${state.rpg.lv} 달성!`);
+      }
+      document.getElementById('hud-lv').textContent = `Lv.${state.rpg.lv}`;
+    }
+
+    function progressQuest(qid, delta) {
+      const q = state.rpg.quests.find(v => v.id === qid);
+      if (!q || q.done) return;
+      q.cur = Math.min(q.goal, q.cur + delta);
+      if (q.cur >= q.goal) { q.done = true; addExp(q.reward, 30); showToast(`📜 퀘스트 완료: ${q.title} (+${q.reward} EXP)`); }
+      saveRpg(); updateMissionBar();
+    }
+
+    function saveRpg() { safeSet('cms_v12_rpg', state.rpg); }
+
+    function selectCharacter(charId) {
+      if (!CHARACTERS[charId]) return;
+      state.rpg.charId = charId;
+      document.getElementById('hud-char-thumb').src = PORTRAIT_URLS[charId];
+      advanceTutorial(0);
+      saveRpg();
+      switchHeroTab('profile');
+      showToast(`✨ [${CHARACTERS[charId].name}] 캐릭터로 변경되었어요!`);
+    }
+
+    function openHeroModal(tab = 'profile') {
+      openModal('modal-hero');
+      switchHeroTab(tab);
+    }
+
+    function switchHeroTab(tab) {
+      ['profile','quests','codex','rank','install'].forEach(t => {
+        const b = document.getElementById(`hero-tab-${t}`);
+        if (t === tab) { b.style.background = 'var(--clay-solid)'; b.style.color = 'var(--accent-deep)'; }
+        else { b.style.background = 'transparent'; b.style.color = 'var(--ink-sub)'; }
+      });
+      const body = document.getElementById('hero-body');
+      const r = state.rpg, ch = CHARACTERS[r.charId] || CHARACTERS.seoyeon;
+      const need = r.lv * 200, pct = Math.min(100, Math.round((r.exp / need) * 100));
+
+      if (tab === 'profile') {
+        body.innerHTML = `
+          <!-- Active SSR Character Hero Banner -->
+          <div class="p-3.5 rounded-3xl space-y-3" style="background: linear-gradient(145deg, ${ch.bg1}, var(--clay-soft)); border: 1.5px solid ${ch.aura}44;">
+            <div class="flex items-center gap-3">
+              <img src="${PORTRAIT_URLS[ch.id]}" alt="${ch.name}" class="w-20 h-24 rounded-2xl object-cover border-2 border-white shadow-md shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold text-white" style="background:${ch.aura};">${ch.tag}</span>
+                  <span class="text-[11px] font-extrabold" style="color: var(--accent-deep);">Lv.${r.lv}</span>
+                </div>
+                <div class="font-cute text-lg leading-tight mt-0.5 truncate">${r.nick} <span class="text-xs font-bold opacity-75">(${ch.name})</span></div>
+                <div class="text-[10.5px] font-bold mt-0.5 truncate" style="color: var(--ink-sub);">${ch.role}</div>
+                <div class="text-[10.5px] font-extrabold mt-1">☕ ${r.beans} 원두 · ${r.guild}</div>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl text-[11px] font-bold" style="background: var(--clay-solid);">
+              ✨ <strong>${ch.skillTitle}</strong>: ${ch.skillDesc}
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[10.5px] font-extrabold"><span>경험치</span><span>${r.exp} / ${need} EXP (${pct}%)</span></div>
+              <div class="w-full h-2 rounded-full bg-black/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background: linear-gradient(90deg, var(--accent-1), var(--gold));"></div></div>
+            </div>
+            <div class="flex-input-row">
+              <input id="hero-nick-input" type="text" value="${r.nick}" class="flex-input-field h-9 px-3 rounded-full text-xs font-bold bg-white/95 text-[#3B2B24] border outline-none" style="border-color: var(--border);" />
+              <button onclick="setHeroNick()" class="flex-input-btn px-3.5 h-9 rounded-full plush-pink text-xs font-extrabold bouncy">변경</button>
+            </div>
+          </div>
+
+          <!-- 2-Column SSR Portrait Selector Grid (미녀 3명 + 미남 3명) -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold px-0.5">✨ 미남·미녀 SSR 캐릭터 선택 (원터치 전환)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${Object.values(CHARACTERS).map(c => {
+                const active = c.id === r.charId;
+                return `
+                  <button onclick="selectCharacter('${c.id}')" class="ssr-card text-left border-2 flex flex-col" style="background: var(--clay-soft); border-color: ${active ? c.aura : 'transparent'};">
+                    <div class="relative w-full h-32 overflow-hidden">
+                      <img src="${PORTRAIT_URLS[c.id]}" alt="${c.name}" class="w-full h-full object-cover object-top" />
+                      <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold text-white shadow-sm" style="background:${c.aura};">${c.tag}</span>
+                      ${active ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-[#3B2B24] text-[#FFE4A0]">선택됨</span>' : ''}
+                    </div>
+                    <div class="p-2 space-y-0.5">
+                      <div class="text-xs font-extrabold truncate">${c.name}</div>
+                      <div class="text-[9.5px] font-bold truncate" style="color: var(--ink-sub);">${c.role}</div>
+                      <div class="text-[9.5px] font-extrabold truncate" style="color: ${c.aura};">${c.skillTitle}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'quests') {
+        body.innerHTML = r.quests.map(q => `
+          <div class="p-3.5 rounded-2xl flex items-center justify-between gap-2" style="background: var(--clay-soft);">
+            <div>
+              <div class="text-xs font-extrabold">${q.done ? '✅' : '📜'} ${q.title}</div>
+              <div class="text-[11px] font-semibold mt-0.5" style="color: var(--ink-sub);">보상: +${q.reward} EXP · (${q.cur}/${q.goal})</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${q.done ? 'bg-emerald-600 text-white' : 'plush-pink'}">${q.done ? '완료' : '진행중'}</span>
+          </div>
+        `).join('');
+      } else if (tab === 'codex') {
+        const list = r.conquered.filter(k => k.includes(':'));
+        body.innerHTML = list.length ? list.map(k => {
+          const [stId, cf] = k.split(':');
+          return `<div class="p-3 rounded-2xl text-xs font-extrabold" style="background: var(--clay-soft);">🏆 ${stId}역 · ${cf}</div>`;
+        }).join('') : `<div class="p-6 text-center text-xs font-bold" style="color: var(--ink-sub);">아직 정복한 카페가 없어요. 역을 눌러 ⚔️ 체크인해보세요!</div>`;
+      } else if (tab === 'rank') {
+        const ranks = [
+          { n:'Lv.14 서연 (성수에디터)', c:42 }, { n:'Lv.12 강민 (청담바리스타)', c:35 },
+          { n:'Lv.11 하린 (리저브퀸)', c:29 }, { n:`Lv.${r.lv} ${r.nick} (나)`, c:r.conquered.filter(k=>k.includes(':')).length }
+        ].sort((a, b) => b.c - a.c);
+        body.innerHTML = ranks.map((rk, i) => `
+          <div class="p-3 rounded-2xl flex items-center justify-between text-xs font-extrabold" style="background: var(--clay-soft);">
+            <span>#${i + 1} ${rk.n}</span><span style="color: var(--accent-deep);">${rk.c}곳 정복</span>
+          </div>
+        `).join('');
+      } else {
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl flex items-center gap-3" style="background: var(--clay-soft);">
+            <img src="${cmsIconDataUrl}" alt="CMS 3D Icon" class="w-16 h-16 rounded-2xl shadow-md shrink-0" />
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs">CMS 512px 3D 앱 아이콘</div>
+              <p class="text-[10.5px] mt-0.5" style="color: var(--ink-sub);">PWA 홈 화면 추가 및 안드로이드 APK 빌드용 공식 아이콘</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadFile(cmsIconDataUrl, 'cms_icon_512.png', true)" class="py-2.5 rounded-2xl plush-pink text-xs font-extrabold bouncy">🖼️ 3D 아이콘 PNG</button>
+            <button onclick="downloadManifest()" class="py-2.5 rounded-2xl text-xs font-extrabold border bouncy" style="background: var(--clay-soft); border-color: var(--border);">📄 manifest.json</button>
+          </div>
+          <div class="p-3.5 rounded-2xl text-[11px] leading-relaxed space-y-1" style="background: var(--clay-soft); color: var(--ink-sub);">
+            <div class="font-extrabold text-xs" style="color: var(--ink);">📲 실제 폰 GPS 100% & APK 제작 가이드</div>
+            <p>1. 이 HTML을 GitHub Pages / Netlify 무료 <strong>https://</strong>에 올리면 폰 실제 GPS가 즉시 작동합니다.</p>
+            <p>2. 올린 주소를 <strong>PWABuilder.com</strong>에 입력하면 1분 만에 정식 <strong>.apk</strong> 파일로 변환할 수 있습니다.</p>
+          </div>
+        `;
+      }
+    }
+
+    function setHeroNick() {
+      const v = document.getElementById('hero-nick-input').value.trim();
+      if (!v) return;
+      state.rpg.nick = v.slice(0, 12); saveRpg();
+      showToast(`닉네임이 [${state.rpg.nick}]으로 변경되었어요!`);
+      switchHeroTab('profile');
+    }
+
+    function openNpcModal(npc) {
+      state.activeNpc = npc;
+      document.getElementById('npc-modal-img').src = PORTRAIT_URLS[npc.charId] || PORTRAIT_URLS.seoyeon;
+      document.getElementById('npc-modal-name').textContent = npc.name;
+      document.getElementById('npc-modal-say').textContent = `"${npc.say}"`;
+      openModal('modal-npc');
+    }
+    function cheerActiveNpc() {
+      addExp(20, 15); progressQuest('q3', 1); saveRpg(); closeModal('modal-npc');
+      showToast(`👏 [${state.activeNpc?.name}]님을 응원했어요! (+15 ☕ · +20 EXP)`);
+    }
+
+    function downloadFile(content, filename, isDataUrl = false) {
+      const a = document.createElement('a');
+      a.href = isDataUrl ? content : URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+      a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast(`${filename} 다운로드를 시작했어요!`);
+    }
+    function downloadManifest() {
+      const m = { name: 'CMS [Coffee with Metro in Seoul]', short_name: 'CMS Seoul', start_url: './index.html', display: 'standalone', background_color: '#FFF7EE', theme_color: '#F05E88', icons: [{ src: 'cms_icon_512.png', sizes: '512x512', type: 'image/png' }] };
+      downloadFile(JSON.stringify(m, null, 2), 'manifest.json', false);
+    }
+
+    /* =====================================================================
+       11. WEATHER & TIME, WORLD CHAT, KAKAO SHARE, FAVORITES & ORIGIN
+       ===================================================================== */
+    function detectKstTod() {
+      const h = new Date().getHours();
+      if (h >= 6 && h < 11) return 'morning';
+      if (h >= 11 && h < 17) return 'day';
+      if (h >= 17 && h < 20) return 'sunset';
+      return 'night';
+    }
+    function applyTod(tod) {
+      state.tod = tod;
+      document.body.setAttribute('data-tod', tod);
+      document.getElementById('meta-theme-color').setAttribute('content', tod === 'night' ? '#161B2E' : '#FFF7EE');
+    }
+    function setManualTod(tod) {
+      if (tod === 'auto') { state.todManual = false; applyTod(detectKstTod()); showToast('자동 시간대로 전환했어요!'); }
+      else { state.todManual = true; applyTod(tod); showToast('시간대 무드를 변경했어요!'); }
+      renderWeatherCard();
+    }
+    function setManualWeather(type) {
+      const map = {
+        clear:   { icon:'☀️', desc:'맑음', buff:'×1.2 EXP' },
+        blossom: { icon:'🌸', desc:'벚꽃 날림', buff:'×1.25 EXP (봄날 버프)' },
+        rain:    { icon:'🌧️', desc:'비 내림', buff:'×1.3 EXP (빗소리 버프)' },
+        snow:    { icon:'❄️', desc:'눈 내림', buff:'×1.3 EXP (눈꽃 버프)' },
+        fog:     { icon:'🌫️', desc:'안개', buff:'×1.25 EXP (몽환 버프)' }
+      };
+      const m = map[type] || map.clear;
+      state.weather = { ...state.weather, type, desc: m.desc, buff: m.buff, manual: true };
+      document.getElementById('hud-weather-icon').textContent = m.icon;
+      renderWeatherCard(); showToast(`${m.icon} ${m.desc} 효과를 적용했어요!`);
+    }
+    async function fetchLiveSeoulWeather(notify = false) {
+      try {
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,weather_code&timezone=Asia%2FSeoul', { signal: AbortSignal.timeout(4000) });
+        if (r.ok) {
+          const j = await r.json();
+          const t = Math.round(j.current.temperature_2m), code = j.current.weather_code;
+          let type = 'clear', icon = '☀️', desc = '맑음', buff = '×1.2 EXP';
+          if (code >= 71) { type = 'snow'; icon = '❄️'; desc = '눈'; buff = '×1.3 EXP'; }
+          else if (code >= 51) { type = 'rain'; icon = '🌧️'; desc = '비'; buff = '×1.3 EXP'; }
+          else if (code >= 45) { type = 'fog'; icon = '🌫️'; desc = '안개'; buff = '×1.25 EXP'; }
+          state.weather = { type, temp: t, desc, buff, manual: false };
+          document.getElementById('hud-weather-icon').textContent = icon;
+          document.getElementById('hud-weather-temp').textContent = `${t}°`;
+          if (notify) showToast(`서울 실시간 날씨(${t}° · ${desc})를 반영했어요!`);
+        }
+      } catch (e) {}
+      renderWeatherCard();
+    }
+    function renderWeatherCard() {
+      const el = document.getElementById('weather-live-card'); if (!el) return;
+      el.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="font-extrabold text-sm">서울 현재 ${state.weather.temp}° · ${state.weather.desc}</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold text-white" style="background: var(--accent-2);">${state.weather.buff}</span>
+        </div>
+        <div class="text-[11px] font-semibold" style="color: var(--ink-sub);">현재 시간대 무드: <strong>${state.tod.toUpperCase()}</strong></div>
+      `;
+    }
+    function openWeatherModal() { renderWeatherCard(); openModal('modal-weather'); }
+
+    // World Chat
+    function openChatModal() { openModal('modal-chat'); setChatChannel(state.chatChannel); }
+    function setChatChannel(ch) {
+      state.chatChannel = ch;
+      ['all','guild','waiting'].forEach(c => {
+        const b = document.getElementById(`chat-ch-${c}`);
+        if (c === ch) { b.style.background = 'var(--clay-solid)'; b.style.color = 'var(--accent-deep)'; }
+        else { b.style.background = 'transparent'; b.style.color = 'var(--ink-sub)'; }
+      });
+      renderChatMessages();
+    }
+    function renderChatMessages() {
+      const box = document.getElementById('chat-messages');
+      const list = state.chatChannel === 'all' ? state.chatLogs : state.chatLogs.filter(m => m.ch === state.chatChannel);
+      box.innerHTML = list.map(m => `
+        <div class="p-3 rounded-2xl text-xs space-y-0.5" style="background: var(--clay-soft);">
+          <div class="font-extrabold text-[11px]" style="color: var(--accent-deep);">${m.nick}</div>
+          <div class="font-semibold leading-relaxed">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendChatMessage() {
+      const inp = document.getElementById('chat-input'), txt = inp.value.trim(); if (!txt) return;
+      state.chatLogs.push({ ch: state.chatChannel, nick: `Lv.${state.rpg.lv} ${state.rpg.nick}`, text: txt });
+      inp.value = ''; renderChatMessages();
+      setTimeout(() => {
+        const replies = ['좋은 정보 감사해요! ☕', '저도 방금 거기 다녀왔어요 ✨', '오늘 날씨에 딱이네요!'];
+        state.chatLogs.push({ ch: state.chatChannel, nick: 'Lv.11 강민 (청담바리스타)', text: replies[Math.floor(Math.random() * replies.length)] });
+        renderChatMessages();
+      }, 900);
+    }
+
+    // Kakao Share
+    function openKakaoModal(stId) {
+      state.kakaoTargetId = stId;
+      const st = stId ? STATION_MAP[stId] : null;
+      document.getElementById('kakao-preview-title').textContent = st ? `${st.name}역 · ${st.cafes[0].name}` : 'CMS [Coffee with Metro in Seoul]';
+      document.getElementById('kakao-preview-desc').textContent = st ? `${st.mood} — 지하철 가는법과 감성 코스까지!` : '서울 15개 전 노선 스타벅스·유명 카페 & 미남·미녀 RPG 탐험 지도!';
+      openModal('modal-kakao');
+    }
+    function executeKakaoShare(mode) {
+      const st = state.kakaoTargetId ? STATION_MAP[state.kakaoTargetId] : null;
+      const base = location.href.split('#')[0];
+      const url = st ? `${base}#station=${encodeURIComponent(st.id)}` : base;
+      const title = st ? `[CMS] ${st.name}역 ${st.cafes[0].name}` : 'CMS [Coffee with Metro in Seoul]';
+      const text = st ? `${st.name}역 핫플 카페와 지하철 가는법을 확인해보세요!` : '서울 전 노선 스타벅스·유명 카페 탐험 지도!';
+      if (mode === 'native' && navigator.share) {
+        navigator.share({ title, text, url }).catch(() => { copyTextSafe(`${title}\n${url}`); showToast('공유 링크를 복사했어요! 💬'); });
+      } else { copyTextSafe(`${title}\n${text}\n${url}`); showToast('카톡 초대장 + 딥링크가 복사되었어요! 📋'); }
+      closeModal('modal-kakao');
+    }
+
+    // Favorites & Origin
+    function toggleStationFav() {
+      const id = state.selectedId; if (!id) return;
+      const i = state.savedStations.indexOf(id);
+      if (i >= 0) { state.savedStations.splice(i, 1); showToast('찜 목록에서 뺐어요.'); }
+      else { state.savedStations.push(id); showToast(`[${id}역]을 찜했어요 ❤️`); }
+      safeSet('cms_v12_fav_st', state.savedStations); updateSheetFavBtn(); updateSavedHud();
+    }
+    function updateSheetFavBtn() { document.getElementById('btn-sheet-fav').textContent = state.savedStations.includes(state.selectedId) ? '❤️' : '♡'; }
+    function updateSavedHud() { document.getElementById('hud-saved-cnt').textContent = state.savedStations.length; }
+    function openSavedModal() {
+      const body = document.getElementById('saved-body');
+      body.innerHTML = state.savedStations.length ? state.savedStations.map(id => {
+        const s = STATION_MAP[id]; if (!s) return '';
+        return `<button onclick="closeModal('modal-saved'); selectStation('${s.id}', true, 'cafes');" class="w-full p-3 rounded-2xl text-left flex items-center justify-between" style="background: var(--clay-soft);"><div><div class="text-xs font-extrabold">${s.name}역</div><div class="text-[10.5px]" style="color:var(--ink-sub);">${s.cafes[0].name}</div></div><span class="text-xs font-extrabold" style="color:var(--accent-deep);">이동 →</span></button>`;
+      }).join('') : `<div class="p-6 text-center text-xs font-bold" style="color:var(--ink-sub);">아직 찜한 역이 없어요. 역을 눌러 ♡를 눌러보세요!</div>`;
+      openModal('modal-saved');
+    }
+
+    function setOriginStation(id, silent = false) {
+      if (!STATION_MAP[id]) return;
+      state.originId = id; safeSet('cms_v12_origin', id);
+      document.getElementById('origin-pill-name').textContent = id;
+      playerAvatar.wx = STATION_MAP[id].wx; playerAvatar.wy = STATION_MAP[id].wy; playerAvatar.riding = false;
+      if (!silent) showToast(`🚉 출발역이 [${id}역]으로 설정되었어요!`);
+    }
+    function openNearbyCafes() { selectStation(state.selectedId || state.originId || '혜화', true, 'cafes'); }
+    function openOriginModal() { document.getElementById('origin-search').value = ''; renderOriginList(); openModal('modal-origin'); }
+    function renderOriginList() {
+      const q = document.getElementById('origin-search').value.trim().toLowerCase();
+      const list = q ? STATIONS.filter(s => s.name.toLowerCase().includes(q)).slice(0, 24) : Object.keys(CURATED_DATA).map(k => STATION_MAP[k]).filter(Boolean).slice(0, 18);
+      document.getElementById('origin-list').innerHTML = list.map(s => `<button onclick="setOriginStation('${s.id}'); closeModal('modal-origin');" class="py-2 px-1 rounded-xl text-[11px] font-extrabold truncate bouncy" style="background: var(--clay-soft);">${s.name}</button>`).join('');
+    }
+    function enterPinMode() { state.pinMode = true; document.getElementById('pin-mode-banner').classList.remove('hidden'); }
+    function exitPinMode() { state.pinMode = false; document.getElementById('pin-mode-banner').classList.add('hidden'); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    /* =====================================================================
+       12. BOOTSTRAP
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTod(detectKstTod());
+      const ch = CHARACTERS[state.rpg.charId] || CHARACTERS.seoyeon;
+      document.getElementById('hud-char-thumb').src = PORTRAIT_URLS[ch.id];
+      document.getElementById('hud-lv').textContent = `Lv.${state.rpg.lv}`;
+      document.getElementById('origin-pill-name').textContent = state.originId;
+      updateSavedHud();
+      updateMissionBar();
+      setFilterMode('zone');
+      fetchLiveSeoulWeather(false);
+
+      const m = location.hash.match(/station=([^&]+)/);
+      if (m) {
+        const dec = decodeURIComponent(m[1]);
+        if (STATION_MAP[dec]) setTimeout(() => selectStation(dec, true, 'cafes'), 220);
+      }
+      requestAnimationFrame(drawMapFrame);
+    });
+  </script>
+</body>
+</html>
