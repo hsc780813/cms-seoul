@@ -3,32 +3,41 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#246a4d" />
-<title>CMS 서울 지하철 카페 지도 · 앱 다운로드 (Android APK / iPhone)</title>
-<link rel="manifest" href="./manifest.json" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-<link rel="icon" href="./icon-192.png" />
+<meta name="theme-color" content="#fdf6ee" />
+<title>커피타임 (CoffeeTime) · 서울 지하철 카페 지도 앱 다운로드</title>
+<meta name="description" content="서울 15개 전 노선 297개 역 100m 반경 1,906곳 유명 커피숍 지도 · 안드로이드 APK & 아이폰 전체화면 앱 설치 페이지" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hsc780813.github.io/cms-seoul/download.html" />
+<meta property="og:title" content="☕ 커피타임 · 서울 지하철 100m 카페 탐험 앱 다운로드 📱" />
+<meta property="og:description" content="안드로이드(갤럭시 APK) & 아이폰(iOS 전체화면 앱) 10초 설치 페이지" />
+<link rel="manifest" href="./manifest.json?v=11" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=11" />
+<link rel="icon" href="./icon-192.png?v=11" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg: #f8f1e4;
-  --card: #fffcf7;
-  --ink: #2c241e;
-  --muted: #726356;
-  --green: #246a4d;
-  --green2: #174c36;
-  --pink: #d95375;
+  --bg1: #fff8ee;
+  --bg2: #fdf0f5;
+  --bg3: #ecf9f2;
+  --card: rgba(255, 254, 251, 0.96);
+  --ink: #271e24;
+  --muted: #786670;
+  --green: #167a52;
+  --green2: #0e5c3d;
+  --pink: #e54e7c;
+  --pink2: #c43662;
   --blue: #0071e3;
-  --line: rgba(94, 72, 52, 0.14);
+  --blue2: #0055b3;
+  --shadow: 0 10px 28px rgba(68, 36, 52, 0.11);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: linear-gradient(180deg, #faf3e4 0%, #f1e6d2 100%);
+  background: linear-gradient(155deg, var(--bg1) 0%, var(--bg2) 52%, var(--bg3) 100%);
   color: var(--ink);
   min-height: 100dvh;
-  padding: 18px 14px 40px;
+  padding: 18px 14px 44px;
 }
 .wrap {
   max-width: 520px;
@@ -38,50 +47,53 @@ body {
   gap: 14px;
 }
 .hero {
-  background: linear-gradient(135deg, var(--green), var(--green2));
+  background: linear-gradient(135deg, #167a52 0%, #248f63 52%, #e54e7c 100%);
   color: #fff;
-  border-radius: 26px;
+  border-radius: 28px;
   padding: 22px 20px;
-  box-shadow: 0 14px 32px rgba(24, 68, 49, 0.24);
+  box-shadow: 0 16px 36px rgba(32, 82, 60, 0.22);
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 15px;
 }
 .hero img {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  border: 2.5px solid rgba(255,255,255,0.85);
+  background: #fff;
   flex-shrink: 0;
 }
 .hero h1 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.25; }
-.hero p { margin: 6px 0 0; font-size: 12.5px; opacity: 0.9; line-height: 1.45; }
+.hero p { margin: 6px 0 0; font-size: 12.5px; opacity: 0.94; line-height: 1.45; }
 .os-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(254, 229, 0, 0.95);
-  color: #191600;
+  background: rgba(255, 245, 190, 0.96);
+  color: #261c00;
   font-size: 11.5px;
   font-weight: 900;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  margin-top: 8px;
+  margin-top: 9px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
 }
 .card {
   background: var(--card);
-  border: 1.5px solid rgba(255,255,255,0.95);
+  border: 1.5px solid rgba(255,255,255,0.98);
   border-radius: 24px;
   padding: 18px;
-  box-shadow: 0 8px 24px rgba(56, 39, 24, 0.10);
+  box-shadow: var(--shadow);
 }
-.card.featured {
-  border: 2px solid var(--green);
-  box-shadow: 0 10px 28px rgba(36, 106, 77, 0.18);
+.card.featured-and {
+  border: 2.2px solid var(--green);
+  box-shadow: 0 12px 30px rgba(22, 122, 82, 0.20);
 }
 .card.featured-ios {
-  border: 2px solid var(--blue);
-  box-shadow: 0 10px 28px rgba(0, 113, 227, 0.18);
+  border: 2.2px solid var(--blue);
+  box-shadow: 0 12px 30px rgba(0, 113, 227, 0.20);
 }
 .card-head {
   display: flex;
@@ -94,7 +106,7 @@ body {
 .pill {
   font-size: 10.5px;
   font-weight: 900;
-  padding: 3px 9px;
+  padding: 3.5px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -116,27 +128,29 @@ body {
   text-decoration: none;
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.12s;
+  transition: transform 0.14s ease;
 }
-.btn:active { transform: scale(0.98); }
-.btn-android { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28); }
-.btn-ios { background: linear-gradient(135deg, #0071e3, #0055b3); color: #fff; box-shadow: 0 6px 16px rgba(0, 113, 227, 0.25); }
-.btn-web { background: linear-gradient(135deg, #d95375, #b73b5c); color: #fff; }
-.btn-soft { background: #f2e8da; color: var(--ink); margin-top: 8px; font-size: 13px; padding: 11px 14px; }
+.btn:active { transform: scale(0.97); }
+.btn-android { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28); }
+.btn-ios { background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 8px 18px rgba(0, 113, 227, 0.26); }
+.btn-web { background: linear-gradient(135deg, var(--pink), var(--pink2)); color: #fff; box-shadow: 0 8px 18px rgba(229, 78, 124, 0.26); }
+.btn-kakao { background: #FEE500; color: #191600; margin-top: 8px; font-size: 13.5px; padding: 12px 14px; }
+.btn-soft { background: #f6edf1; color: var(--ink); margin-top: 8px; font-size: 13px; padding: 11px 14px; }
 .steps {
   margin: 12px 0 0;
-  padding: 11px 13px;
-  background: #faf5ec;
-  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fdf6f8;
+  border: 1px solid #f2e1e8;
+  border-radius: 15px;
   font-size: 12px;
-  color: #4f4034;
+  color: #4f3d46;
   line-height: 1.6;
 }
-.steps ol { margin: 4px 0 0; padding-left: 18px; }
+.steps ol { margin: 5px 0 0; padding-left: 18px; }
 .notice-ios {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 10px 12px;
   font-size: 12px;
   color: #1e3a8a;
@@ -151,18 +165,19 @@ body {
   gap: 10px;
 }
 .qr-box img {
-  width: 220px;
-  height: 220px;
-  border-radius: 16px;
-  border: 3px solid #efe5d8;
+  width: 224px;
+  height: 224px;
+  border-radius: 18px;
+  border: 3px solid #f2dce6;
   background: #fff;
   padding: 6px;
 }
 .url-pill {
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--green);
-  background: #eff7f3;
+  background: #eefaf3;
+  border: 1px solid #bde5cf;
   padding: 6px 12px;
   border-radius: 999px;
   word-break: break-all;
@@ -180,18 +195,27 @@ body {
   padding: 9px 11px;
   line-height: 1.45;
 }
-.footer { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.footer { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <img src="./icon-192.png" alt="CMS 앱 아이콘" />
+    <img src="./icon-192.png?v=11" alt="CMS 앱 아이콘" onerror="this.style.display='none'" />
     <div>
-      <h1>CMS 서울 지하철 카페 지도</h1>
-      <p>서울 15개 전 노선 297개 역 · 100m 초역세권 스타벅스 &amp; 유명 카페 1,260+곳</p>
-      <div class="os-badge" id="osBadge">📱 기기 감지 중...</div>
+      <h1>☕ 커피타임 (CoffeeTime)</h1>
+      <p>서울 15개 전 노선 297개 역 · 100m 초역세권 유명 커피숍 1,906곳 · 브랜드별 로고 &amp; 게임 탐험 지도</p>
+      <div class="os-badge" id="osBadge">📱 기기 자동 감지 중...</div>
     </div>
+  </div>
+
+  <div class="card" id="inviteCard" style="display:none;border:2px solid #e54e7c;background:linear-gradient(135deg,#fff4f8,#fffbeb);">
+    <div class="card-head">
+      <h2 class="card-title" id="inviteTitle" style="color:#c43662;">💌 친구의 카페 초대장이 도착했어요!</h2>
+      <span class="pill pill-qr">초대 링크</span>
+    </div>
+    <p class="desc" id="inviteDesc" style="margin-bottom:10px;color:#3d2b33;font-weight:700;"></p>
+    <a class="btn btn-web" id="btnInviteOpenMap" href="./index.html">🗺️ 초대받은 역·카페 지도에서 바로 열기 →</a>
   </div>
 
   <!-- Android APK Section -->
@@ -200,19 +224,19 @@ body {
       <h2 class="card-title">🤖 안드로이드용 (갤럭시 등)</h2>
       <span class="pill pill-and">APK 직접 설치</span>
     </div>
-    <p class="desc">Android Studio로 빌드된 공식 <strong>CMS 서울 카페 지도 APK</strong>를 바로 내려받아 설치할 수 있습니다.</p>
+    <p class="desc">갤럭시·안드로이드 스마트폰용 공식 <strong>커피타임 공식 APK</strong>를 바로 내려받아 설치할 수 있습니다.</p>
     <a class="btn btn-android" id="btnApk" href="./downloads/cms-seoul.apk" download="cms-seoul.apk">
       ⬇️ 안드로이드 APK 다운로드 (cms-seoul.apk)
     </a>
     <div class="status-warn" id="apkMissingWarn">
-      ⚠️ 아직 GitHub 저장소의 <code>downloads/cms-seoul.apk</code> 파일이 업로드되지 않았습니다. PC의 Android Studio에서 APK를 빌드해 업로드하면 즉시 다운로드됩니다.
+      ⚠️ 아직 GitHub 저장소의 <code>downloads/cms-seoul.apk</code> 파일이 업로드되지 않았습니다. 아래 <strong>[설치 없이 바로 실행]</strong>으로 지금 바로 앱을 사용할 수 있습니다.
     </div>
     <div class="steps">
       <strong>📌 갤럭시/안드로이드 10초 설치 방법</strong>
       <ol>
         <li>위 초록색 버튼을 눌러 <code>cms-seoul.apk</code> 파일을 다운로드합니다.</li>
         <li>다운로드 완료 알림을 터치하고 <strong>[출처를 알 수 없는 앱 설치 허용]</strong>을 켭니다.</li>
-        <li><strong>[설치]</strong>를 누르면 홈 화면에 CMS 서울 카페 앱이 생성됩니다.</li>
+        <li><strong>[설치]</strong>를 누르면 홈 화면에 귀여운 <strong>커피타임</strong> 앱 아이콘이 생성됩니다.</li>
       </ol>
     </div>
   </div>
@@ -224,19 +248,19 @@ body {
       <span class="pill pill-ios">주소창 없는 전체화면 앱</span>
     </div>
     <div class="notice-ios">
-      <strong>💡 아이폰 안내:</strong> 애플 iOS 보안 정책상 아이폰에서는 <code>.apk</code> 파일이 실행되지 않습니다. 대신 아래 <strong>아이폰 전용 앱 프로파일</strong> 또는 <strong>홈 화면 추가</strong>로 앱스토어 없이도 주소창 없는 전체화면 앱으로 똑같이 설치할 수 있습니다.
+      <strong>💡 아이폰 설치 안내:</strong> 애플 iOS 정책상 <code>.apk</code> 대신 아래 <strong>아이폰 전용 원터치 앱 설치</strong> 또는 <strong>Safari 홈 화면 추가</strong>를 누르면 앱스토어 없이도 주소창 없는 전체화면 앱으로 똑같이 설치됩니다.
     </div>
-    <a class="btn btn-ios" href="./downloads/cms-seoul-ios.mobileconfig" download="cms-seoul-ios.mobileconfig">
+    <a class="btn btn-ios" id="btnIosConfig" href="./downloads/cms-seoul-ios.mobileconfig" download="cms-seoul-ios.mobileconfig">
       📲 아이폰 원터치 앱 아이콘 설치 (.mobileconfig)
     </a>
     <a class="btn btn-soft" href="./index.html">
-      🧭 사파리에서 바로 열어 [홈 화면에 추가] 하기
+      🧭 Safari로 바로 열어 [공유 ⬆️ → 홈 화면에 추가] 하기
     </a>
     <div class="steps">
-      <strong>📌 아이폰 설치 방법 (2가지 중 선택)</strong>
+      <strong>📌 아이폰 10초 설치 방법 (2가지 중 선택)</strong>
       <ol>
-        <li><strong>방법 1 (원터치 프로파일):</strong> 위 파란 버튼 터치 → [허용] → 아이폰 <strong>설정 &gt; 프로파일이 다운로드됨 &gt; 설치</strong> 누르면 홈 화면에 앱 아이콘 자동 생성!</li>
-        <li><strong>방법 2 (가장 간편):</strong> Safari로 위 앱 열기 → 하단 <strong>공유 버튼(⬆️)</strong> → <strong>[홈 화면에 추가]</strong> 터치!</li>
+        <li><strong>가장 간편한 방법:</strong> 위 버튼으로 Safari에서 열기 → 하단 <strong>공유(⬆️)</strong> → <strong>[홈 화면에 추가]</strong> 터치!</li>
+        <li><strong>원터치 프로파일:</strong> 파란 버튼 터치 → [허용] → 아이폰 <strong>설정 &gt; 프로파일이 다운로드됨 &gt; 설치</strong></li>
       </ol>
     </div>
   </div>
@@ -245,33 +269,54 @@ body {
   <div class="card">
     <div class="card-head">
       <h2 class="card-title">🚀 설치 없이 지금 바로 실행</h2>
-      <span class="pill pill-qr">웹·모바일 공통</span>
+      <span class="pill pill-qr">웹 · 모바일 공통</span>
     </div>
-    <p class="desc">설치 과정 없이 브라우저에서 바로 297개 전 역 100m 초역세권 스타벅스·유명 카페 지도를 이용할 수 있습니다.</p>
-    <a class="btn btn-web" href="./index.html">☕ CMS 서울 카페 지도 바로 열기 →</a>
+    <p class="desc">설치 과정 없이 브라우저에서 바로 서울 297개 역 1,906곳 커피숍과 브랜드 로고 지도를 이용할 수 있습니다.</p>
+    <a class="btn btn-web" href="./index.html">☕ ☕ 커피타임 지도 바로 열기 →</a>
+    <button class="btn btn-kakao" id="btnShareDl" type="button">📤 카톡 · SNS로 이 앱 다운로드 페이지 공유하기</button>
   </div>
 
   <!-- QR Share Card -->
   <div class="card">
     <div class="card-head">
-      <h2 class="card-title">📷 모바일 QR 코드 배포</h2>
+      <h2 class="card-title">📷 앱 다운로드 QR코드</h2>
       <span class="pill pill-qr">안드로이드 · 아이폰 겸용</span>
     </div>
     <div class="qr-box">
-      <img src="./qr-download.png" alt="CMS 다운로드 QR코드" />
-      <div class="url-pill" id="dlUrlText">https://hsc780813.github.io/cms-seoul/download.html</div>
+      <img src="data:image/png;base64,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" alt="CMS 앱 다운로드 페이지 QR코드" />
+      <div class="url-pill">https://hsc780813.github.io/cms-seoul/download.html</div>
       <div class="btn-row">
-        <a class="btn btn-soft" style="margin:0" href="./qr-download.png" download="cms-seoul-qr.png">💾 QR 이미지 저장</a>
+        <a class="btn btn-soft" style="margin:0" href="./qr-download.png" download="cms-seoul-qr-download.png">💾 QR 카드 저장</a>
         <button class="btn btn-soft" style="margin:0" id="btnCopyUrl" type="button">📋 다운로드 링크 복사</button>
       </div>
     </div>
   </div>
 
-  <div class="footer">CMS · Coffee with Metro in Seoul</div>
+  <div class="footer">커피타임 · Coffee with Metro in Seoul · created by Nicolar_teslar369</div>
 </div>
 
 <script>
 (function() {
+  const DL_URL = 'https://hsc780813.github.io/cms-seoul/download.html';
+  const usp = new URLSearchParams(window.location.search);
+  const qSt = usp.get('station'), qCafe = usp.get('cafe');
+  if (qSt || qCafe) {
+    const invCard = document.getElementById('inviteCard');
+    const invDesc = document.getElementById('inviteDesc');
+    const invBtn = document.getElementById('btnInviteOpenMap');
+    const stText = qSt ? (qSt.endsWith('역') ? qSt : qSt + '역') : '';
+    invDesc.textContent = qCafe
+      ? `${stText} '${qCafe}'에서 커피 한 잔 함께하자고 초대했어요! 아래 버튼으로 바로 위치를 확인하거나 앱을 설치해 보세요.`
+      : `${stText} 인근 100m 유명 카페 모음으로 초대받았어요!`;
+    const nextParams = new URLSearchParams();
+    if (qSt) nextParams.set('station', qSt);
+    if (qCafe) nextParams.set('cafe', qCafe);
+    const targetMapHref = './index.html?' + nextParams.toString();
+    invBtn.href = targetMapHref;
+    document.querySelectorAll('a[href="./index.html"]').forEach(a => { a.href = targetMapHref; });
+    invCard.style.display = 'block';
+  }
+
   const ua = navigator.userAgent || '';
   const isAndroid = /Android/i.test(ua);
   const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -281,29 +326,38 @@ body {
   const wrap = document.querySelector('.wrap');
 
   if (isAndroid) {
-    badge.textContent = '🤖 안드로이드 기기 감지됨 · APK 바로 설치 가능';
-    cardAnd.classList.add('featured');
+    badge.textContent = '🤖 안드로이드 감지됨 · 아래 초록 버튼으로 APK 바로 설치!';
+    cardAnd.classList.add('featured-and');
   } else if (isIos) {
-    badge.textContent = '🍎 아이폰(iOS) 감지됨 · 아이폰 전용 설치를 위로 올렸어요';
+    badge.textContent = '🍎 아이폰(iOS) 감지됨 · 아이폰 전용 설치를 맨 위로 올렸어요!';
     cardIos.classList.add('featured-ios');
-    // Move iPhone card right below hero for convenience
     wrap.insertBefore(cardIos, cardAnd);
   } else {
-    badge.textContent = '💻 PC 접속 · 아래 QR코드를 폰 카메라로 찍어주세요';
+    badge.textContent = '💻 PC 접속 · 아래 QR코드를 스마트폰 카메라로 스캔하세요';
   }
 
-  // Check if APK file is already uploaded on server
   fetch('./downloads/cms-seoul.apk', { method: 'HEAD' })
     .then(r => { if (!r.ok) document.getElementById('apkMissingWarn').style.display = 'block'; })
     .catch(() => {});
 
-  document.getElementById('btnCopyUrl').onclick = function() {
-    const url = 'https://hsc780813.github.io/cms-seoul/download.html';
+  function copyLink() {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => alert('다운로드 페이지 주소가 복사되었습니다!'));
+      navigator.clipboard.writeText(DL_URL).then(() => alert('앱 다운로드 페이지 주소가 복사되었습니다!'));
     } else {
-      prompt('아래 주소를 복사해 주세요:', url);
+      prompt('아래 주소를 복사해 주세요:', DL_URL);
     }
+  }
+  document.getElementById('btnCopyUrl').onclick = copyLink;
+
+  document.getElementById('btnShareDl').onclick = async function() {
+    const title = '☕ 커피타임 · 서울 지하철 카페 지도 앱 다운로드';
+    const text = '[☕ 커피타임 · 서울 지하철 카페 지도]\n서울 15개 전 노선 297개 역 100m 유명 커피숍 1,906곳!\n안드로이드·아이폰 앱 다운로드 👇\n' + DL_URL;
+    if (navigator.share) {
+      try { await navigator.share({ title, text, url: DL_URL }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => alert('공유 문구와 다운로드 링크가 복사되었습니다! 카톡이나 SNS에 붙여넣어 보내세요.'));
+    } else copyLink();
   };
 })();
 </script>

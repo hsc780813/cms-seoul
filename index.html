@@ -7,16 +7,16 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>CMS [Coffee with Metro in Seoul] · 서울 지하철 100m 카페 탐험 지도</title>
+<title>커피타임 [CoffeeTime] · 서울 지하철 100m 카페 탐험 지도</title>
 <meta name="description" content="서울 지하철 15개 전 노선 297개 역 100m 반경 스타벅스·투썸·블루보틀·폴바셋·할리스·커피빈·메가·컴포즈·이디야·빽다방·파스쿠찌 1,900+곳과 지브리×3D 픽사 미남·미녀 카페 탐험 지도" />
 <link rel="canonical" href="https://hsc780813.github.io/cms-seoul/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://hsc780813.github.io/cms-seoul/" />
-<meta property="og:title" content="CMS [Coffee with Metro in Seoul] ☕🚇" />
+<meta property="og:title" content="커피타임 [CoffeeTime] ☕🚇 · 서울 지하철 100m 카페 탐험" />
 <meta property="og:description" content="서울 전 노선 297개 역 100m 반경 1,900+ 유명 커피숍을 브랜드별 로고로 한눈에 보는 감성 지하철 카페 지도" />
-<link rel="icon" type="image/png" href="./icon-192.png?v=8" />
-<link rel="manifest" href="./manifest.json?v=8" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=8" />
+<link rel="icon" type="image/png" href="./icon-192.png?v=9" />
+<link rel="manifest" href="./manifest.json?v=9" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
@@ -369,6 +369,42 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   .lv-badge { right: -10px; top: -4px; font-size: 8px; padding: 1px 4px; }
   .tab-lb { font-size: 10px; }
 }
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.06); }
+}
+@keyframes gentleGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(229, 78, 124, 0.22), inset 0 1px 0 rgba(255,255,255,0.95); }
+  50% { box-shadow: 0 10px 28px rgba(229, 78, 124, 0.36), inset 0 1px 0 rgba(255,255,255,1); }
+}
+.hud-pill.qr-pill, .hud-pill.share-pill { animation: gentleGlow 3.2s ease-in-out infinite; }
+.tab-btn:hover .tab-ic { animation: floatSparkle 1.4s ease-in-out infinite; }
+.course-banner {
+  pointer-events: auto; display: none; align-items: center; justify-content: space-between; gap: 8px;
+  background: linear-gradient(135deg, rgba(255, 241, 247, 0.97), rgba(255, 249, 232, 0.97));
+  border: 1.5px solid rgba(229, 78, 124, 0.42); border-radius: 999px;
+  padding: 4px 8px 4px 12px; box-shadow: 0 6px 18px rgba(229, 78, 124, 0.16);
+  backdrop-filter: blur(14px);
+}
+.course-banner.show { display: flex; }
+.course-banner-txt {
+  font-size: 11px; font-weight: 900; color: #b82956;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.top-hud { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }
+.bottom-dock { left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 380px) {
+  .search-box { height: 38px; padding: 0 7px 0 9px; gap: 4px; }
+  .search-box input { font-size: 12px; }
+  .hud-pill { height: 38px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
+  .hud-pill.icon-only { width: 34px; }
+  .f-chip { height: 29px; padding: 0 9px; font-size: 11px; }
+  .dep-pill, .mission-pill { height: 31px; font-size: 10.5px; padding: 0 6px 0 9px; }
+  .tab-bar { height: 52px; }
+  .tab-lb { font-size: 9.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -454,6 +490,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
   <!-- Bottom Luxury Dock -->
   <div class="bottom-dock">
+    <div class="course-banner" id="courseBanner"><span class="course-banner-txt" id="courseBannerTxt">🎀 203040 추천 코스</span><div style="display:flex;gap:4px;flex-shrink:0;"><button class="mini-btn go" id="btnCourseDetail" type="button">코스보기</button><button class="mini-btn close-rt" id="btnCourseClose" type="button">✕</button></div></div>
     <div class="legend-bar" id="legendBar">
       <span class="leg-count" id="liveCafeCount">표시 1,906곳</span>
       <button class="leg-item" data-leg="sb" type="button"><span class="leg-dot" style="background:#00704A">★</span>스벅</button>
@@ -535,7 +572,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         <span class="tab-lb">공유·QR</span>
       </button>
     </div>
-    <div class="brand-wm">CMS · Coffee with Metro in Seoul · created by Nicolar_teslar369</div>
+    <div class="brand-wm">커피타임 · Coffee with Metro in Seoul · created by Nicolar_teslar369</div>
   </div>
 </div>
 
@@ -646,7 +683,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title-wrap">
-        <h3 class="modal-title">❓ CMS 서울 카페 탐험 가이드</h3>
+        <h3 class="modal-title">❓ 커피타임 · 서울 카페 탐험 가이드</h3>
         <div class="modal-sub">한눈에 보는 100m 카페·상징로고·게임·공유 활용법</div>
       </div>
       <button class="modal-close" data-close="modalHowto" type="button">✕</button>
@@ -701,6 +738,17 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     { id: '홍대·연남', label: '🎨 홍대·연남', x: 640, y: 700, scale: 1.3 },
     { id: '여의도·용산', label: '🌊 여의도·용산', x: 820, y: 890, scale: 1.15 },
     { id: '잠실·송파', label: '🌸 잠실·송파', x: 1920, y: 1050, scale: 1.15 }
+  ];
+
+
+  // 203040 Women Curated Lifestyle, Dessert & Date Courses
+  const COURSES_203040 = [
+    { id: 'c_seongsu', title: '🌸 성수·서울숲 디저트 데이트', tag: '2030 핫플 · 소금빵&도넛', stations: ['뚝섬', '성수', '서울숲'], desc: '블루보틀 1호점부터 어니언·노티드·서울숲 뷰 로스터리까지 감성 폭발 디저트 투어', rewardBean: 80, rewardExp: 100 },
+    { id: 'c_anguk', title: '🏛️ 안국·경복궁 한옥 감성 산책', tag: '한옥 뷰 · 스콘&베이글', stations: ['종로3가', '안국', '경복궁'], desc: '익선동·북촌·서촌의 고즈넉한 한옥 마당과 런던베이글·어니언·나무사이로를 잇는 산책 코스', rewardBean: 80, rewardExp: 100 },
+    { id: 'c_cheongdam', title: '💎 압구정·청담 럭셔리 브런치', tag: '프리미엄 · 플래그십 투어', stations: ['압구정', '압구정로데오', '청담'], desc: '도산공원 노티드·누데이크·바샤커피·리저브 청담스타까지 우아한 오후 브런치 라인', rewardBean: 90, rewardExp: 110 },
+    { id: 'c_yeouido', title: '🌊 여의도·노들 한강 선셋 뷰', tag: '힐링 뷰 · 더현대&노을', stations: ['여의도', '여의나루', '노들'], desc: '더현대서울 5층 정원 카페에서 한강공원 피크닉, 노들섬 선셋 로스터리로 이어지는 낭만 코스', rewardBean: 80, rewardExp: 100 },
+    { id: 'c_hongdae', title: '🎨 홍대·합정·망원 인생샷 투어', tag: '감성 골목 · 연남&망리단길', stations: ['홍대입구', '합정', '망원'], desc: '연트럴파크·합정 베이글 로스터리·망리단길 디저트 성지를 한 번에 도는 인생샷 투어', rewardBean: 80, rewardExp: 100 },
+    { id: 'c_yongsan', title: '🥐 삼각지·한강진 용리단길 핫플', tag: '트렌드 · 용리단&한남동', stations: ['삼각지', '신용산', '한강진'], desc: '용리단길 크루아상·지브리 도토리가든부터 한남동 맥심플랜트·블루보틀까지 감각적인 코스', rewardBean: 80, rewardExp: 100 }
   ];
 
   // Individual selectable coffee shop brands (Multi-select supported!)
@@ -1142,23 +1190,29 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
   // Collectible Charms & Titles & Ranks
   const CHARMS = [
-    { id: 'c1', icon: '👑', name: '청담 리저브 왕관', tier: 'SSR', exp: 90 },
-    { id: 'c2', icon: '🥐', name: '황금 소금빵 배지', tier: 'SSR', exp: 80 },
-    { id: 'c3', icon: '💧', name: '삼청 한옥 블루드립', tier: 'SR', exp: 60 },
-    { id: 'c4', icon: '🍰', name: '스트로베리 조각케익', tier: 'SR', exp: 55 },
-    { id: 'c5', icon: '🌅', name: '한강 노을 텀블러', tier: 'SR', exp: 55 },
-    { id: 'c6', icon: '🧱', name: '성수 붉은벽돌 머그', tier: 'R', exp: 40 },
-    { id: 'c7', icon: '🌰', name: '지브리 도토리 라떼', tier: 'R', exp: 40 },
-    { id: 'c8', icon: '🚇', name: '서울 2호선 순환 티켓', tier: 'R', exp: 35 }
+    { id: 'c1', icon: '👑', name: '청담 리저브 티아라', tier: 'SSR', exp: 95 },
+    { id: 'c2', icon: '🥐', name: '황금 트러플 소금빵', tier: 'SSR', exp: 90 },
+    { id: 'c3', icon: '🎀', name: '성수 핑크 리본 라떼', tier: 'SSR', exp: 85 },
+    { id: 'c4', icon: '💧', name: '삼청 한옥 블루드립', tier: 'SR', exp: 65 },
+    { id: 'c5', icon: '🍰', name: '딸기 생크림 조각케익', tier: 'SR', exp: 60 },
+    { id: 'c6', icon: '🌅', name: '한강 노을 글라스컵', tier: 'SR', exp: 60 },
+    { id: 'c7', icon: '🌷', name: '한남동 튤립 부케', tier: 'SR', exp: 55 },
+    { id: 'c8', icon: '🦢', name: '석촌호수 백조 마카롱', tier: 'R', exp: 45 },
+    { id: 'c9', icon: '🧱', name: '성수 붉은벽돌 머그', tier: 'R', exp: 40 },
+    { id: 'c10', icon: '🌰', name: '지브리 도토리 마들렌', tier: 'R', exp: 40 },
+    { id: 'c11', icon: '💎', name: '도산 다이아 텀블러', tier: 'R', exp: 40 },
+    { id: 'c12', icon: '🚇', name: '서울 2호선 순환 티켓', tier: 'R', exp: 35 }
   ];
 
   const TITLES = [
     { id: 't0', label: '☕ 입문 카페 탐험가', req: () => true, desc: '기본 탐험가 칭호' },
     { id: 't1', label: '🟢 스벅 마니아', req: () => countCheckedBy('sb') >= 2, desc: '스타벅스 2곳 체크인' },
     { id: 't2', label: '🔵 블루보틀 헌터', req: () => countCheckedBy('bb') >= 1, desc: '블루보틀 1곳 체크인' },
-    { id: 't3', label: '🥐 빵지순례 여왕', req: () => countCheckedBy('bk') >= 2, desc: '베이커리 2곳 체크인' },
+    { id: 't3', label: '🥐 빵지순례 여신', req: () => countCheckedBy('bk') >= 2, desc: '베이커리 2곳 체크인' },
     { id: 't4', label: '♨ 로스터리 감별사', req: () => countCheckedBy('sp') >= 2, desc: '스페셜티 2곳 체크인' },
-    { id: 't5', label: '👑 서울 카페 황제', req: () => state.checked.size >= 8, desc: '서울 카페 8곳 정복' }
+    { id: 't5', label: '🎀 203040 카페 큐레이터', req: () => (state.claimedCourses || []).length >= 1, desc: '203040 추천 코스 1개 완주' },
+    { id: 't6', label: '✨ 디저트 컬렉터', req: () => state.charms.size >= 4, desc: '카페 굿즈 참 4개 수집' },
+    { id: 't7', label: '👑 서울 카페 여왕', req: () => state.checked.size >= 8, desc: '서울 카페 8곳 정복' }
   ];
 
   function getRankBadge(lv) {
@@ -1206,6 +1260,8 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     missionStep: saved.missionStep || 1,
     activeRoute: null,
     routeAnimT: 0,
+    activeCourseId: null,
+    claimedCourses: saved.claimedCourses || [],
     pickDepMode: false,
     weather: { temp: 12, code: 0 },
     cam: { x: 1120, y: 780, scale: 0.62, tx: 1120, ty: 780, tscale: 0.62 },
@@ -1219,7 +1275,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     const hotStations = STATIONS.filter(s => (CAFE_DB[s.id] || []).length >= 5);
     const pool = hotStations.length ? hotStations : STATIONS;
     const picked = new Set();
-    while (picked.size < 3 && picked.size < pool.length) {
+    while (picked.size < 4 && picked.size < pool.length) {
       picked.add(pool[Math.floor(Math.random() * pool.length)].id);
     }
     state.treasures = Array.from(picked).map(sid => ({ stationId: sid, beans: 25, exp: 20 }));
@@ -1232,7 +1288,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         titleId: state.titleId, exp: state.exp, beans: state.beans, streak: state.streak,
         checked: Array.from(state.checked), favs: Array.from(state.favs),
         charms: Array.from(state.charms), daily: state.daily, kakaoKey: state.kakaoKey,
-        missionStep: state.missionStep
+        missionStep: state.missionStep, claimedCourses: state.claimedCourses
       }));
     } catch {}
   }
@@ -1417,6 +1473,17 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
     const mText = document.getElementById('missionText');
     const mBtn = document.getElementById('btnMissionGo');
+    const cBan = document.getElementById('courseBanner');
+    if (cBan) {
+      const ac = state.activeCourseId ? COURSES_203040.find(x => x.id === state.activeCourseId) : null;
+      if (ac) {
+        const doneCnt = ac.stations.filter(sid => isStationConquered(sid)).length;
+        document.getElementById('courseBannerTxt').textContent = `${ac.title} (${doneCnt}/${ac.stations.length}역 정복)`;
+        cBan.classList.add('show');
+      } else {
+        cBan.classList.remove('show');
+      }
+    }
     if (state.activeRoute) {
       mText.textContent = `🚇 경로 안내 중 (${state.depStation}→${state.activeRoute.targetStation})`;
       mBtn.textContent = '닫기 ✕'; mBtn.className = 'mini-btn close-rt';
@@ -1439,13 +1506,14 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     const params = new URLSearchParams();
     if (stationId) params.set('station', stationId);
     if (cafeName) params.set('cafe', cafeName);
-    const url = OFFICIAL_URL + (params.toString() ? '?' + params.toString() : '');
+    // Sharing the app or a cafe always links to the App Download Page (download.html) with deep-link params!
+    const url = DOWNLOAD_URL + (params.toString() ? '?' + params.toString() : '');
     const title = cafeName
-      ? `☕ ${cafeName} (${stLabel(stationId)}) · CMS 서울 카페 지도`
-      : (stationId ? `🚇 ${stLabel(stationId)} 100m 유명 카페 모음 · CMS` : '☕ CMS [Coffee with Metro in Seoul]');
+      ? `☕ ${cafeName} (${stLabel(stationId)}) · 커피타임 앱 초대`
+      : (stationId ? `🚇 ${stLabel(stationId)} 100m 유명 카페 · 커피타임` : '☕ 커피타임 (CoffeeTime) · 서울 지하철 카페 탐험');
     const text = cafeName
-      ? `[CMS 서울 지하철 카페 지도]\n${stLabel(stationId)} 인기 카페 '${cafeName}' 같이 갈래요?\n지하철 최단 환승 가는법 바로 보기 👇\n${url}`
-      : `[CMS 서울 지하철 카페 지도]\n서울 15개 전 노선 297개 역 100m 반경 1,900+ 유명 커피숍!\n${stationId ? stLabel(stationId) + ' 추천 카페 확인하기 👇' : '지금 바로 탐험하기 👇'}\n${url}`;
+      ? `[☕ 커피타임 · 서울 지하철 카페 탐험]\n${stLabel(stationId)} 인기 카페 '${cafeName}' 같이 갈래요?\n앱 다운로드 & 위치 바로 보기 👇\n${url}`
+      : `[☕ 커피타임 · 서울 지하철 카페 탐험]\n203040 여심저격 서울 297개 역 100m 유명 커피숍 1,906곳!\n앱 다운로드 및 지금 바로 실행 👇\n${url}`;
     return { url, title, text, stationId, cafeName };
   }
 
@@ -1475,7 +1543,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
       g.fillStyle = '#fce7f0'; drawRoundRect(g, 130, 72, 460, 44, 22); g.fill();
       g.fillStyle = '#c43662'; g.font = '900 18px "Noto Sans KR", sans-serif'; g.textAlign = 'center';
-      g.fillText('☕ CMS · COFFEE WITH METRO IN SEOUL', 360, 100);
+      g.fillText('☕ 커피타임 · COFFEE WITH METRO IN SEOUL', 360, 100);
 
       g.fillStyle = '#271e24'; g.font = '900 30px "Noto Sans KR", sans-serif';
       const headLine = payload.cafeName ? payload.cafeName : (payload.stationId ? `${stLabel(payload.stationId)} 카페 투어 초대장` : '서울 지하철 카페 탐험 지도');
@@ -1530,7 +1598,7 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
         </div>
         <div style="font-size:14px;font-weight:900;margin-top:4px;color:#271e24;">${escHtml(payload.title)}</div>
         <div class="share-qr-flex">
-          <img src="${VERIFIED_QR_B64}" alt="CMS 서울 카페 지도 QR코드" class="share-qr-img" />
+          <img src="${VERIFIED_QR_B64}" alt="커피타임 앱 다운로드 QR코드" class="share-qr-img" />
           <div style="min-width:0;flex:1;">
             <div style="font-size:12.5px;font-weight:900;color:#271e24;">📱 QR 스캔 → 안드로이드·아이폰 앱 다운로드!</div>
             <div style="font-size:11px;color:#786670;margin-top:3px;line-height:1.4;">폰 카메라로 찍으면 안드로이드(APK)·아이폰 앱 다운로드 페이지가 즉시 열립니다.</div>
@@ -1591,22 +1659,47 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
     document.getElementById('shBtnNative').onclick = () => invokeNativeShare();
     document.getElementById('shKakao').onclick = () => {
+      trackShareAction();
+      copyText(payload.text);
+      // 1. Official Kakao JS SDK if configured
       if (state.kakaoKey && window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         try {
           window.Kakao.Share.sendDefault({
             objectType: 'feed',
             content: {
               title: payload.title,
-              description: '서울 전 노선 297개 역 100m 반경 1,900+ 유명 커피숍 탐험 지도',
-              imageUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800',
+              description: '서울 전 노선 297개 역 100m 반경 1,906곳 유명 커피숍 · 앱 다운로드 & 지도',
+              imageUrl: 'https://hsc780813.github.io/cms-seoul/icon-512.png',
               link: { mobileWebUrl: payload.url, webUrl: payload.url }
             },
-            buttons: [{ title: '지도에서 바로 보기', link: { mobileWebUrl: payload.url, webUrl: payload.url } }]
+            buttons: [{ title: '앱 다운로드 · 지도 열기', link: { mobileWebUrl: payload.url, webUrl: payload.url } }]
           });
-          trackShareAction(); return;
+          return;
         } catch {}
       }
-      invokeNativeShare('💛 카톡 초대 문구+링크 복사 완료! 카톡방에 바로 붙여넣으세요.');
+      // 2. Native Android APK Bridge -> opens KakaoTalk friend/chat picker directly!
+      if (window.AndroidBridge && typeof window.AndroidBridge.shareKakao === 'function') {
+        try {
+          window.AndroidBridge.shareKakao(payload.text);
+          return;
+        } catch {}
+      }
+      const ua = navigator.userAgent || '';
+      // 3. Android Mobile Browser -> Android Intent directly targeting KakaoTalk friend picker!
+      if (/Android/i.test(ua)) {
+        const intentUrl = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;package=com.kakao.talk;S.android.intent.extra.TEXT=' +
+          encodeURIComponent(payload.text) + ';S.browser_fallback_url=' + encodeURIComponent(payload.url) + ';end';
+        try {
+          window.location.href = intentUrl;
+          return;
+        } catch {}
+      }
+      // 4. iOS Mobile Browser -> Web Share API (opens iOS share sheet with KakaoTalk friend selector)
+      if (/iPhone|iPad|iPod/i.test(ua) && navigator.share) {
+        navigator.share({ title: payload.title, text: payload.text }).catch(() => {});
+        return;
+      }
+      invokeNativeShare('💛 카톡 공유 문구+다운로드 링크 복사 완료! 카톡 친구에게 바로 붙여넣으세요.');
     };
     document.getElementById('shInsta').onclick = () => { copyText(payload.text); downloadInviteCardPng(payload); };
     document.getElementById('shBand').onclick = () => { trackShareAction(); copyText(payload.text); safeOpenHttps(`https://band.us/plugin/share?body=${encText}&route=${encUrl}`); };
@@ -1640,6 +1733,27 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
   // ============================================================================
   // GAME CENTER (룰렛 · 출석&퀘스트 · 스탬프/노선도감&칭호 · 원두가차)
   // ============================================================================
+
+  function activateCourse203040(courseId) {
+    const c = COURSES_203040.find(x => x.id === courseId);
+    if (!c) return;
+    state.activeCourseId = c.id;
+    state.activeRoute = null;
+    updateHud();
+    const pts = c.stations.map(sid => STATION_MAP[sid]).filter(Boolean);
+    if (pts.length) {
+      const avgX = pts.reduce((a, b) => a + b.x, 0) / pts.length;
+      const avgY = pts.reduce((a, b) => a + b.y, 0) / pts.length;
+      focusPoint(avgX, avgY, 1.18);
+    }
+    spawnCelebration(cw / 2, ch * 0.42, `${c.title} 시작! 💖`);
+    showToast(`${c.title} 코스가 지도에 표시되었습니다!`);
+  }
+
+  function isStationConquered(stId) {
+    return (CAFE_DB[stId] || []).some(c => state.checked.has(`${stId}|${c[0]}`));
+  }
+
   function openGameModal(tab) {
     if (tab) state.gameTab = tab;
     const lv = getLevel();
@@ -1647,11 +1761,12 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     const body = document.getElementById('gameModalBody');
 
     const tabsHtml = `
-      <div class="st-seg-tabs">
+      <div class="st-seg-tabs" style="grid-template-columns:repeat(5,1fr);">
         <button class="st-seg-btn ${state.gameTab==='ROULETTE'?'active':''}" data-gtab="ROULETTE" type="button">🎰 룰렛</button>
-        <button class="st-seg-btn ${state.gameTab==='QUEST'?'active':''}" data-gtab="QUEST" type="button">📅 출석·퀘스트</button>
-        <button class="st-seg-btn ${state.gameTab==='STAMP'?'active':''}" data-gtab="STAMP" type="button">🏆 도감·칭호</button>
-        <button class="st-seg-btn ${state.gameTab==='GACHA'?'active':''}" data-gtab="GACHA" type="button">🎁 원두가차</button>
+        <button class="st-seg-btn ${state.gameTab==='COURSE'?'active':''}" data-gtab="COURSE" type="button">🎀 203040코스</button>
+        <button class="st-seg-btn ${state.gameTab==='QUEST'?'active':''}" data-gtab="QUEST" type="button">📅 출석</button>
+        <button class="st-seg-btn ${state.gameTab==='STAMP'?'active':''}" data-gtab="STAMP" type="button">🏆 도감</button>
+        <button class="st-seg-btn ${state.gameTab==='GACHA'?'active':''}" data-gtab="GACHA" type="button">🎁 가차</button>
       </div>
     `;
 
@@ -1681,6 +1796,57 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
           <strong>💡 보물 원두 팁:</strong> 현재 지도 위에 반짝이는 <strong>🎁 황금 원두 상자 ${state.treasures.length}개</strong>가 숨어 있어요! 지도에서 찾아 터치하면 즉시 <strong>+25☕ 원두</strong>와 <strong>+20 EXP</strong>를 얻습니다.
         </div>
       `;
+    } else if (state.gameTab === 'COURSE') {
+      const claimedC = new Set(state.claimedCourses || []);
+      panelHtml = `
+        <div style="font-size:12.5px;font-weight:900;color:#c43662;margin-bottom:4px;">🎀 203040 여심저격 서울 카페 투어 코스</div>
+        <div style="font-size:11px;color:#786670;margin-bottom:10px;">원하는 코스를 선택하면 노선도 위에 예쁜 핑크빛 코스 길이 연결되고, 각 역 카페 체크인 시 완주 보상을 드려요!</div>
+        ${COURSES_203040.map(co => {
+          const doneCnt = co.stations.filter(sid => isStationConquered(sid)).length;
+          const isComplete = doneCnt >= co.stations.length;
+          const isClaimed = claimedC.has(co.id);
+          const isAct = state.activeCourseId === co.id;
+          return `
+            <div class="cafe-card ${isAct ? 'highlight' : ''}">
+              <div class="cafe-top">
+                <div>
+                  <div class="cafe-name">${escHtml(co.title)}</div>
+                  <div class="cafe-meta">${escHtml(co.tag)} · 진행 ${doneCnt}/${co.stations.length}역</div>
+                </div>
+                <span class="brand-tag bt-hp">+${co.rewardBean}☕</span>
+              </div>
+              <div class="cafe-sig">${escHtml(co.desc)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;">
+                ${co.stations.map(sid => `<span class="l-badge" style="background:${isStationConquered(sid)?'#167a52':'#e54e7c'}">${isStationConquered(sid)?'✅ ':''}${stLabel(sid)}</span>`).join('<span style="font-size:11px;color:#c43662;font-weight:900;">→</span>')}
+              </div>
+              <div class="cafe-btns">
+                <button class="c-mini go" data-startcourse="${co.id}" type="button">🗺️ 노선도에 코스 표시</button>
+                <button class="c-mini ${isClaimed?'done':(isComplete?'chk':'')}" data-claimcourse="${co.id}" type="button" ${(!isComplete||isClaimed)?'disabled':''}>
+                  ${isClaimed ? '🏅 완주보상 완료' : (isComplete ? '🎁 완주보상 받기' : `미션중 (${doneCnt}/${co.stations.length})`)}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    } else if (state.gameTab === 'COURSE') {
+      body.querySelectorAll('[data-startcourse]').forEach(btn => {
+        btn.onclick = () => { closeModal('modalGame'); activateCourse203040(btn.dataset.startcourse); };
+      });
+      body.querySelectorAll('[data-claimcourse]').forEach(btn => {
+        btn.onclick = () => {
+          const co = COURSES_203040.find(x => x.id === btn.dataset.claimcourse);
+          if (!co) return;
+          state.claimedCourses = state.claimedCourses || [];
+          if (state.claimedCourses.includes(co.id)) return;
+          state.claimedCourses.push(co.id);
+          state.beans += co.rewardBean; state.exp += co.rewardExp;
+          saveState(); updateHud();
+          spawnCelebration(cw / 2, ch * 0.42, `🎀 ${co.title} 완주! +${co.rewardBean}☕`);
+          showToast(`🎉 코스 완주 보상! +${co.rewardBean}☕ 원두 · +${co.rewardExp} EXP`);
+          openGameModal('COURSE');
+        };
+      });
     } else if (state.gameTab === 'QUEST') {
       const attended = state.daily.attended;
       const quests = getDailyQuests();
@@ -2365,6 +2531,26 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       const frac = segF - idx;
       const a = STATION_MAP[rNodes[idx]], b = STATION_MAP[rNodes[idx+1]];
       trainScreen = worldToScreen(a.x + (b.x - a.x)*frac, a.y + (b.y - a.y)*frac);
+    } else if (state.activeCourseId) {
+      const ac = COURSES_203040.find(x => x.id === state.activeCourseId);
+      if (ac && ac.stations.length > 1) {
+        const cPts = ac.stations.map(sid => STATION_MAP[sid]).filter(Boolean);
+        if (cPts.length > 1) {
+          ctx.save();
+          ctx.beginPath();
+          cPts.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(255, 182, 206, 0.45)'; ctx.lineWidth = trackW * 3.0; ctx.stroke();
+          ctx.setLineDash([10 / Math.max(0.6, scale), 7 / Math.max(0.6, scale)]);
+          ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = trackW * 1.25; ctx.stroke();
+          ctx.restore();
+          state.routeAnimT = (state.routeAnimT + 0.0032) % 1;
+          const segF = state.routeAnimT * (cPts.length - 1);
+          const idx = Math.min(cPts.length - 2, Math.floor(segF));
+          const frac = segF - idx;
+          trainScreen = worldToScreen(cPts[idx].x + (cPts[idx+1].x - cPts[idx].x)*frac, cPts[idx].y + (cPts[idx+1].y - cPts[idx].y)*frac);
+        }
+      }
     }
 
     ctx.restore(); // === BACK TO CRISP SCREEN SPACE (1:1 CSS PIXELS!) ===
@@ -2448,11 +2634,15 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       screenStations.push({ s, sx, sy, sr, isTransfer, isDep, matchingCafes, matchesBrand });
     }
 
-    // Animated Route Train Marker (Screen Space)
+    // Cute Animated Mini Train Marker (Screen Space)
     if (trainScreen) {
       ctx.save();
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.arc(trainScreen.x, trainScreen.y, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowColor = 'rgba(229, 78, 124, 0.45)'; ctx.shadowBlur = 10;
+      ctx.fillStyle = '#fff5f9'; ctx.strokeStyle = '#e54e7c'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.arc(trainScreen.x, trainScreen.y, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.font = '900 13px "Noto Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🚃', trainScreen.x, trainScreen.y + 0.5);
       ctx.restore();
     }
 
@@ -2706,11 +2896,13 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
       });
     }
 
-    // 13. Weather Particles + Celebration Confetti & Floating Score Popups
-    if (state.weather.code >= 51 || isSunset) {
-      ctx.fillStyle = state.weather.code >= 71 ? 'rgba(255,255,255,0.85)' : (state.weather.code >= 51 ? 'rgba(130,180,235,0.5)' : 'rgba(255,190,210,0.45)');
-      PARTICLES.forEach(p => { p.y = (p.y + p.sp) % 1; p.x = (p.x + p.sp * 0.25) % 1; ctx.beginPath(); ctx.arc(p.x * cw, p.y * ch, p.r, 0, Math.PI*2); ctx.fill(); });
-    }
+    // 13. Cute Pastel Sparkles & Weather Particles + Celebration Confetti & Floating Popups
+    ctx.fillStyle = state.weather.code >= 71 ? 'rgba(255,255,255,0.88)' : (state.weather.code >= 51 ? 'rgba(130,180,235,0.52)' : 'rgba(255, 175, 204, 0.36)');
+    PARTICLES.forEach((p, pi) => {
+      p.y = (p.y + p.sp * 0.65) % 1;
+      p.x = (p.x + Math.sin(t * 1.4 + pi) * 0.0004 + 1) % 1;
+      ctx.beginPath(); ctx.arc(p.x * cw, p.y * ch, p.r * 0.85, 0, Math.PI*2); ctx.fill();
+    });
     for (let i = CONFETTI.length - 1; i >= 0; i--) {
       const cf = CONFETTI[i];
       cf.x += cf.vx; cf.y += cf.vy; cf.vy += 0.16; cf.rot += cf.vrot; cf.life -= 0.016;
@@ -2910,9 +3102,12 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
 
   function renderChips() {
     const zEl = document.getElementById('zoneChips');
-    zEl.innerHTML = ZONES.map(z => `<button class="f-chip ${state.zone === z.id ? 'active' : ''}" data-z="${z.id}" type="button">${z.label}</button>`).join('');
+    zEl.innerHTML =
+      `<button class="f-chip ${state.activeCourseId ? 'active' : ''}" id="chipCourse203040" type="button">🎀 203040 코스</button>` +
+      ZONES.map(z => `<button class="f-chip ${!state.activeCourseId && state.zone === z.id ? 'active' : ''}" data-z="${z.id}" type="button">${z.label}</button>`).join('');
+    document.getElementById('chipCourse203040').onclick = () => openGameModal('COURSE');
     zEl.querySelectorAll('[data-z]').forEach(b => {
-      b.onclick = () => { state.zone = b.dataset.z; const z = ZONES.find(x => x.id === state.zone); if (z) focusPoint(z.x, z.y, z.scale); renderChips(); };
+      b.onclick = () => { state.activeCourseId = null; state.zone = b.dataset.z; const z = ZONES.find(x => x.id === state.zone); if (z) focusPoint(z.x, z.y, z.scale); renderChips(); updateHud(); };
     });
 
     const bEl = document.getElementById('brandChips');
@@ -2976,6 +3171,8 @@ body.has-inapp .top-hud { top: calc(46px + var(--safe-t)); }
     document.getElementById('btnZoomOut').onclick = () => focusPoint(state.cam.tx, state.cam.ty, state.cam.tscale * 0.78);
     document.getElementById('btnResetView').onclick = () => { state.zone = 'ALL'; renderChips(); focusPoint(1120, 780, 0.56); };
     document.getElementById('btnHowtoSide').onclick = () => openModal('modalHowto');
+    document.getElementById('btnCourseDetail').onclick = () => openGameModal('COURSE');
+    document.getElementById('btnCourseClose').onclick = () => { state.activeCourseId = null; renderChips(); updateHud(); showToast('203040 코스 표시를 닫았습니다.'); };
     document.getElementById('btnFull').onclick = toggleFullscreen;
     document.getElementById('btnAppDlTop').onclick = () => { window.location.href = './download.html'; };
     document.getElementById('btnQrTop').onclick = () => openShareStudio(state.selectedStation || state.depStation, null);
