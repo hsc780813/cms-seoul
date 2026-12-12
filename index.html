@@ -1862,6 +1862,156 @@
   }
   .f-fit:active { transform: scale(0.92); }
 
+
+  /* ==============================================================
+     COFFEE + TODAY'S SCORE & FORTUNE + 8-KIND BARISTA MINI-GAMES
+     ============================================================== */
+  .fortune-score-hero {
+    background: linear-gradient(135deg, #FFF0F6 0%, #FFF8E7 48%, #EEF4FF 100%);
+    border: 2.5px solid #FF9EBB;
+    border-radius: 24px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(255, 118, 160, 0.18), inset 0 2px 0 #FFF;
+  }
+  .score-ring-box {
+    width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(#FF6B9D calc(var(--sc, 88) * 1%), #F5E6DC 0);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(255, 107, 157, 0.28);
+  }
+  .score-ring-inner {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #FFFDFB;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1.05;
+  }
+  .f-cat-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    margin: 9px 0;
+  }
+  .f-cat-pill {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid #F6DCE6;
+    border-radius: 13px; padding: 6px 3px; text-align: center;
+  }
+  .f-cat-pill .fc-k { font-size: 9.5px; font-weight: 800; color: var(--sub); }
+  .f-cat-pill .fc-v { font-size: 12px; font-weight: 900; color: #DB2777; margin-top: 1px; }
+
+  .mg-grid-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0;
+  }
+  .roast-bar-bg {
+    width: 100%; height: 26px; border-radius: 999px;
+    background: linear-gradient(90deg, #FDE68A 0%, #F59E0B 45%, #78350F 80%, #1C1917 100%);
+    position: relative; overflow: hidden; margin: 9px 0;
+    border: 2px solid #F6DEC9;
+  }
+  .roast-sweet-zone {
+    position: absolute; left: 56%; width: 22%; top: 0; bottom: 0;
+    background: rgba(16, 185, 129, 0.42);
+    border-left: 2px dashed #FFF; border-right: 2px dashed #FFF;
+  }
+  .roast-needle {
+    position: absolute; top: 0; bottom: 0; width: 6px;
+    background: #FFF; box-shadow: 0 0 8px #000;
+    left: 0%; transition: left 0.05s linear;
+  }
+  .catch-lane {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    margin: 9px 0;
+  }
+  .catch-slot {
+    height: 68px; border-radius: 18px;
+    border: 2px solid #F6DEC9;
+    background: linear-gradient(180deg, #FFFDFB, #FFF3E8);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(176, 120, 88, 0.1);
+    transition: transform 0.1s ease;
+  }
+  .catch-slot:active { transform: scale(0.92); }
+  .catch-slot.good {
+    border-color: #FF7B9C;
+    background: linear-gradient(135deg, #FFF0F5, #FFFBEB);
+    animation: heroBob 0.55s ease-in-out infinite;
+  }
+  .catch-slot.bad {
+    border-color: #94A3B8;
+    background: #F1F5F9;
+  }
+  .slot-reels {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 9px 0;
+  }
+  .reel-box {
+    height: 66px; border-radius: 18px;
+    background: linear-gradient(180deg, #FFFFFF, #FFF7EC);
+    border: 2.5px solid #F5C27A;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    box-shadow: inset 0 3px 8px rgba(180,120,60,0.12);
+  }
+
+
+  /* ==============================================================
+     "심장을 바쳐라" STYLE FULL-WIDTH 6-SLOT BOTTOM BAR + FOOTER
+     ============================================================== */
+  .tab-bar {
+    position: absolute;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(var(--safe-bottom) + 18px) !important;
+    width: 100% !important;
+    height: 54px !important;
+    border-radius: 0 !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    padding: 3px 2px !important;
+    background: rgba(255, 253, 250, 0.98) !important;
+    border: none !important;
+    border-top: 1.5px solid #F2DFD2 !important;
+    box-shadow: 0 -4px 14px rgba(130, 88, 64, 0.08) !important;
+  }
+  .t-btn {
+    border-radius: 10px !important;
+    gap: 1.5px !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    color: #7A685E !important;
+    transform: none !important;
+  }
+  .t-btn .ic {
+    font-size: 16px !important;
+    line-height: 1.05 !important;
+    animation: none !important;
+  }
+  .t-btn.active {
+    background: rgba(255, 130, 166, 0.14) !important;
+    color: #E11D48 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .t-btn.active .ic {
+    transform: scale(1.06);
+    animation: none !important;
+  }
+  .credit {
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    bottom: calc(var(--safe-bottom) + 2px) !important;
+    background: rgba(255, 252, 248, 0.96) !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 2px 6px !important;
+    font-size: 8.8px !important;
+    font-weight: 800 !important;
+    color: #6B584E !important;
+    text-align: center !important;
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -1940,14 +2090,15 @@
   </div>
 
   <nav class="tab-bar" id="tabBar">
-    <button class="t-btn active" data-tab="map"><span class="ic">🗺️</span><span>3D지도</span></button>
+    <button class="t-btn active" data-tab="map"><span class="ic">🗺️</span><span>지도</span></button>
     <button class="t-btn" data-tab="book"><span class="ic">🥂</span><span>살롱픽</span></button>
     <button class="t-btn" data-tab="char"><span class="ic">🎀</span><span>영웅·펫</span></button>
     <button class="t-btn" data-tab="play"><span class="ic">🎮</span><span>게임·운세</span><span class="tab-dot" id="dotPlay"></span></button>
-    <button class="t-btn" data-tab="quest"><span class="ic">🏰</span><span>도감·공유</span><span class="tab-dot" id="dotQuest"></span></button>
+    <button class="t-btn" data-tab="quest"><span class="ic">🏰</span><span>도감</span><span class="tab-dot" id="dotQuest"></span></button>
+    <button class="t-btn" data-tab="share"><span class="ic">💌</span><span>공유</span></button>
   </nav>
 
-  <div class="credit">created by hsc780813@nec.go.kr · Nicolar_teslar369</div>
+  <div class="credit">created by hsc780813@nec.go.kr · hsc780813@gmail.com · Nicolar_teslar369</div>
 
   <div class="drawer-bg" id="drawerBg">
     <div class="drawer-box" id="drawerBox">
@@ -2230,12 +2381,12 @@ const PETS = [
 
 
 const FORTUNES = [
-  { stars: "★★★★★", title: "달콤한 바닐라 행운일", drink: "바닐라빈 크림라떼", station: "성수", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "부드러운 크림처럼 달콤한 우연이 찾아오는 하루예요! ☕✨" },
-  { stars: "★★★★★", title: "황금 에스프레소 대박운", drink: "시그니처 아인슈페너", station: "판교", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "에너지가 꽉 차오르는 날! 레이드 보스도 단숨에 격파할 기세예요! 🐉🔥" },
-  { stars: "★★★★☆", title: "포근한 브런치 힐링운", drink: "에그베네딕트 & 플랫화이트", station: "인덕원", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "여유로운 브런치와 따뜻한 햇살이 기분 좋은 영감을 선물해요! 🥂🌿" },
-  { stars: "★★★★★", title: "반짝이는 노을 감성운", drink: "얼그레이 밀크티", station: "압구정", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "예쁜 사진과 소중한 대화가 하루를 반짝이게 채워줄 거예요! 📸💖" },
-  { stars: "★★★★☆", title: "산뜻한 말차 리프레시운", drink: "말차 아이스크림 라떼", station: "잠실", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "가벼운 산책과 시원한 한 잔이 막혔던 생각을 톡 풀어줘요! 🍃🐾" },
-  { stars: "★★★★★", title: "로맨틱 와인·야경운", drink: "하우스 로제 와인 & 디저트", station: "한강진", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "특별한 분위기의 공간에서 잊지 못할 순간을 만나게 될 거예요! 🍷🌙" }
+  { score: 96, love: 98, money: 92, health: 95, color: "크림 바닐라", stars: "★★★★★", title: "달콤한 바닐라 크레마 대길일", drink: "바닐라빈 크림라떼 & 수제 휘낭시에", station: "성수", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "첫 모금의 바닐라 향처럼 기분 좋은 제안과 달콤한 우연이 연달아 찾아오는 최고의 하루예요! ☕✨" },
+  { score: 94, love: 89, money: 99, health: 92, color: "골드 앰버", stars: "★★★★★", title: "황금 에스프레소 재물·성취운", drink: "시그니처 아인슈페너 & 티라미수", station: "판교", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "진한 에스프레소처럼 집중력과 추진력이 폭발하는 날! 중요한 결정이나 퀘스트도 단숨에 성공해요! 🐉🔥" },
+  { score: 89, love: 91, money: 86, health: 94, color: "세이지 민트", stars: "★★★★☆", title: "포근한 브런치 힐링·행운일", drink: "플랫화이트 & 에그베네딕트", station: "인덕원", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "따뜻한 햇살 아래 여유로운 커피 한 잔이 마음의 피로를 녹이고 뜻밖의 행운을 불러와요! 🥂🌿" },
+  { score: 95, love: 97, money: 90, health: 91, color: "로즈 핑크", stars: "★★★★★", title: "반짝이는 노을 인연·감성운", drink: "얼그레이 크림 라떼 & 무화과 타르트", station: "압구정", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "소중한 사람과의 대화나 우연한 만남이 하루를 핑크빛으로 물들이는 설레는 날이에요! 📸💖" },
+  { score: 91, love: 88, money: 93, health: 96, color: "포레스트 그린", stars: "★★★★☆", title: "산뜻한 말차 리프레시·활력운", drink: "제주 말차 라떼 & 바스크 치즈케이크", station: "잠실", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "가벼운 산책과 향긋한 티타임이 막혔던 아이디어를 시원하게 열어주는 상쾌한 하루예요! 🍃🐾" },
+  { score: 97, love: 99, money: 94, health: 93, color: "루비 로제", stars: "★★★★★", title: "로맨틱 야경 & 살롱 시그니처운", drink: "콜드브루 비엔나 & 다크 초콜릿", station: "한강진", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "특별한 분위기의 공간에서 인생 사진과 잊지 못할 기쁜 소식을 동시에 만나게 될 거예요! 🍷🌙" }
 ];
 
 const CAFE_QUIZZES = [
@@ -2359,7 +2510,11 @@ const state = {
   ],
   drip: { running: false, pct: 0, timer: null },
   rush: { active: false, score: 0, timeLeft: 10, timer: null },
-  orderGame: { recipeIdx: 0, stepIdx: 0, servedCount: 0 }
+  orderGame: { recipeIdx: 0, stepIdx: 0, servedCount: 0 },
+  roast: { running: false, temp: 165, timer: null, clears: 0 },
+  catchGame: { active: false, score: 0, timeLeft: 12, slots: ["☕","🥐","🍋"], timer: null },
+  slotGame: { reels: ["☕","🍰","👑"], spinning: false, wins: 0 },
+  milkSteam: { temp: 20, running: false, timer: null }
 };
 
 function saveState() {
@@ -4555,12 +4710,12 @@ function renderBookContent() {
 function renderPlayArenaHtml() {
   const subBar = `
     <div class="sub-menu-bar">
-      <button class="sub-m-btn ${state.playSubTab === "raid" ? "active" : ""}" data-do="psub" data-v="raid">🐉 보스 레이드</button>
-      <button class="sub-m-btn ${state.playSubTab === "attend" ? "active" : ""}" data-do="psub" data-v="attend">📅 출석·뽑기</button>
-      <button class="sub-m-btn ${state.playSubTab === "barista" ? "active" : ""}" data-do="psub" data-v="barista">☕ 바리스타 3종</button>
-      <button class="sub-m-btn ${state.playSubTab === "fortune" ? "active" : ""}" data-do="psub" data-v="fortune">🔮 운세·퀴즈</button>
+      <button class="sub-m-btn ${state.playSubTab === "barista" ? "active" : ""}" data-do="psub" data-v="barista">☕ 미니게임 7종</button>
+      <button class="sub-m-btn ${state.playSubTab === "fortune" ? "active" : ""}" data-do="psub" data-v="fortune">🔮 커피·운세점수</button>
       <button class="sub-m-btn ${state.playSubTab === "memory" ? "active" : ""}" data-do="psub" data-v="memory">🃏 짝맞추기</button>
       <button class="sub-m-btn ${state.playSubTab === "rush" ? "active" : ""}" data-do="psub" data-v="rush">⚡ 10초 러시</button>
+      <button class="sub-m-btn ${state.playSubTab === "raid" ? "active" : ""}" data-do="psub" data-v="raid">🐉 보스 레이드</button>
+      <button class="sub-m-btn ${state.playSubTab === "attend" ? "active" : ""}" data-do="psub" data-v="attend">📅 출석·뽑기</button>
     </div>
   `;
 
@@ -4587,31 +4742,52 @@ function renderPlayArenaHtml() {
     const fort = getTodayFortune();
     const qObj = CAFE_QUIZZES[state.quizIdx % CAFE_QUIZZES.length];
     const feverOn = Date.now() < state.feverUntil;
+    const recCafe = fort ? (CAFES.find(c => c.s === fort.station) || CAFES[0]) : null;
     return subBar + `
+      <div class="fortune-score-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:15px;font-weight:900;color:#7C3AED;">☕ 오늘의 커피 · 행운 점수 & 운세</span>
+          <span style="font-size:11px;font-weight:900;color:#DB2777;">${fort ? fort.stars : "매일 1회 무료"}</span>
+        </div>
+        ${fort
+          ? `<div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.92);border-radius:18px;padding:11px;border:1.5px solid #F5D0FE;">
+               <div class="score-ring-box" style="--sc:${fort.score};">
+                 <div class="score-ring-inner">
+                   <span style="font-size:9.5px;font-weight:900;color:#8A7568;">오늘점수</span>
+                   <span style="font-size:21px;font-weight:900;color:#E11D48;">${fort.score}<span style="font-size:11px;">점</span></span>
+                 </div>
+               </div>
+               <div style="flex:1;min-width:0;">
+                 <div style="font-size:14.5px;font-weight:900;color:#5B21B6;">✨ ${fort.title}</div>
+                 <div style="font-size:11.5px;font-weight:900;color:#0F766E;margin-top:3px;">☕ 오늘의 행운 커피: <b>${fort.drink}</b></div>
+                 <div style="font-size:11px;font-weight:800;color:#7C5846;margin-top:2px;">🎨 행운 컬러: ${fort.color} · 🚉 ${fort.station}역</div>
+               </div>
+             </div>
+             <div class="f-cat-grid">
+               <div class="f-cat-pill"><div class="fc-k">💖 애정·인연</div><div class="fc-v">${fort.love}점</div></div>
+               <div class="f-cat-pill"><div class="fc-k">💰 재물·성취</div><div class="fc-v">${fort.money}점</div></div>
+               <div class="f-cat-pill"><div class="fc-k">🌿 힐링·활력</div><div class="fc-v">${fort.health}점</div></div>
+               <div class="f-cat-pill"><div class="fc-k">🌟 일일버프</div><div class="fc-v" style="font-size:10px;color:#0F766E;">${fort.buffTxt.replace("오늘 ","")}</div></div>
+             </div>
+             <div style="background:rgba(255,255,255,0.88);border-radius:14px;padding:9px 11px;font-size:12px;color:#5C3D2E;line-height:1.48;margin-bottom:9px;border:1px solid #F3E2D4;">
+               ${fort.msg}
+             </div>
+             <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+               <button class="act-btn indigo" data-do="go-fortune-st" data-st="${fort.station}">🚀 행운역(${fort.station}역)</button>
+               <button class="act-btn amber" data-do="share-fortune">💌 오늘의 운세·점수 공유</button>
+             </div>
+             ${recCafe ? `<button class="act-btn light" style="width:100%;margin-top:6px;" data-do="ins-one" data-cid="${recCafe.id}">☕ 추천 매장 [${recCafe.n}] 바로 보기</button>` : ""}`
+          : `<p style="margin:0 0 10px;font-size:12.5px;color:#6B4E3D;line-height:1.45;">오늘의 <b>종합 행운 점수(100점 만점)</b>와 <b>딱 맞는 행운 커피·추천 역·일일 버프</b>를 한 번에 뽑아보세요!</p>
+             <button class="act-btn rose" style="width:100%;" data-do="draw-fortune">🔮 오늘의 커피 · 점수 & 운세 뽑기 (+90🫘)</button>`
+        }
+      </div>
+
       <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#F5F0FF);">
         <h4>🌈 핑크 피버 게이지 <span style="color:#E11D48;font-size:12px;">${feverOn ? "🔥 피버 3배 발동중!" : `${state.feverPct}%`}</span></h4>
         <div style="height:10px;background:#F3E2D8;border-radius:999px;overflow:hidden;margin:6px 0;">
           <div style="height:100%;width:${feverOn ? 100 : Math.max(6, state.feverPct)}%;background:linear-gradient(90deg,#FF7B9C,#FFD166,#A78BFA);transition:width 0.25s ease;"></div>
         </div>
-        <p style="margin:0;font-size:11.5px;">체크인·보물수집·퀴즈 정답으로 100%를 채우면 <b>25초간 보상 3배 핑크 피버!</b></p>
-      </div>
-
-      <div class="fortune-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:14.5px;font-weight:900;color:#7C3AED;">🔮 오늘의 커피 타로 운세</span>
-          <span style="font-size:11px;font-weight:900;color:#DB2777;">${fort ? fort.stars : "무료 1회"}</span>
-        </div>
-        ${fort
-          ? `<div style="background:rgba(255,255,255,0.85);border-radius:16px;padding:11px;margin-bottom:8px;border:1.5px solid #F3D9FA;">
-               <div style="font-size:14px;font-weight:900;color:#5B21B6;">✨ ${fort.title}</div>
-               <div style="font-size:12px;color:#5C3D2E;margin:4px 0;line-height:1.45;">${fort.msg}</div>
-               <div style="font-size:11.5px;font-weight:900;color:#0F766E;">☕ 행운 음료: ${fort.drink} · 🚉 행운역: ${fort.station}역</div>
-               <div style="display:inline-block;margin-top:5px;background:#FEF3C7;color:#92400E;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;">🌟 적용 버프: ${fort.buffTxt}</div>
-             </div>
-             <button class="act-btn indigo" style="width:100%;" data-do="go-fortune-st" data-st="${fort.station}">🚀 오늘의 행운역(${fort.station}역)으로 이동!</button>`
-          : `<p style="margin:0 0 10px;font-size:12.5px;color:#6B4E3D;">오늘의 행운 음료와 숨겨진 <b>일일 버프(+20% 원두 / +25% 레이드 / SSR UP)</b>를 뽑아보세요!</p>
-             <button class="act-btn rose" style="width:100%;" data-do="draw-fortune">🔮 오늘의 커피 운세 뽑기 (+90🫘)</button>`
-        }
+        <p style="margin:0;font-size:11.5px;">체크인·미니게임·퀴즈 정답으로 100%를 채우면 <b>25초간 보상 3배 핑크 피버!</b></p>
       </div>
 
       <div class="box-card">
@@ -4717,6 +4893,9 @@ function renderPlayArenaHtml() {
   const rec = RECIPES[state.orderGame.recipeIdx % RECIPES.length];
   const doneSteps = state.orderGame.stepIdx >= rec.steps.length;
   const pool = ["에스프레소 추출", "얼음 채우기", "물 붓기", "스팀 우유 붓기", "벨벳 폼 올리기", "달콤 크림 올리기", "코코아 파우더"];
+  const cg = state.catchGame;
+  const sg = state.slotGame;
+  const ms = state.milkSteam;
   return subBar + `
     <div class="box-card">
       <h4>1️⃣ 핸드드립 추출 타이밍 <span style="color:var(--emerald);font-size:12px;">+150🫘</span></h4>
@@ -4728,6 +4907,7 @@ function renderPlayArenaHtml() {
         <button class="act-btn rose" style="flex:1;" data-do="drip-stop">✋ 멈추기</button>
       </div>
     </div>
+
     <div class="box-card">
       <h4>2️⃣ 라떼아트 손그림 <span style="color:var(--rose);font-size:12px;">+120🫘</span></h4>
       <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
@@ -4738,6 +4918,7 @@ function renderPlayArenaHtml() {
         </div>
       </div>
     </div>
+
     <div class="box-card">
       <h4>3️⃣ 주문 레시피 만들기 <span style="color:#D97706;font-size:12px;">${state.orderGame.servedCount}잔 · +140🫘</span></h4>
       <p>주문: <b>${rec.emoji} ${rec.name}</b> · 다음: <b>${doneSteps ? "서빙 가능!" : rec.steps[state.orderGame.stepIdx]}</b></p>
@@ -4745,6 +4926,55 @@ function renderPlayArenaHtml() {
         ${pool.map(sp => `<button class="step-b" data-do="ord-pick" data-sp="${sp}">${sp}</button>`).join("")}
       </div>
       <button class="act-btn amber" style="width:100%;margin-top:8px;" data-do="ord-serve">🍽️ 서빙하기 (+140🫘)</button>
+    </div>
+
+    <div class="box-card" style="background:linear-gradient(135deg,#FFFBEB,#FFF5EE);">
+      <h4>4️⃣ 원두 로스팅 1차 크랙 맞추기 <span style="color:#B45309;font-size:12px;">+160🫘</span></h4>
+      <p>향긋한 <b>미디엄 로스트(205~218°C)</b> 구간에서 불을 끄세요!</p>
+      <div class="roast-bar-bg">
+        <div class="roast-sweet-zone"></div>
+        <div class="roast-needle" id="roastNeedle" style="left:${Math.min(96, Math.max(0, Math.round(((state.roast.temp - 150) / 90) * 100)))}%;"></div>
+      </div>
+      <div id="roastMsg" style="font-size:12px;font-weight:900;color:#92400E;margin-bottom:8px;">🌡️ 현재 로스터 온도: ${state.roast.temp}°C</div>
+      <div style="display:flex;gap:8px;">
+        <button class="act-btn amber" style="flex:1;" data-do="roast-go">🔥 로스팅 시작</button>
+        <button class="act-btn rose" style="flex:1;" data-do="roast-stop">🛑 배출하기</button>
+      </div>
+    </div>
+
+    <div class="box-card" style="background:linear-gradient(135deg,#FFF1F5,#FFF9EB);">
+      <h4>5️⃣ 디저트 팡팡 캐치 (12초) <span style="color:#E11D48;font-size:12px;">최대 +200🫘</span></h4>
+      <p>달콤한 <b>🍰·🥐·🍓·☕</b>는 터치하고, <b>🌶️ 매운고추</b>는 피하세요!</p>
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:900;margin-bottom:4px;">
+        <span id="catchTime" style="color:var(--rose);">⏱️ ${cg.timeLeft}초</span>
+        <span id="catchScore" style="color:var(--emerald);">🍰 ${cg.score}점</span>
+      </div>
+      <div class="catch-lane" id="catchLane">
+        ${cg.slots.map((ic, idx) => `<button class="catch-slot ${ic === "🌶️" ? "bad" : "good"}" data-do="catch-hit" data-cidx="${idx}">${ic}<span style="font-size:9.5px;font-weight:800;color:#7C5846;">${ic === "🌶️" ? "피하기!" : "터치!"}</span></button>`).join("")}
+      </div>
+      <button class="act-btn rose" style="width:100%;" data-do="catch-go">${cg.active ? "🔥 진행 중! 빠르게 터치!" : "🎮 디저트 캐치 시작!"}</button>
+    </div>
+
+    <div class="box-card" style="background:linear-gradient(135deg,#F5F3FF,#FFF5F8);">
+      <h4>6️⃣ 럭키 바리스타 잭팟 슬롯 <span style="color:#7C3AED;font-size:12px;">+100~300🫘</span></h4>
+      <p>3개의 커피·디저트 릴을 돌려 같은 그림 3개를 맞추면 초대박 잭팟!</p>
+      <div class="slot-reels" id="slotReels">
+        ${sg.reels.map(r => `<div class="reel-box">${r}</div>`).join("")}
+      </div>
+      <button class="act-btn indigo" style="width:100%;" data-do="slot-spin">${sg.spinning ? "🎰 릴 회전 중..." : "🎰 잭팟 레버 당기기 (무료)"}</button>
+    </div>
+
+    <div class="box-card" style="background:linear-gradient(135deg,#ECFEFF,#F0FDF4);">
+      <h4>7️⃣ 벨벳 스팀밀크 온도 맞추기 <span style="color:#0F766E;font-size:12px;">+145🫘</span></h4>
+      <p>라떼아트가 가장 잘 그려지는 <b>60~68°C</b>에서 스팀 밸브를 잠그세요!</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#FFF;border:1.5px solid #CCFBF1;border-radius:14px;padding:9px 12px;margin:8px 0;">
+        <span style="font-size:12px;font-weight:800;color:#0F766E;">🥛 스팀 피처 온도</span>
+        <span id="steamTempTxt" style="font-size:18px;font-weight:900;color:#E11D48;">${ms.temp}°C</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="act-btn" style="flex:1;" data-do="steam-go">💨 스팀 켜기</button>
+        <button class="act-btn amber" style="flex:1;" data-do="steam-stop">🔒 밸브 잠그기</button>
+      </div>
     </div>
   `;
 }
@@ -4937,9 +5167,154 @@ function openTab(tab, opts) {
     openDrawer("🎮 레이드 · 운세퀴즈 · 미니게임", renderPlayArenaHtml(), o.preserveScroll);
     if (state.playSubTab === "barista") setupArtCup();
   }
+  if (tab === "share") {
+    openDrawer("💌 Cafe♡Metro 공유 센터 · 설치링크", renderShareCenterHtml(), o.preserveScroll);
+  }
 }
 
 function stopDrip() { if (state.drip.timer) { clearInterval(state.drip.timer); state.drip.timer = null; } state.drip.running = false; }
+
+function startRoastGame() {
+  clearInterval(state.roast.timer);
+  state.roast.running = true;
+  state.roast.temp = 152;
+  state.roast.timer = setInterval(() => {
+    state.roast.temp += 3;
+    if (state.roast.temp > 240) state.roast.temp = 152;
+    const nd = document.getElementById("roastNeedle");
+    const msg = document.getElementById("roastMsg");
+    if (nd) nd.style.left = Math.min(96, Math.round(((state.roast.temp - 150) / 90) * 100)) + "%";
+    if (msg) msg.textContent = `🌡️ 현재 로스터 온도: ${state.roast.temp}°C`;
+  }, 55);
+}
+
+function stopRoastGame() {
+  if (!state.roast.running) return;
+  clearInterval(state.roast.timer);
+  state.roast.running = false;
+  const t = state.roast.temp;
+  const msg = document.getElementById("roastMsg");
+  if (t >= 205 && t <= 218) {
+    state.roast.clears += 1;
+    addFever(25);
+    reward(160, 130, true);
+    burstCuteConfetti(14);
+    if (msg) msg.textContent = `🏆 퍼펙트 미디엄 로스트 (${t}°C)! +160🫘`;
+    toast(`🔥 ${t}°C 골든 로스팅 성공! (+160🫘)`);
+  } else {
+    reward(55, 45, true);
+    if (msg) msg.textContent = `☕ ${t}°C 배출 완료! (목표: 205~218°C) +55🫘`;
+    toast(`☕ ${t}°C 로스팅 완료 (+55🫘)`);
+  }
+}
+
+function startCatchGame() {
+  clearInterval(state.catchGame.timer);
+  state.catchGame.active = true;
+  state.catchGame.score = 0;
+  state.catchGame.timeLeft = 12;
+  const pool = ["🍰", "🥐", "🍓", "☕", "🧁", "🌶️"];
+  const rollSlots = () => {
+    state.catchGame.slots = [0, 1, 2].map(() => pool[Math.floor(Math.random() * pool.length)]);
+    if (state.catchGame.slots.every(x => x === "🌶️")) state.catchGame.slots[1] = "🍰";
+    const lane = document.getElementById("catchLane");
+    if (lane) {
+      lane.innerHTML = state.catchGame.slots.map((ic, idx) =>
+        `<button class="catch-slot ${ic === "🌶️" ? "bad" : "good"}" data-do="catch-hit" data-cidx="${idx}">${ic}<span style="font-size:9.5px;font-weight:800;color:#7C5846;">${ic === "🌶️" ? "피하기!" : "터치!"}</span></button>`
+      ).join("");
+    }
+  };
+  rollSlots();
+  state.catchGame.timer = setInterval(() => {
+    state.catchGame.timeLeft -= 1;
+    const te = document.getElementById("catchTime");
+    if (te) te.textContent = `⏱️ ${state.catchGame.timeLeft}초`;
+    if (state.catchGame.timeLeft <= 0) {
+      clearInterval(state.catchGame.timer);
+      state.catchGame.active = false;
+      const gain = Math.min(220, 40 + state.catchGame.score * 12);
+      addFever(25);
+      reward(gain, Math.round(gain * 0.8), true);
+      burstCuteConfetti(14);
+      toast(`🍰 디저트 캐치 종료! ${state.catchGame.score}점 (+${gain}🫘)`);
+      if (drawerBg.classList.contains("open") && state.playSubTab === "barista") openTab("play", { replace: true, preserveScroll: true });
+    } else {
+      rollSlots();
+    }
+  }, 950);
+}
+
+function spinBaristaSlot() {
+  if (state.slotGame.spinning) return;
+  state.slotGame.spinning = true;
+  const symbols = ["☕", "🍰", "👑", "🥐", "🍓"];
+  let ticks = 0;
+  const iv = setInterval(() => {
+    ticks += 1;
+    state.slotGame.reels = [0, 1, 2].map(() => symbols[Math.floor(Math.random() * symbols.length)]);
+    const box = document.getElementById("slotReels");
+    if (box) box.innerHTML = state.slotGame.reels.map(r => `<div class="reel-box">${r}</div>`).join("");
+    if (ticks >= 12) {
+      clearInterval(iv);
+      // Friendly jackpot boost so player frequently wins pairs/triples!
+      if (Math.random() < 0.35) {
+        const winSym = symbols[Math.floor(Math.random() * symbols.length)];
+        state.slotGame.reels = [winSym, winSym, winSym];
+      } else if (Math.random() < 0.55) {
+        const pairSym = symbols[Math.floor(Math.random() * symbols.length)];
+        state.slotGame.reels[0] = pairSym;
+        state.slotGame.reels[1] = pairSym;
+      }
+      if (box) box.innerHTML = state.slotGame.reels.map(r => `<div class="reel-box">${r}</div>`).join("");
+      state.slotGame.spinning = false;
+      const [a, b, c] = state.slotGame.reels;
+      if (a === b && b === c) {
+        state.slotGame.wins += 1;
+        addFever(35);
+        reward(260, 200, true);
+        burstCuteConfetti(20);
+        toast(`🎰 트리플 ${a}${b}${c} 대박 잭팟!! (+260🫘)`);
+      } else if (a === b || b === c || a === c) {
+        addFever(15);
+        reward(110, 80, true);
+        toast(`🎰 더블 매칭 보너스! (+110🫘)`);
+      } else {
+        reward(50, 40, true);
+        toast(`🎰 참가 행운 원두 +50🫘!`);
+      }
+      if (drawerBg.classList.contains("open") && state.playSubTab === "barista") openTab("play", { replace: true, preserveScroll: true });
+    }
+  }, 75);
+}
+
+function startSteamGame() {
+  clearInterval(state.milkSteam.timer);
+  state.milkSteam.running = true;
+  state.milkSteam.temp = 22;
+  state.milkSteam.timer = setInterval(() => {
+    state.milkSteam.temp += 2;
+    if (state.milkSteam.temp > 88) state.milkSteam.temp = 22;
+    const el = document.getElementById("steamTempTxt");
+    if (el) el.textContent = `${state.milkSteam.temp}°C`;
+  }, 60);
+}
+
+function stopSteamGame() {
+  if (!state.milkSteam.running) return;
+  clearInterval(state.milkSteam.timer);
+  state.milkSteam.running = false;
+  const t = state.milkSteam.temp;
+  if (t >= 60 && t <= 68) {
+    addFever(25);
+    reward(145, 120, true);
+    burstCuteConfetti(14);
+    toast(`🥛 벨벳 마이크로폼 (${t}°C) 완벽 성공! (+145🫘)`);
+  } else {
+    reward(50, 40, true);
+    toast(`🥛 스팀 온도 ${t}°C 완료! (골든존: 60~68°C · +50🫘)`);
+  }
+}
+
 function startDrip() {
   stopDrip(); state.drip.running = true; state.drip.pct = 0;
   const m = document.getElementById("gaugeMsg");
@@ -5755,6 +6130,38 @@ document.addEventListener("click", e => {
     burstCuteConfetti(10);
     toast(`🏡 마이카페 수익 +${pending}🫘 수확 완료!`);
     openTab("char");
+  } else if (act === "share-fortune") {
+    const f = getTodayFortune();
+    if (f) {
+      shareMsg(`🔮 [Cafe♡Metro 오늘의 커피 & 운세 점수]\n✨ ${f.title} (${f.score}점 / 100점)\n💖 애정 ${f.love}점 · 💰 재물 ${f.money}점 · 🌿 힐링 ${f.health}점\n☕ 행운 커피: ${f.drink}\n🚉 추천 행운역: ${f.station}역 (${f.buffTxt})\n${f.msg}`, "오늘의 커피·운세 공유");
+    }
+  } else if (act === "roast-go") {
+    startRoastGame();
+  } else if (act === "roast-stop") {
+    stopRoastGame();
+  } else if (act === "catch-go") {
+    if (!state.catchGame.active) startCatchGame();
+  } else if (act === "catch-hit") {
+    if (!state.catchGame.active) { startCatchGame(); return; }
+    const idx = Number(actEl.dataset.cidx);
+    const ic = state.catchGame.slots[idx];
+    if (ic === "🌶️") {
+      state.catchGame.score = Math.max(0, state.catchGame.score - 2);
+      toast("🌶️ 매운고추! -2점!");
+    } else {
+      state.catchGame.score += 2;
+      playSfx("coin");
+    }
+    const se = document.getElementById("catchScore");
+    if (se) se.textContent = `🍰 ${state.catchGame.score}점`;
+    state.catchGame.slots[idx] = "✨";
+    actEl.innerHTML = `✨<span style="font-size:9.5px;font-weight:800;color:#0F766E;">성공!</span>`;
+  } else if (act === "slot-spin") {
+    spinBaristaSlot();
+  } else if (act === "steam-go") {
+    startSteamGame();
+  } else if (act === "steam-stop") {
+    stopSteamGame();
   } else if (act === "draw-fortune") {
     const todayStr = new Date().toISOString().slice(0, 10);
     const seed = Number(todayStr.replace(/-/g, "")) + state.lv;
