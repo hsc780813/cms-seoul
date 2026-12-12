@@ -1431,6 +1431,437 @@
   .hero-sprite-wrap { width: 72px; height: 74px; }
   .char-art img { object-fit: cover; object-position: center top; }
 
+
+  /* ==============================================================
+     TOP HUD ZERO-CLIPPING FIX (ANDROID FONT-SCALE & JUA ASCENDER SAFE)
+     ============================================================== */
+  .top-hud {
+    top: calc(var(--safe-top) + 10px);
+    left: 10px; right: 10px;
+    gap: 7px;
+  }
+  .status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .rpg-profile {
+    height: auto !important;
+    min-height: 54px;
+    padding: 5px 10px 5px 5px !important;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: visible !important;
+    align-items: center;
+    gap: 7px;
+  }
+  .avatar-ring {
+    width: 40px; height: 40px;
+  }
+  .p-info {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 1px 0;
+    overflow-x: hidden;
+    overflow-y: visible !important;
+  }
+  .p-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+    overflow: visible !important;
+  }
+  #hudCharName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    display: inline-block;
+    padding-top: 1px;
+  }
+  .lv-badge {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    line-height: 1.25;
+    padding: 2px 6px;
+  }
+  .bar-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0 !important;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .xp-bar {
+    width: 44px;
+    height: 5px;
+    flex-shrink: 0;
+  }
+  #hudTitle {
+    font-size: 9.5px;
+    line-height: 1.25;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .p-stat {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin-top: 0 !important;
+    padding-bottom: 1px;
+    letter-spacing: -0.15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Match Right Tools Dock height & keep every pill crisp and unclipped */
+  .top-tools-dock {
+    height: auto !important;
+    min-height: 46px;
+    padding: 4px 5px !important;
+    gap: 3px !important;
+    flex-shrink: 0;
+    overflow: visible !important;
+  }
+  .top-tools-dock .rpg-pill {
+    height: 36px;
+    line-height: 1.2;
+    padding: 0 8px;
+    font-size: 10.5px;
+    overflow: visible;
+  }
+  .top-tools-dock .rpg-pill.share-pill {
+    padding: 0 9px;
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  .top-tools-dock .rpg-pill.tilt-btn {
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+  .top-tools-dock .rpg-pill.sky-pill {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+  .top-tools-dock .rpg-pill.icon-only {
+    width: 31px;
+    height: 34px;
+    padding: 0;
+    font-size: 13px;
+  }
+  @media (max-width: 410px) {
+    .top-tools-dock { padding: 4px 4px !important; gap: 2px !important; }
+    .top-tools-dock .rpg-pill.share-pill { padding: 0 7.5px; font-size: 10px; }
+    .top-tools-dock .rpg-pill.tilt-btn { padding: 0 7px; font-size: 10px; }
+    .top-tools-dock .rpg-pill.sky-pill { padding: 0 6.5px; font-size: 10px; }
+    .top-tools-dock .rpg-pill.icon-only { width: 28px; height: 32px; font-size: 12px; }
+  }
+  @media (max-width: 365px) {
+    #hudTitle { display: none !important; }
+    .xp-bar { width: 64px; }
+    .top-tools-dock .rpg-pill.sky-pill #skyTxt { display: none; }
+  }
+
+  /* Keep search bar comfortable & adjust floating banners below taller top HUD */
+  .search-box { padding: 8px 14px; min-height: 40px; }
+  .search-box input { font-size: 13px; line-height: 1.3; }
+  .spot-focus-pill, .fever-banner { top: calc(var(--safe-top) + 158px); }
+  .toast-bar { top: calc(var(--safe-top) + 160px); }
+  body.has-spot-focus .toast-bar { top: calc(var(--safe-top) + 198px); }
+  body.fever-on.has-spot-focus .fever-banner { top: calc(var(--safe-top) + 196px); }
+
+
+  /* ==============================================================
+     NAVER PLACE PHOTO SHOWCASE + STEP BACK HEADER + PREMIUM UI POLISH
+     ============================================================== */
+  /* Smooth right-edge fade on brand strip so rightmost chip never looks harshly cut */
+  .brand-strip {
+    padding: 2px 26px 5px 2px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+  }
+
+  /* Quick Popular Search Chips inside Search Dropdown */
+  .s-quick-box {
+    padding: 10px 12px 12px;
+    background: linear-gradient(180deg, #FFFDF9, #FFF8F1);
+  }
+  .s-quick-ttl {
+    font-size: 11px; font-weight: 900; color: #9C7E6E; margin-bottom: 7px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .s-quick-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .s-q-chip {
+    border: 1.5px solid #F3D9C8; background: #FFF; color: #5C3D2E;
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .s-q-chip:active { transform: scale(0.93); background: #FFE8F0; border-color: #FF82A6; }
+
+  /* Frosted Micro-Pill Credit Footer */
+  .credit {
+    left: 50%; right: auto; transform: translateX(-50%);
+    bottom: calc(var(--safe-bottom) + 2px);
+    background: rgba(255, 251, 246, 0.78);
+    backdrop-filter: blur(8px);
+    padding: 1px 10px; border-radius: 999px;
+    border: 1px solid rgba(246, 206, 180, 0.55);
+    white-space: nowrap;
+  }
+
+  /* Drawer Top Header with Back Button & Breadcrumb */
+  .drawer-top {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 14px 10px;
+    touch-action: none;
+  }
+  .drawer-back {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    border: 1.5px solid #F6D2BE;
+    background: linear-gradient(135deg, #FFF5EE, #FFEAF2);
+    color: #7C4434;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(180, 118, 92, 0.14);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+  .drawer-back:active { transform: scale(0.88); }
+  .drawer-back.has-prev {
+    background: linear-gradient(135deg, #FF85A6, #FF658E);
+    border-color: #FFC6D8; color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(255, 101, 142, 0.34);
+  }
+  .drawer-head-mid {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 1px;
+  }
+  .drawer-crumb {
+    font-size: 10px; font-weight: 800; color: #B85C7A;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: none; line-height: 1.2;
+  }
+  .drawer-crumb.show { display: block; }
+  .ttl-trunc { max-width: calc(100vw - 156px); }
+
+  @keyframes drawerBodyFade {
+    from { opacity: 0.35; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #drawerBody.step-anim { animation: drawerBodyFade 0.2s ease-out; }
+
+  /* Naver Place Venue Photo Hero & Thumbnail Strip */
+  .naver-photo-card {
+    background: #FFFFFF;
+    border: 2px solid #E7F5EC;
+    border-radius: 22px; overflow: hidden;
+    margin-bottom: 11px;
+    box-shadow: 0 8px 22px rgba(3, 199, 90, 0.10), 0 3px 10px rgba(176, 128, 96, 0.08);
+  }
+  .naver-photo-hero {
+    position: relative; width: 100%; height: 196px;
+    background: linear-gradient(135deg, #FFF3E8, #FFEBF2, #EBF8F2);
+    overflow: hidden; cursor: zoom-in;
+  }
+  .naver-photo-hero img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+  .naver-photo-hero:active img { transform: scale(1.03); }
+  .np-top-overlay {
+    position: absolute; top: 9px; left: 9px; right: 9px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    pointer-events: none;
+  }
+  .np-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF; padding: 4px 10px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 900;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .np-badge.live {
+    background: rgba(3, 199, 90, 0.92);
+    border-color: rgba(255,255,255,0.65);
+  }
+  .np-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #4ADE80; box-shadow: 0 0 6px #4ADE80;
+    display: inline-block;
+  }
+  .np-badge.loading .np-dot { animation: auraPulse 0.9s infinite; background: #FDE047; }
+  .np-refresh-btn {
+    pointer-events: auto;
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(15, 23, 42, 0.64);
+    backdrop-filter: blur(8px);
+    color: #FFF; border-radius: 999px;
+    padding: 4px 9px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+  .np-refresh-btn:active { transform: scale(0.92); }
+  .np-bottom-grad {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 26px 12px 10px;
+    background: linear-gradient(180deg, transparent 0%, rgba(24, 18, 15, 0.78) 100%);
+    color: #FFF; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+    pointer-events: none;
+  }
+  .np-hero-name {
+    font-family: "Jua", "Gowun Dodum", sans-serif;
+    font-size: 16.5px; line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  }
+  .np-hero-sub {
+    font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.92); margin-top: 2px;
+  }
+  .np-zoom-hint {
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 999px; padding: 3px 8px;
+    font-size: 10px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+
+  .np-thumb-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding: 8px 10px; background: #FFFDFB;
+    border-bottom: 1.5px dashed #EFF3EF;
+  }
+  .np-thumb {
+    position: relative; height: 58px; border-radius: 12px; overflow: hidden;
+    border: 2px solid transparent; padding: 0; cursor: pointer; background: #F5EFE8;
+    transition: transform 0.14s ease, border-color 0.15s ease;
+  }
+  .np-thumb.on { border-color: #03C75A; box-shadow: 0 3px 10px rgba(3, 199, 90, 0.25); }
+  .np-thumb:active { transform: scale(0.94); }
+  .np-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .np-thumb-cap {
+    position: absolute; left: 4px; bottom: 3px;
+    background: rgba(20, 18, 16, 0.65); color: #FFF;
+    font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px;
+  }
+
+  /* Naver Live Info Panel inside Venue Drawer */
+  .np-live-info {
+    padding: 10px 12px 11px;
+    background: linear-gradient(180deg, #FAFFFC, #FFFFFF);
+  }
+  .np-info-line {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    font-size: 11.8px; color: #4A3B32; line-height: 1.4;
+    padding: 4px 0; border-bottom: 1px dashed #EEF3EF;
+  }
+  .np-info-line:last-of-type { border-bottom: none; }
+  .np-info-k { font-weight: 900; color: #0F766E; flex-shrink: 0; min-width: 68px; }
+  .np-info-v { flex: 1; min-width: 0; font-weight: 700; word-break: keep-all; }
+  .np-mini-pill {
+    border: 1px solid #BBF7D0; background: #ECFDF5; color: #047857;
+    border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 900;
+    cursor: pointer; text-decoration: none; flex-shrink: 0; white-space: nowrap;
+  }
+  .np-mini-pill:active { transform: scale(0.93); }
+  .np-quick-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    margin-top: 9px;
+  }
+  .np-qbtn {
+    border: 1.5px solid #D1FAE5; background: #F0FDF4; color: #065F46;
+    border-radius: 12px; padding: 7px 3px;
+    font-size: 10.5px; font-weight: 900; text-align: center;
+    text-decoration: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: transform 0.13s ease;
+  }
+  .np-qbtn:active { transform: scale(0.94); }
+  .np-qbtn.primary {
+    background: linear-gradient(135deg, #03C75A, #00A84D);
+    border-color: #03C75A; color: #FFF;
+  }
+
+  /* Full-Screen Photo Lightbox */
+  .photo-lb {
+    position: fixed; inset: 0; z-index: 260;
+    background: rgba(15, 20, 28, 0.94);
+    backdrop-filter: blur(12px);
+    display: none; flex-direction: column;
+    padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 16px);
+  }
+  .photo-lb.open { display: flex; animation: drawerBodyFade 0.18s ease-out; }
+  .lb-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    color: #FFF; padding-bottom: 10px;
+  }
+  .lb-title { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-close {
+    width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14); color: #FFF; font-size: 16px; font-weight: 900; cursor: pointer;
+  }
+  .lb-stage {
+    flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 0; overflow: hidden;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%; border-radius: 18px; object-fit: contain;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+  }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    background: rgba(0,0,0,0.45); color: #FFF;
+    font-size: 24px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb-prev { left: 6px; }
+  .lb-next { right: 6px; }
+  .lb-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 12px; color: rgba(255,255,255,0.9); font-size: 12.5px; font-weight: 800;
+  }
+
+
+  /* ==============================================================
+     REMOVE MOVE-PAD & PROMINENT HIGH-CONTRAST "🗺️ 전체보기" BUTTON
+     ============================================================== */
+  .move-pad { display: none !important; }
+  .side-btns {
+    width: 112px;
+    gap: 5px;
+    right: 12px;
+    bottom: calc(var(--safe-bottom) + 86px);
+  }
+  .zoom-row {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 4px;
+    padding: 3px;
+  }
+  .z-btn {
+    height: 30px;
+    font-size: 16px;
+    font-weight: 900;
+    color: #4A3B32;
+    background: #FFF6EE;
+  }
+  .f-fit {
+    background: linear-gradient(135deg, #0F766E, #14B8A6) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 5px 14px rgba(15, 118, 110, 0.36), 0 2.5px 0 #0B5952 !important;
+    letter-spacing: -0.2px;
+  }
+  .f-fit:active { transform: scale(0.92); }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -1472,7 +1903,7 @@
     <div class="search-wrap">
       <div class="search-box">
         <span>🔍</span>
-        <input type="text" id="searchBoxInput" placeholder="역·카페·고급레스토랑·브런치·감성 검색 (예: 인덕원, 청담, 브런치)" />
+        <input type="text" id="searchBoxInput" placeholder="역 · 카페 · 브런치 · 고급레스토랑 검색" />
         <button class="x-btn" id="clearSearchBtn">✕</button>
       </div>
       <div class="search-list" id="searchList"></div>
@@ -1488,20 +1919,14 @@
 
   <div class="toast-bar" id="toastBar">커피서울 · 지브리·3D픽사 MMORPG 월드에 오신 것을 환영합니다 ✨</div>
 
-  <div class="move-pad">
-    <button class="m-btn m-up" data-dir="up">▲</button>
-    <button class="m-btn m-dn" data-dir="down">▼</button>
-    <button class="m-btn m-lt" data-dir="left">◀</button>
-    <button class="m-btn m-rt" data-dir="right">▶</button>
-    <button class="m-gps" id="padGpsBtn" title="실제 GPS 내 위치">GPS</button>
-  </div>
+
 
   <div class="side-btns">
     <div class="zoom-row">
-      <button class="z-btn" id="zoomInBtn" title="확대">+</button>
-      <button class="z-btn" id="zoomOutBtn" title="축소">−</button>
-      <button class="z-btn" id="zoomFitBtn" title="수도권 전체">🗺️</button>
+      <button class="z-btn" id="zoomInBtn" title="확대" aria-label="지도 확대">+</button>
+      <button class="z-btn" id="zoomOutBtn" title="축소" aria-label="지도 축소">−</button>
     </div>
+    <button class="f-btn f-fit" id="zoomFitBtn" title="수도권 전체 지도 보기">🗺️ 전체보기</button>
     <button class="f-btn f-gps" id="gpsBtn">📡 내 위치</button>
     <button class="f-btn f-chk" id="checkinBtn">📍 체크인</button>
     <div class="mini-act-row">
@@ -1526,12 +1951,35 @@
 
   <div class="drawer-bg" id="drawerBg">
     <div class="drawer-box" id="drawerBox">
-      <div class="drawer-handle"></div>
-      <div class="drawer-top">
-        <div class="drawer-ttl" id="drawerTtl">☕ 커피서울</div>
-        <button class="drawer-x" id="drawerX">✕</button>
+      <div class="drawer-handle" id="drawerHandle"></div>
+      <div class="drawer-top" id="drawerTopBar">
+        <button class="drawer-back" id="drawerBack" title="이전 단계로 돌아가기" aria-label="뒤로가기">
+          <span class="bk-ico">←</span>
+        </button>
+        <div class="drawer-head-mid">
+          <div class="drawer-ttl" id="drawerTtl">☕ 커피서울</div>
+          <div class="drawer-crumb" id="drawerCrumb"></div>
+        </div>
+        <button class="drawer-x" id="drawerX" title="지도로 돌아가기" aria-label="닫기">✕</button>
       </div>
       <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Venue Photo Lightbox -->
+  <div class="photo-lb" id="photoLightbox">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle">장소 사진</div>
+      <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+      <img id="lbImg" alt="장소 상세 사진" referrerpolicy="no-referrer" />
+      <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button>
+    </div>
+    <div class="lb-foot">
+      <span id="lbCounter">1 / 3</span>
+      <a id="lbNaverLink" href="#" target="_blank" rel="noopener" class="act-btn naver" style="padding:7px 12px;font-size:11.5px;">N 네이버 사진 더보기</a>
     </div>
   </div>
 </div>
@@ -3019,18 +3467,492 @@ const drawerBg = document.getElementById("drawerBg");
 const drawerTtl = document.getElementById("drawerTtl");
 const drawerBody = document.getElementById("drawerBody");
 
-function openDrawer(title, html) {
+const drawerBackBtn = document.getElementById("drawerBack");
+const drawerCrumb = document.getElementById("drawerCrumb");
+const navStack = [];
+let navSuppressPop = false;
+let currentCafeDrawerId = null;
+
+const SUBTAB_LABELS = {
+  today: "오늘의 추천", nearby: "내 주변 BEST", dining: "고급레스토랑", brunch: "브런치",
+  local: "감성핫플", course: "살롱코스", spot: "스팟탐색",
+  hero: "영웅 8종", pet: "동행 펫", gear: "장비 강화", atelier: "마이카페", shop: "버프상점",
+  raid: "보스 레이드", fortune: "운세·퀴즈", memory: "짝맞추기", barista: "바리스타", attend: "출석·보상",
+  share: "공유센터", conquest: "정복·퀘스트", lines: "노선별탐험", ach: "업적", mastery: "브랜드도감", favs: "찜한 핫플", relic: "유물"
+};
+const TAB_LABELS = { book: "살롱픽", char: "영웅·펫", play: "게임·운세", quest: "도감·공유" };
+
+function getNavKey(entry) {
+  if (!entry) return "";
+  if (entry.type === "tab") return `tab:${entry.tab}:${entry.sub || ""}`;
+  if (entry.type === "cafe") return `cafe:${entry.cid}`;
+  if (entry.type === "station") return `station:${entry.stName}:${entry.cat || "전체"}`;
+  if (entry.type === "share") return "share";
+  return entry.type;
+}
+
+function getNavLabel(entry) {
+  if (!entry) return "3D지도";
+  if (entry.type === "tab") {
+    const base = TAB_LABELS[entry.tab] || "메뉴";
+    const sub = SUBTAB_LABELS[entry.sub] ? ` · ${SUBTAB_LABELS[entry.sub]}` : "";
+    return `${base}${sub}`;
+  }
+  if (entry.type === "cafe") {
+    const cf = CAFES.find(x => x.id === entry.cid);
+    return cf ? cf.n : "매장 상세";
+  }
+  if (entry.type === "station") return `${entry.stName}역 (${entry.cat || "전체"})`;
+  if (entry.type === "share") return "공유 센터";
+  return "이전 화면";
+}
+
+function syncDrawerNavChrome() {
+  const hasPrev = navStack.length > 1;
+  if (drawerBackBtn) {
+    drawerBackBtn.classList.toggle("has-prev", hasPrev);
+    drawerBackBtn.title = hasPrev ? `이전 단계: ${getNavLabel(navStack[navStack.length - 2])}` : "3D 지도로 돌아가기";
+  }
+  if (drawerCrumb) {
+    if (hasPrev) {
+      drawerCrumb.textContent = `← 이전: ${getNavLabel(navStack[navStack.length - 2])}`;
+      drawerCrumb.classList.add("show");
+    } else {
+      drawerCrumb.textContent = "";
+      drawerCrumb.classList.remove("show");
+    }
+  }
+}
+
+function pushNavState(entry, opts) {
+  const o = opts || {};
+  if (o.fromBack) { syncDrawerNavChrome(); return; }
+  const key = getNavKey(entry);
+  const top = navStack[navStack.length - 1];
+  const isSame = top && getNavKey(top) === key;
+  if (o.replace || isSame) {
+    if (navStack.length) navStack[navStack.length - 1] = entry;
+    else navStack.push(entry);
+  } else {
+    navStack.push(entry);
+    if (navStack.length > 24) navStack.shift();
+    try { history.pushState({ cmsNav: navStack.length }, ""); } catch (e) {}
+  }
+  syncDrawerNavChrome();
+}
+
+function renderNavEntry(entry) {
+  if (!entry) { closeDrawer(true); return; }
+  if (entry.type === "tab") {
+    if (entry.tab === "book" && entry.sub) state.bookSubTab = entry.sub;
+    if (entry.tab === "char" && entry.sub) state.charSubTab = entry.sub;
+    if (entry.tab === "play" && entry.sub) state.playSubTab = entry.sub;
+    if (entry.tab === "quest" && entry.sub) state.questSubTab = entry.sub;
+    openTab(entry.tab, { fromBack: true });
+    return;
+  }
+  if (entry.type === "cafe") {
+    const cf = CAFES.find(x => x.id === entry.cid);
+    if (cf) { openCafeDrawer(cf, { fromBack: true }); return; }
+  }
+  if (entry.type === "station") {
+    if (entry.cat) state.stationCatFilter = entry.cat;
+    openStationDrawer(entry.stName, { fromBack: true });
+    return;
+  }
+  if (entry.type === "share") {
+    openShareCenter({ fromBack: true });
+    return;
+  }
+  closeDrawer(true);
+}
+
+function goBackDrawer(fromPopstate) {
+  const lb = document.getElementById("photoLightbox");
+  if (lb && lb.classList.contains("open")) {
+    closePhotoLightbox(fromPopstate);
+    return;
+  }
+  if (!drawerBg.classList.contains("open")) return;
+  stopDrip(); stopRush();
+  if (navStack.length > 1) {
+    navStack.pop();
+    const prev = navStack[navStack.length - 1];
+    renderNavEntry(prev);
+    syncDrawerNavChrome();
+  } else {
+    closeDrawer(true);
+  }
+}
+
+function openDrawer(title, html, preserveScroll) {
+  const prevScroll = preserveScroll ? drawerBody.scrollTop : 0;
   drawerTtl.innerHTML = title;
   drawerBody.innerHTML = html;
   drawerBg.classList.add("open");
+  if (preserveScroll) {
+    drawerBody.scrollTop = prevScroll;
+  } else {
+    drawerBody.scrollTop = 0;
+    drawerBody.classList.remove("step-anim");
+    void drawerBody.offsetWidth;
+    drawerBody.classList.add("step-anim");
+  }
+  syncDrawerNavChrome();
 }
-function closeDrawer() {
+
+function closeDrawer(skipHistory) {
+  currentCafeDrawerId = null;
+  navStack.length = 0;
   drawerBg.classList.remove("open");
   stopDrip(); stopRush();
+  syncDrawerNavChrome();
   document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "map"));
 }
-document.getElementById("drawerX").addEventListener("click", closeDrawer);
+
+document.getElementById("drawerX").addEventListener("click", () => closeDrawer());
+document.getElementById("drawerBack").addEventListener("click", () => goBackDrawer(false));
 drawerBg.addEventListener("click", e => { if (e.target === drawerBg) closeDrawer(); });
+
+// Smartphone Hardware / Gesture Back Button -> Previous Step!
+window.addEventListener("popstate", () => {
+  if (navSuppressPop) { navSuppressPop = false; return; }
+  const lb = document.getElementById("photoLightbox");
+  if (lb && lb.classList.contains("open")) {
+    closePhotoLightbox(true);
+    return;
+  }
+  if (drawerBg.classList.contains("open")) {
+    goBackDrawer(true);
+  }
+});
+
+// Touch Swipe-Down on Drawer Handle / Header to Close Smoothly
+(() => {
+  let startY = 0, dy = 0, dragging = false;
+  const box = document.getElementById("drawerBox");
+  const grip = document.getElementById("drawerHandle");
+  const topB = document.getElementById("drawerTopBar");
+  const onStart = e => {
+    if (e.target.closest("button")) return;
+    startY = e.touches[0].clientY; dy = 0; dragging = true;
+    box.style.transition = "none";
+  };
+  const onMove = e => {
+    if (!dragging) return;
+    dy = Math.max(0, e.touches[0].clientY - startY);
+    box.style.transform = `translateY(${dy}px)`;
+  };
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    box.style.transition = "transform 0.2s ease";
+    if (dy > 95) { box.style.transform = ""; closeDrawer(); }
+    else { box.style.transform = "translateY(0)"; setTimeout(() => { box.style.transition = ""; }, 210); }
+  };
+  [grip, topB].forEach(el => {
+    if (!el) return;
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: true });
+    el.addEventListener("touchend", onEnd, { passive: true });
+  });
+})();
+
+// ============================================================================
+// NAVER MAP PLACE PHOTO & LIVE INFO HYDRATOR + FULL-SCREEN LIGHTBOX
+// ============================================================================
+const NAVER_PLACE_CACHE = (() => {
+  try { return JSON.parse(sessionStorage.getItem("coffeesoul_np_v1") || "{}"); } catch (e) { return {}; }
+})();
+
+const FALLBACK_SVG_PHOTO = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">` +
+  `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF0F5"/><stop offset="50%" stop-color="#FFF7E8"/><stop offset="100%" stop-color="#E6FAF2"/></linearGradient></defs>` +
+  `<rect width="720" height="420" fill="url(#g)"/>` +
+  `<circle cx="360" cy="180" r="82" fill="#FFFFFF" opacity="0.88"/>` +
+  `<text x="360" y="200" text-anchor="middle" font-size="68">☕</text>` +
+  `<text x="360" y="305" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="24" fill="#6B4E3D">커피서울 · 네이버 플레이스</text></svg>`
+);
+
+const CURATED_PHOTO_POOLS = {
+  "고급레스토랑": [
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=720&q=80"
+  ],
+  "브런치": [
+    "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=720&q=80"
+  ],
+  "로컬감성": [
+    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=720&q=80"
+  ],
+  "스페셜티": [
+    "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=720&q=80"
+  ],
+  "디저트카페": [
+    "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=720&q=80",
+    "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=720&q=80"
+  ]
+};
+
+function getCuratedVenuePhotos(c) {
+  const poolKey =
+    c.b === "고급레스토랑" ? "고급레스토랑" :
+    c.b === "브런치" ? "브런치" :
+    c.b === "로컬감성" ? "로컬감성" :
+    (c.b === "투썸플레이스" || c.g === "디저트맛집") ? "디저트카페" : "스페셜티";
+  const pool = CURATED_PHOTO_POOLS[poolKey];
+  const off = (c.id * 7) % pool.length;
+  return [
+    { url: pool[off % pool.length], cap: "대표 공간" },
+    { url: pool[(off + 1) % pool.length], cap: "시그니처" },
+    { url: pool[(off + 2) % pool.length], cap: "분위기" }
+  ];
+}
+
+function buildNaverPlaceUrls(c, live) {
+  const q = encodeURIComponent(c.n);
+  const pid = live && live.placeId ? live.placeId : null;
+  const homeUrl = pid
+    ? `https://m.place.naver.com/restaurant/${pid}/home`
+    : `https://m.map.naver.com/search2/search.naver?query=${q}`;
+  const photoUrl = pid
+    ? `https://m.place.naver.com/restaurant/${pid}/photo`
+    : `https://m.search.naver.com/search.naver?where=image&query=${q}`;
+  const reviewUrl = pid
+    ? `https://m.place.naver.com/restaurant/${pid}/review/visitor`
+    : `https://m.search.naver.com/search.naver?query=${encodeURIComponent(c.n + " 네이버 리뷰")}`;
+  const routeUrl = `https://map.naver.com/p/directions/${state.player.lng},${state.player.lat},${encodeURIComponent("내 위치")}/${c.lng},${c.lat},${q}/-/walk`;
+  return { homeUrl, photoUrl, reviewUrl, routeUrl };
+}
+
+async function fetchJsonWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), ms || 4200);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(tid);
+    if (!res.ok) return null;
+    const txt = await res.text();
+    return JSON.parse(txt);
+  } catch (e) {
+    clearTimeout(tid);
+    return null;
+  }
+}
+
+function parseNaverPlacePayload(data) {
+  if (!data || !data.result) return null;
+  // Format A: map.naver.com/p/api/search/allSearch
+  if (data.result.place && Array.isArray(data.result.place.list) && data.result.place.list.length) {
+    const p = data.result.place.list[0];
+    const imgs = [];
+    if (Array.isArray(p.thumUrls)) p.thumUrls.forEach(u => u && imgs.push(u));
+    if (p.thumUrl && !imgs.includes(p.thumUrl)) imgs.unshift(p.thumUrl);
+    return {
+      live: true,
+      placeId: String(p.id || "").replace(/^s/, ""),
+      name: p.name || "",
+      category: Array.isArray(p.category) ? p.category.join(" · ") : (p.category || ""),
+      roadAddress: p.roadAddress || p.address || "",
+      tel: p.tel || p.telDisplay || "",
+      hours: p.bizhourInfo || "",
+      menu: p.menuInfo || "",
+      reviewCount: p.reviewCount || p.placeReviewCount || 0,
+      photos: imgs.slice(0, 6)
+    };
+  }
+  // Format B: m.map.naver.com/search2/searchMore.naver
+  if (data.result.site && Array.isArray(data.result.site.list) && data.result.site.list.length) {
+    const p = data.result.site.list[0];
+    const imgs = [];
+    if (p.thumUrl) imgs.push(p.thumUrl);
+    if (Array.isArray(p.images)) p.images.forEach(u => u && imgs.push(u));
+    return {
+      live: true,
+      placeId: String(p.id || "").replace(/^s/, ""),
+      name: p.name || "",
+      category: Array.isArray(p.category) ? p.category.join(" · ") : (p.category || ""),
+      roadAddress: p.roadAddress || p.address || "",
+      tel: p.tel || p.telDisplay || "",
+      hours: p.bizhourInfo || "",
+      menu: p.menuInfo || "",
+      reviewCount: p.reviewCount || 0,
+      photos: imgs.slice(0, 6)
+    };
+  }
+  return null;
+}
+
+async function fetchNaverPlaceLive(c, forceRefresh) {
+  const key = String(c.id);
+  if (!forceRefresh && NAVER_PLACE_CACHE[key]) {
+    hydrateCafeNaverUI(c, NAVER_PLACE_CACHE[key]);
+    return;
+  }
+  const badge = document.getElementById("npStatusBadge");
+  if (badge) {
+    badge.className = "np-badge loading";
+    badge.innerHTML = `<span class="np-dot"></span> N 네이버지도 불러오는 중...`;
+  }
+
+  const cleanQ = c.n.replace(/역사점|센트럴점|스퀘어점|애비뉴점|파크점|테라스점|플래그십/g, "").trim();
+  const queries = [c.n, `${c.s}역 ${cleanQ}`];
+  let parsed = null;
+
+  for (const q of queries) {
+    if (parsed) break;
+    const ep1 = `https://map.naver.com/p/api/search/allSearch?query=${encodeURIComponent(q)}&type=all&searchCoord=${c.lng};${c.lat}&boundary=`;
+    const ep2 = `https://m.map.naver.com/search2/searchMore.naver?query=${encodeURIComponent(q)}&sm=hty&style=v5&page=1&displayCount=3&type=SITE_1`;
+    const relays = [
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(ep1)}`,
+      `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ep2)}`
+    ];
+    for (const rUrl of relays) {
+      const json = await fetchJsonWithTimeout(rUrl, 3800);
+      parsed = parseNaverPlacePayload(json);
+      if (parsed) break;
+    }
+  }
+
+  const finalData = parsed || { live: false, fetchedAt: Date.now() };
+  NAVER_PLACE_CACHE[key] = finalData;
+  try { sessionStorage.setItem("coffeesoul_np_v1", JSON.stringify(NAVER_PLACE_CACHE)); } catch (e) {}
+
+  if (currentCafeDrawerId === c.id && drawerBg.classList.contains("open")) {
+    hydrateCafeNaverUI(c, finalData);
+  }
+}
+
+let lbPhotos = [], lbIdx = 0;
+function openPhotoLightbox(title, photos, startIdx, naverPhotoUrl) {
+  lbPhotos = photos && photos.length ? photos : [{ url: FALLBACK_SVG_PHOTO, cap: title }];
+  lbIdx = Math.max(0, Math.min(startIdx || 0, lbPhotos.length - 1));
+  const lb = document.getElementById("photoLightbox");
+  document.getElementById("lbTitle").textContent = title;
+  document.getElementById("lbNaverLink").href = naverPhotoUrl || "https://map.naver.com";
+  syncLightboxImg();
+  lb.classList.add("open");
+  try { history.pushState({ cmsLb: true }, ""); } catch (e) {}
+}
+function syncLightboxImg() {
+  const cur = lbPhotos[lbIdx] || lbPhotos[0];
+  const img = document.getElementById("lbImg");
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK_SVG_PHOTO; };
+  img.src = cur.url;
+  document.getElementById("lbCounter").textContent = `${lbIdx + 1} / ${lbPhotos.length}${cur.cap ? " · " + cur.cap : ""}`;
+}
+function closePhotoLightbox(fromPop) {
+  const lb = document.getElementById("photoLightbox");
+  if (lb) lb.classList.remove("open");
+}
+document.getElementById("lbClose").addEventListener("click", () => closePhotoLightbox(false));
+document.getElementById("lbPrev").addEventListener("click", () => { lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length; syncLightboxImg(); });
+document.getElementById("lbNext").addEventListener("click", () => { lbIdx = (lbIdx + 1) % lbPhotos.length; syncLightboxImg(); });
+document.getElementById("photoLightbox").addEventListener("click", e => { if (e.target.id === "photoLightbox") closePhotoLightbox(false); });
+
+function getActiveVenuePhotos(c, live) {
+  const curated = getCuratedVenuePhotos(c);
+  if (live && live.live && Array.isArray(live.photos) && live.photos.length) {
+    const out = live.photos.slice(0, 3).map((u, idx) => ({ url: u, cap: `네이버 사진 ${idx + 1}` }));
+    while (out.length < 3) out.push(curated[out.length]);
+    return out;
+  }
+  return curated;
+}
+
+function hydrateCafeNaverUI(c, live) {
+  const meta = getVenueMeta(c);
+  const badge = document.getElementById("npStatusBadge");
+  const photos = getActiveVenuePhotos(c, live);
+  const urls = buildNaverPlaceUrls(c, live);
+
+  if (badge) {
+    if (live && live.live) {
+      badge.className = "np-badge live";
+      badge.innerHTML = `<span class="np-dot"></span> N 네이버지도 실시간 연동됨`;
+    } else {
+      badge.className = "np-badge";
+      badge.innerHTML = `<span class="np-dot"></span> N 네이버 플레이스 큐레이션`;
+    }
+  }
+
+  // Update Hero & Thumbnails
+  const heroImg = document.getElementById("npHeroImg");
+  if (heroImg && photos[0]) {
+    heroImg.onerror = () => { heroImg.onerror = null; heroImg.src = FALLBACK_SVG_PHOTO; };
+    heroImg.src = photos[0].url;
+  }
+  const thumbRow = document.getElementById("npThumbRow");
+  if (thumbRow) {
+    thumbRow.innerHTML = photos.map((ph, idx) => `
+      <button class="np-thumb ${idx === 0 ? "on" : ""}" data-do="np-thumb" data-idx="${idx}" data-url="${ph.url}">
+        <img src="${ph.url}" alt="${ph.cap}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG_PHOTO}';" />
+        <span class="np-thumb-cap">${ph.cap}</span>
+      </button>
+    `).join("");
+  }
+
+  // Update Live Naver Info Panel
+  const infoEl = document.getElementById("npLiveInfo");
+  if (infoEl) {
+    const addr = (live && live.roadAddress) ? live.roadAddress : `수도권 ${c.l} ${c.s}역 ${c.e}`;
+    const hours = (live && live.hours) ? live.hours : meta.hours;
+    const tel = (live && live.tel) ? live.tel : "";
+    const cat = (live && live.category) ? live.category : `${c.b} · ${c.g}`;
+    const menuTxt = (live && live.menu) ? live.menu : `${c.m} · ${meta.pairing}`;
+    const revCnt = (live && live.reviewCount) ? `네이버 방문자 리뷰 ${Number(live.reviewCount).toLocaleString()}건` : `네이버 플레이스 평점 ⭐ ${c.r}`;
+
+    infoEl.innerHTML = `
+      <div class="np-info-line">
+        <span class="np-info-k">📍 주소</span>
+        <span class="np-info-v">${addr}</span>
+        <button class="np-mini-pill" data-do="copy-addr" data-addr="${addr.replace(/"/g, "&quot;")}">복사</button>
+      </div>
+      <div class="np-info-line">
+        <span class="np-info-k">⏰ 영업시간</span>
+        <span class="np-info-v">${hours}</span>
+      </div>
+      ${tel ? `
+      <div class="np-info-line">
+        <span class="np-info-k">📞 전화</span>
+        <span class="np-info-v">${tel}</span>
+        <a class="np-mini-pill" href="tel:${tel.replace(/[^0-9+]/g, "")}">전화걸기</a>
+      </div>` : ""}
+      <div class="np-info-line">
+        <span class="np-info-k">🍽️ 대표·분류</span>
+        <span class="np-info-v">${cat} · ${menuTxt}</span>
+      </div>
+      <div class="np-info-line">
+        <span class="np-info-k">💚 네이버평</span>
+        <span class="np-info-v" style="color:#047857;font-weight:900;">${revCnt}</span>
+      </div>
+      <div class="np-quick-bar">
+        <a class="np-qbtn primary" href="${urls.homeUrl}" target="_blank" rel="noopener"><span>N</span><span>플레이스</span></a>
+        <a class="np-qbtn" href="${urls.photoUrl}" target="_blank" rel="noopener"><span>📷</span><span>네이버사진</span></a>
+        <a class="np-qbtn" href="${urls.routeUrl}" target="_blank" rel="noopener"><span>🧭</span><span>길찾기</span></a>
+        <a class="np-qbtn" href="${urls.reviewUrl}" target="_blank" rel="noopener"><span>💬</span><span>리뷰보기</span></a>
+      </div>
+    `;
+  }
+}
 
 function getVenueMeta(c) {
   const hr = new Date().getHours();
@@ -3072,7 +3994,7 @@ function getVenueMeta(c) {
   return { price, hours, bestTime, pairing, tags, review, crowd };
 }
 
-function openCafeDrawer(c) {
+function openCafeDrawer(c, opts) {
   const m = BRANDS[c.b] || BRANDS["로컬감성"];
   const done = state.visitedIds.has(c.id);
   const fav = state.favoriteIds.has(c.id);
@@ -3083,21 +4005,53 @@ function openCafeDrawer(c) {
   const myRate = state.userRatings[c.id] || 0;
   const myMemo = (state.userNotes[c.id] || "").replace(/"/g, "&quot;");
   const instaTag = encodeURIComponent(c.s + "맛집");
+  const live = NAVER_PLACE_CACHE[String(c.id)] || null;
+  const photos = getActiveVenuePhotos(c, live);
+  const urls = buildNaverPlaceUrls(c, live);
+
+  currentCafeDrawerId = c.id;
+  pushNavState({ type: "cafe", cid: c.id }, opts);
 
   openDrawer(`<span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">${brandLogoSvg(c.b, 22)}<span class="ttl-trunc">${c.n}</span></span>`, `
+    <div class="naver-photo-card">
+      <div class="naver-photo-hero" data-do="open-lb" data-cid="${c.id}">
+        <img id="npHeroImg" src="${photos[0].url}" alt="${c.n} 사진" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG_PHOTO}';" />
+        <div class="np-top-overlay">
+          <span class="np-badge ${live && live.live ? "live" : "loading"}" id="npStatusBadge">
+            <span class="np-dot"></span> ${live && live.live ? "N 네이버지도 실시간 연동됨" : "N 네이버지도 불러오는 중..."}
+          </span>
+          <button class="np-refresh-btn" data-do="naver-sync" data-cid="${c.id}">🔄 새로고침</button>
+        </div>
+        <div class="np-bottom-grad">
+          <div style="min-width:0;">
+            <div class="np-hero-name">${c.n}</div>
+            <div class="np-hero-sub">${c.l} · ${c.s}역 · ⭐ ${c.r} · ${locType} (도보 ${walkMin}분)</div>
+          </div>
+          <span class="np-zoom-hint">🔍 크게보기</span>
+        </div>
+      </div>
+
+      <div class="np-thumb-row" id="npThumbRow">
+        ${photos.map((ph, idx) => `
+          <button class="np-thumb ${idx === 0 ? "on" : ""}" data-do="np-thumb" data-idx="${idx}" data-url="${ph.url}">
+            <img src="${ph.url}" alt="${ph.cap}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG_PHOTO}';" />
+            <span class="np-thumb-cap">${ph.cap}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="np-live-info" id="npLiveInfo"></div>
+    </div>
+
     <div class="box-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-        <span style="font-size:11.5px;font-weight:900;color:var(--emerald);">${c.l} · ${c.s}역 · ⭐ ${c.r}</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;">
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="background:#EEF2FF;color:#3730A3;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">${c.a}</span>
+          <span style="background:#FCE7F3;color:#9D174D;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">#${c.g}</span>
+        </div>
         <span class="crowd-badge ${meta.crowd.cls}">${meta.crowd.txt}</span>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
-        <span style="background:#EEF2FF;color:#3730A3;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">${c.a}</span>
-        <span style="background:#FCE7F3;color:#9D174D;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">#${c.g}</span>
-        <span style="background:#F1F5F9;color:#334155;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;">${locType} · 도보 ${walkMin}분 (${distM.toLocaleString()}m)</span>
-      </div>
-      <div style="font-size:15.5px;font-weight:900;margin-bottom:4px;">${c.n}</div>
-      <div style="font-size:12px;color:var(--sub);line-height:1.45;margin-bottom:6px;">
-        📍 ${c.e}<br/>
+      <div style="font-size:12px;color:var(--sub);line-height:1.48;margin-bottom:8px;">
         💬 <b>살롱 큐레이터 평:</b> ${meta.review}
       </div>
 
@@ -3118,7 +4072,7 @@ function openCafeDrawer(c) {
         <button class="act-btn indigo" data-do="spot-one" data-cid="${c.id}">${state.focusedCafeId === c.id ? "🗺️ 전체보기" : "🎯 여기만"}</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;">
-        <a href="https://map.naver.com/p/search/${encodeURIComponent(c.n)}" target="_blank" rel="noopener" class="act-btn naver" style="font-size:11px;padding:9px 4px;">네이버</a>
+        <a href="${urls.homeUrl}" target="_blank" rel="noopener" class="act-btn naver" style="font-size:11px;padding:9px 4px;">네이버</a>
         <a href="https://map.kakao.com/link/search/${encodeURIComponent(c.n)}" target="_blank" rel="noopener" class="act-btn light" style="font-size:11px;padding:9px 4px;">카카오맵</a>
         <a href="https://www.instagram.com/explore/tags/${instaTag}/" target="_blank" rel="noopener" class="act-btn rose" style="font-size:11px;padding:9px 4px;background:linear-gradient(135deg,#E1306C,#833AB4);">인스타</a>
         <button class="act-btn kakao" style="font-size:11px;padding:9px 4px;" data-do="share-one" data-cid="${c.id}">공유</button>
@@ -3137,10 +4091,16 @@ function openCafeDrawer(c) {
     </div>
 
     <button class="act-btn light" style="width:100%;" data-do="st-list" data-st="${c.s}">🚉 ${c.s}역 주변 매장 전체 보기</button>
-  `);
+  `, opts && opts.preserveScroll);
+
+  // Render immediate Naver info block, then live-hydrate from Naver Map!
+  hydrateCafeNaverUI(c, live);
+  if (!live) fetchNaverPlaceLive(c, false);
 }
 
-function openStationDrawer(stName) {
+function openStationDrawer(stName, opts) {
+  currentCafeDrawerId = null;
+  pushNavState({ type: "station", stName, cat: state.stationCatFilter }, opts);
   const allSt = CAFES.filter(c => c.s === stName);
   const inStCnt = allSt.filter(c => c.st === 1).length;
   const nearCnt = allSt.length - inStCnt;
@@ -3962,14 +4922,18 @@ function renderQuestConquestHtml() {
   `;
 }
 
-function openTab(tab) {
+function openTab(tab, opts) {
+  const o = opts || {};
   document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (tab === "map") { closeDrawer(); return; }
-  if (tab === "book") { openDrawer("🥂 살롱 드 서울 · 시그니처 큐레이션", renderBookContent()); return; }
-  if (tab === "char") { openDrawer("🎀 영웅 · 동행 펫 · 마이카페", renderCharPickerHtml()); return; }
-  if (tab === "quest") { openDrawer("🏰 도감 · 노선탐험 · 공유센터", renderQuestConquestHtml()); return; }
+  currentCafeDrawerId = null;
+  const subVal = tab === "book" ? state.bookSubTab : tab === "char" ? state.charSubTab : tab === "play" ? state.playSubTab : state.questSubTab;
+  pushNavState({ type: "tab", tab, sub: subVal }, o);
+  if (tab === "book") { openDrawer("🥂 살롱 드 서울 · 시그니처 큐레이션", renderBookContent(), o.preserveScroll); return; }
+  if (tab === "char") { openDrawer("🎀 영웅 · 동행 펫 · 마이카페", renderCharPickerHtml(), o.preserveScroll); return; }
+  if (tab === "quest") { openDrawer("🏰 도감 · 노선탐험 · 공유센터", renderQuestConquestHtml(), o.preserveScroll); return; }
   if (tab === "play") {
-    openDrawer("🎮 레이드 · 운세퀴즈 · 미니게임", renderPlayArenaHtml());
+    openDrawer("🎮 레이드 · 운세퀴즈 · 미니게임", renderPlayArenaHtml(), o.preserveScroll);
     if (state.playSubTab === "barista") setupArtCup();
   }
 }
@@ -4290,9 +5254,12 @@ function renderShareCenterHtml() {
   `;
 }
 
-function openShareCenter() {
+function openShareCenter(opts) {
+  const o = opts || {};
+  currentCafeDrawerId = null;
+  pushNavState({ type: "share" }, o);
   document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "quest"));
-  openDrawer("💌 커피서울 공유 센터 · 카드 · 딥링크", renderShareCenterHtml());
+  openDrawer("💌 커피서울 공유 센터 · 카드 · 딥링크", renderShareCenterHtml(), o.preserveScroll);
 }
 
 function initMemoryGame() {
@@ -4386,7 +5353,45 @@ document.addEventListener("click", e => {
   if (!actEl) return;
   const act = actEl.dataset.do;
 
-  if (act === "spot-one") {
+  if (act === "naver-sync") {
+    e.stopPropagation();
+    const cf = CAFES.find(c => c.id === Number(actEl.dataset.cid));
+    if (cf) { fetchNaverPlaceLive(cf, true); toast("🔄 네이버지도 최신 사진·정보를 불러오는 중..."); }
+    return;
+  } else if (act === "np-thumb") {
+    const idx = Number(actEl.dataset.idx);
+    const url = actEl.dataset.url;
+    const hero = document.getElementById("npHeroImg");
+    if (hero && url) {
+      hero.style.opacity = "0.6";
+      hero.src = url;
+      setTimeout(() => { hero.style.opacity = "1"; }, 120);
+    }
+    document.querySelectorAll(".np-thumb").forEach(t => t.classList.toggle("on", Number(t.dataset.idx) === idx));
+    return;
+  } else if (act === "open-lb") {
+    if (e.target.closest("[data-do='naver-sync']")) return;
+    const cf = CAFES.find(c => c.id === Number(actEl.dataset.cid));
+    if (cf) {
+      const live = NAVER_PLACE_CACHE[String(cf.id)] || null;
+      const photos = getActiveVenuePhotos(cf, live);
+      const urls = buildNaverPlaceUrls(cf, live);
+      const activeThumb = document.querySelector(".np-thumb.on");
+      const startIdx = activeThumb ? Number(activeThumb.dataset.idx) : 0;
+      openPhotoLightbox(cf.n, photos, startIdx, urls.photoUrl);
+    }
+    return;
+  } else if (act === "copy-addr") {
+    const addr = actEl.dataset.addr || "";
+    navigator.clipboard?.writeText(addr);
+    toast("📋 주소가 클립보드에 복사되었습니다!");
+    return;
+  } else if (act === "quick-search") {
+    const qv = actEl.dataset.q || "";
+    sInput.value = qv;
+    sInput.dispatchEvent(new Event("input"));
+    return;
+  } else if (act === "spot-one") {
     const cid = Number(actEl.dataset.cid);
     const cf = CAFES.find(c => c.id === cid);
     if (cf) {
@@ -4475,7 +5480,7 @@ document.addEventListener("click", e => {
     saveState();
     if (firstRate) reward(30, 35, true);
     const cf = CAFES.find(c => c.id === cid);
-    if (cf) openCafeDrawer(cf);
+    if (cf) openCafeDrawer(cf, { replace: true, preserveScroll: true });
     toast(`⭐ 내 별점 ${rv}.0점이 기록되었습니다!`);
   } else if (act === "save-memo") {
     const cid = Number(actEl.dataset.cid);
@@ -4592,7 +5597,7 @@ document.addEventListener("click", e => {
       state.bossHp = BOSSES[state.bossIdx].maxHp;
       state.bossLog = `🎉 보스 격파! 다음 강적 [${BOSSES[state.bossIdx].name}] 출현!`;
     }
-    syncHud(); saveState(); openTab("play");
+    syncHud(); saveState(); openTab("play", { replace: true, preserveScroll: true });
     const av = document.getElementById("bossAvatar");
     if (av) { av.classList.add("hit"); setTimeout(() => av.classList.remove("hit"), 160); }
   } else if (act === "share-card-png") {
@@ -4689,14 +5694,14 @@ document.addEventListener("click", e => {
           burstCuteConfetti(18);
           toast(`🎉 짝맞추기 클리어! (${mg.moves}회 시도 · +180🫘)`);
         }
-        openTab("play");
+        openTab("play", { replace: true, preserveScroll: true });
       } else {
         mg.busy = true;
-        openTab("play");
+        openTab("play", { replace: true, preserveScroll: true });
         setTimeout(() => {
           state.memGame.flipped = [];
           state.memGame.busy = false;
-          if (drawerBg.classList.contains("open") && state.playSubTab === "memory") openTab("play");
+          if (drawerBg.classList.contains("open") && state.playSubTab === "memory") openTab("play", { replace: true, preserveScroll: true });
         }, 620);
       }
     } else {
@@ -4779,11 +5784,11 @@ document.addEventListener("click", e => {
     closeDrawer();
   } else if (act === "chk-one") {
     const cid = Number(actEl.dataset.cid); doCheckin(cid);
-    const cf = CAFES.find(c => c.id === cid); if (cf) openCafeDrawer(cf);
+    const cf = CAFES.find(c => c.id === cid); if (cf) openCafeDrawer(cf, { replace: true, preserveScroll: true });
   } else if (act === "fav-one") {
     const cid = Number(actEl.dataset.cid);
     if (state.favoriteIds.has(cid)) state.favoriteIds.delete(cid); else state.favoriteIds.add(cid);
-    saveState(); const cf = CAFES.find(c => c.id === cid); if (cf) openCafeDrawer(cf);
+    saveState(); const cf = CAFES.find(c => c.id === cid); if (cf) openCafeDrawer(cf, { replace: true, preserveScroll: true });
   } else if (act === "ins-one") {
     const cf = CAFES.find(c => c.id === Number(actEl.dataset.cid));
     if (cf) { movePlayerTo(cf.lat, cf.lng, 16.0, true); openCafeDrawer(cf); }
@@ -4840,7 +5845,7 @@ document.addEventListener("click", e => {
   } else if (act === "pick-ch") {
     state.charId = actEl.dataset.cid; syncHud(); saveState();
     playSfx("coin"); toast(`⚔️ [${getChar().name}] 영웅 출격 완료!`);
-    openTab("char");
+    openTab("char", { replace: true, preserveScroll: true });
   } else if (act === "go-course") {
     const cs = COURSES[Number(actEl.dataset.cidx)];
     if (cs) {
@@ -4879,7 +5884,6 @@ document.getElementById("sfxBtn").addEventListener("click", e => {
 document.getElementById("hideHudBtn").addEventListener("click", () => document.getElementById("app").classList.add("hud-hidden"));
 document.getElementById("showHudBtn").addEventListener("click", () => document.getElementById("app").classList.remove("hud-hidden"));
 document.getElementById("gpsBtn").addEventListener("click", () => locateRealGps(true));
-document.getElementById("padGpsBtn").addEventListener("click", () => locateRealGps(false));
 document.getElementById("checkinBtn").addEventListener("click", () => doCheckin());
 document.getElementById("mysteryBoxBtn").addEventListener("click", () => openGachaBox());
 document.getElementById("boostBtn").addEventListener("click", () => {
@@ -4913,8 +5917,12 @@ document.getElementById("autoBtn").addEventListener("click", e => {
 document.getElementById("zoomInBtn").addEventListener("click", () => map && map.zoomIn({ duration: 350 }));
 document.getElementById("zoomOutBtn").addEventListener("click", () => map && map.zoomOut({ duration: 350 }));
 document.getElementById("zoomFitBtn").addEventListener("click", () => {
+  if (state.focusedCafeId !== null) {
+    state.focusedCafeId = null;
+    syncSpotPill(); renderBrandStrip(); refreshCafeLayers();
+  }
   if (map) map.easeTo({ center: [126.98, 37.50], zoom: 10.6, pitch: state.is3D ? 42 : 0, bearing: 0, duration: 850 });
-  toast("🗺️ 수도권 전역 한눈에 보기");
+  toast("🗺️ 수도권 전역 전체보기");
 });
 document.getElementById("skyCycleBtn").addEventListener("click", () => {
   const seq = ["auto", "day", "sunset", "night", "rain", "snow"];
@@ -4926,6 +5934,23 @@ document.getElementById("skyCycleBtn").addEventListener("click", () => {
 const sInput = document.getElementById("searchBoxInput");
 const sList = document.getElementById("searchList");
 const clrBtn = document.getElementById("clearSearchBtn");
+
+
+function renderQuickSearchSuggestions() {
+  const hotKeys = ["인덕원", "성수", "청담", "강남", "브런치", "고급레스토랑", "스타벅스", "블루보틀"];
+  sList.innerHTML = `
+    <div class="s-quick-box">
+      <div class="s-quick-ttl"><span>🔥 인기 검색 · 원터치 바로이동</span><span>1,738곳</span></div>
+      <div class="s-quick-chips">
+        ${hotKeys.map(k => `<button class="s-q-chip" data-do="quick-search" data-q="${k}">${k}</button>`).join("")}
+      </div>
+    </div>
+  `;
+  sList.classList.add("open");
+}
+sInput.addEventListener("focus", () => {
+  if (!sInput.value.trim()) renderQuickSearchSuggestions();
+});
 
 sInput.addEventListener("input", e => {
   state.searchQuery = e.target.value;
