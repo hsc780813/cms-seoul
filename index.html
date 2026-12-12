@@ -270,7 +270,7 @@
     .gps-banner {
       position: fixed;
       left: 12px;
-      bottom: calc(74px + var(--safe-bottom));
+      bottom: calc(82px + var(--safe-bottom));
       background: rgba(15, 23, 42, 0.86);
       border: 1px solid rgba(56, 189, 248, 0.35);
       backdrop-filter: blur(10px);
@@ -572,7 +572,7 @@
     .footer-credit {
       position: fixed;
       right: 12px;
-      bottom: calc(74px + var(--safe-bottom));
+      bottom: calc(64px + var(--safe-bottom));
       font-size: 10px;
       color: rgba(255, 255, 255, 0.45);
       pointer-events: none;
@@ -932,10 +932,10 @@ const OUTFITS = [
 const state = {
   camLat: DEFAULT_HOME.lat,
   camLng: DEFAULT_HOME.lng,
-  zoom: 2200,
+  zoom: 1450,
   targetCamLat: DEFAULT_HOME.lat,
   targetCamLng: DEFAULT_HOME.lng,
-  targetZoom: 2200,
+  targetZoom: 1450,
   gpsLat: DEFAULT_HOME.lat,
   gpsLng: DEFAULT_HOME.lng,
   gpsSource: "기본 좌표 (경기도 안양시 동안구 호계동)",
@@ -1073,7 +1073,11 @@ function locateRealGPS(moveCamera = false) {
         if (moveCamera) {
           state.targetCamLat = latitude;
           state.targetCamLng = longitude;
-          state.targetZoom = Math.max(state.targetZoom, 3200);
+          state.targetZoom = Math.max(state.targetZoom, 2200);
+        } else {
+          state.targetCamLat = latitude;
+          state.targetCamLng = longitude;
+          state.targetZoom = 1550;
         }
         fetchLiveWeather(latitude, longitude);
         showToast(`✅ 실제 위치 동기화 완료 (${nearest.name} 인근)`);
@@ -1489,7 +1493,7 @@ function drawStationsAndCafes() {
       }
     }
 
-    if (!isDimmed && (state.zoom >= 2100 || st.id === "beomgye")) {
+    if (!isDimmed) {
       const bob = Math.sin(tick * 0.08 + st.lat * 100) * 2.2;
       const nx = p.x - radius - 11;
       const ny = p.y - 4 + bob;
@@ -1509,7 +1513,7 @@ function drawStationsAndCafes() {
       !(lx + textW < b.x || lx > b.x + b.w || ly + textH < b.y || ly > b.y + b.h)
     );
 
-    if (!overlaps || st.id === "beomgye" || state.zoom >= 3400) {
+    if (!overlaps || isTransfer || st.id === "beomgye" || state.zoom >= 2200) {
       labelBoxes.push({ x: lx, y: ly, w: textW, h: textH });
       ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
       roundRect(ctx, lx, ly, textW, textH, 6);
