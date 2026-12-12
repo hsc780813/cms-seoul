@@ -1175,6 +1175,168 @@
     100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); opacity: 0; }
   }
 
+
+  /* ==============================================================
+     NEAT ALIGNMENT & DEDICATED SHARE CENTER + NEW MENUS STYLING
+     ============================================================== */
+  .top-hud { gap: 7px; left: 10px; right: 10px; }
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; width: 100%;
+  }
+  .rpg-profile {
+    flex: 1 1 auto; min-width: 0; max-width: none;
+    height: 44px; padding: 3px 10px 3px 3px;
+  }
+  .top-tools-dock {
+    display: flex; align-items: center; gap: 3px; flex-shrink: 0;
+    background: rgba(255, 252, 248, 0.94);
+    backdrop-filter: blur(14px);
+    padding: 3px 4px; border-radius: 999px;
+    border: 2px solid #F6D8C2;
+    box-shadow: 0 6px 16px rgba(176, 124, 92, 0.14), 0 2.5px 0 rgba(242, 200, 174, 0.65), inset 0 1px 0 #FFF;
+    height: 44px;
+  }
+  .top-tools-dock .rpg-pill {
+    height: 34px; padding: 0 8px; border: none; box-shadow: none;
+    background: transparent; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    font-size: 10.5px; font-weight: 900;
+  }
+  .top-tools-dock .rpg-pill.icon-only { width: 32px; padding: 0; font-size: 13px; }
+  .top-tools-dock .rpg-pill.share-pill {
+    background: linear-gradient(135deg, #FFE666, #FACC15);
+    color: #5C3D18; padding: 0 9px;
+    box-shadow: 0 2px 6px rgba(234, 179, 8, 0.34);
+  }
+  .top-tools-dock .rpg-pill.tilt-btn.on {
+    background: linear-gradient(135deg, #2EC4B6, #1EA896);
+    color: #FFF; padding: 0 8px;
+    box-shadow: 0 2px 6px rgba(30, 168, 150, 0.28);
+  }
+  .top-tools-dock .rpg-pill.sky-pill {
+    background: #FFF3E8; color: #6B442E; padding: 0 7px;
+  }
+  @media (max-width: 385px) {
+    .top-tools-dock .rpg-pill { font-size: 10px; padding: 0 6px; }
+    .top-tools-dock .rpg-pill.icon-only { width: 28px; }
+    .top-tools-dock .rpg-pill.share-pill { padding: 0 7px; }
+  }
+
+  /* Perfectly Symmetric Fixed-Width Right Action Rail (108px matching left 104px pad!) */
+  .move-pad { left: 12px; bottom: calc(var(--safe-bottom) + 86px); }
+  .side-btns {
+    right: 12px; bottom: calc(var(--safe-bottom) + 86px);
+    width: 108px; gap: 5.5px; align-items: stretch;
+  }
+  .zoom-row {
+    width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    background: rgba(255, 252, 248, 0.92);
+    padding: 3px; border-radius: 999px;
+    border: 1.5px solid #F6DAC6;
+    box-shadow: 0 4px 12px rgba(176, 124, 92, 0.13);
+  }
+  .z-btn {
+    width: 100%; height: 29px; border: none; box-shadow: none;
+    background: #FFF7F0; border-radius: 999px; font-size: 13.5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .z-btn:active { background: #FFE2EC; }
+  .side-btns > .f-btn {
+    width: 100%; height: 32px; padding: 0 8px;
+    justify-content: center; font-size: 11px;
+  }
+  .f-share {
+    background: linear-gradient(135deg, #FFE45E, #F5B800);
+    color: #543714 !important;
+    box-shadow: 0 5px 14px rgba(245, 184, 0, 0.34), 0 2.5px 0 #C88C00;
+  }
+  .mini-act-row {
+    width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  }
+  .mini-act-row .f-btn.sm {
+    width: 100%; height: 30px; padding: 0 2px;
+    justify-content: center; font-size: 10px;
+  }
+
+  /* Neat Scrollbar-Free Submenu Bar inside Drawers */
+  .sub-menu-bar { scrollbar-width: none; gap: 5px; padding-bottom: 9px; margin-bottom: 11px; }
+  .sub-menu-bar::-webkit-scrollbar { display: none; }
+
+  /* Share Center Card & Channel Grid */
+  .share-preview-card {
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFF9EC 52%, #F1F5FF 100%);
+    border: 2.5px solid #FFBDCE; border-radius: 24px; padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(255, 130, 166, 0.18), inset 0 2px 0 #FFF;
+  }
+  .share-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  }
+  .share-tile {
+    border: 2px solid #F5E3D4; border-radius: 18px; padding: 11px 8px;
+    background: #FFFDFB; color: var(--ink); text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 12px; font-weight: 900; text-decoration: none;
+    box-shadow: 0 4px 10px rgba(176, 128, 96, 0.08), 0 2.5px 0 rgba(240, 204, 182, 0.65);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .share-tile:active { transform: scale(0.94); }
+  .share-tile .s-ic { font-size: 22px; line-height: 1.1; }
+  .share-tile .s-sub { font-size: 10px; font-weight: 700; color: var(--sub); }
+  .share-tile.kakao-t {
+    background: linear-gradient(135deg, #FFF066, #FEE500);
+    border-color: #F2CC00; color: #3A2412;
+  }
+  .share-tile.kakao-t .s-sub { color: #6B4A1E; }
+  .share-tile.pink-t {
+    background: linear-gradient(135deg, #FFF0F5, #FFE0EC);
+    border-color: #FFB3CB; color: #9D174D;
+  }
+  .share-tile.mint-t {
+    background: linear-gradient(135deg, #ECFEFF, #DCFCE7);
+    border-color: #86EFAC; color: #0F766E;
+  }
+  .share-tile.lav-t {
+    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+    border-color: #C4B5FD; color: #5B21B6;
+  }
+
+  /* Cute Cafe Memory Card Match Game Grid */
+  .mem-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0;
+  }
+  .mem-card {
+    aspect-ratio: 1 / 1; border-radius: 18px;
+    border: 2.5px solid #FAD4BC;
+    background: linear-gradient(135deg, #FFF1E6, #FFE4EC);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(180, 120, 96, 0.14), 0 3px 0 rgba(242, 194, 168, 0.8);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+  }
+  .mem-card:active { transform: scale(0.91); }
+  .mem-card.open {
+    background: #FFFFFF; border-color: #FF82A6; transform: scale(1.03);
+  }
+  .mem-card.matched {
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border-color: #34D399; box-shadow: 0 3px 8px rgba(52, 211, 153, 0.25);
+  }
+
+  /* Subway Line Exploration Cards */
+  .line-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 18px; margin-bottom: 8px;
+    background: #FFF; border: 2px solid #F5E6D8;
+  }
+  .line-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4px 10px; border-radius: 999px; color: #FFF;
+    font-size: 11.5px; font-weight: 900; flex-shrink: 0; min-width: 72px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.14);
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -1204,12 +1366,12 @@
         </div>
       </div>
 
-      <div class="top-right">
-        <button class="rpg-pill hot203040-btn" id="topSalonBtn" title="살롱 드 서울 · 오늘의추천·고급레스토랑·브런치·감성">🥂 살롱픽</button>
+      <div class="top-tools-dock">
+        <button class="rpg-pill share-pill" id="topShareBtn" title="공유 센터 열기 (카톡·링크·카드 저장)">💌 공유</button>
         <button class="rpg-pill tilt-btn on" id="tiltToggleBtn" title="2D/3D 입체 전환">🧊 3D</button>
-        <button class="rpg-pill" id="skyCycleBtn" title="날씨·낮/노을/밤 테마"><span id="skyIco">☀️</span><span id="skyTxt">12°C</span></button>
-        <button class="rpg-pill" id="sfxBtn" title="효과음">🔊</button>
-        <button class="rpg-pill" id="hideHudBtn" title="지도만 보기">👁️</button>
+        <button class="rpg-pill sky-pill" id="skyCycleBtn" title="날씨·낮/노을/밤 테마"><span id="skyIco">☀️</span><span id="skyTxt">12°C</span></button>
+        <button class="rpg-pill icon-only" id="sfxBtn" title="효과음">🔊</button>
+        <button class="rpg-pill icon-only" id="hideHudBtn" title="지도만 보기">👁️</button>
       </div>
     </div>
 
@@ -1249,6 +1411,7 @@
     <button class="f-btn f-gps" id="gpsBtn">📡 내 위치</button>
     <button class="f-btn f-chk" id="checkinBtn">📍 체크인</button>
     <button class="f-btn f-box" id="mysteryBoxBtn">🎁 보물상자</button>
+    <button class="f-btn f-share" id="sideShareBtn">💌 공유하기</button>
     <div class="mini-act-row">
       <button class="f-btn sm f-bst" id="boostBtn">⚡2배</button>
       <button class="f-btn sm f-auto" id="autoBtn">🧭순회</button>
@@ -1258,9 +1421,9 @@
   <nav class="tab-bar" id="tabBar">
     <button class="t-btn active" data-tab="map"><span class="ic">🗺️</span><span>3D지도</span></button>
     <button class="t-btn" data-tab="book"><span class="ic">🥂</span><span>살롱픽</span></button>
-    <button class="t-btn" data-tab="char"><span class="ic">⚔️</span><span>영웅·펫</span></button>
-    <button class="t-btn" data-tab="play"><span class="ic">🐉</span><span>레이드·게임</span><span class="tab-dot" id="dotPlay"></span></button>
-    <button class="t-btn" data-tab="quest"><span class="ic">🏰</span><span>정복·도감</span><span class="tab-dot" id="dotQuest"></span></button>
+    <button class="t-btn" data-tab="char"><span class="ic">🎀</span><span>영웅·펫</span></button>
+    <button class="t-btn" data-tab="play"><span class="ic">🎮</span><span>게임·운세</span><span class="tab-dot" id="dotPlay"></span></button>
+    <button class="t-btn" data-tab="quest"><span class="ic">🏰</span><span>도감·공유</span><span class="tab-dot" id="dotQuest"></span></button>
   </nav>
 
   <div class="credit">created by hsc780813@nec.go.kr · Nicolar_teslar369</div>
@@ -1367,6 +1530,15 @@ const CAFE_QUIZZES = [
   { q: "아이스크림 위에 뜨거운 에스프레소를 부어 즐기는 이탈리아 디저트 커피는?", opts: ["아포가토", "콘파냐", "마로끼노", "샤케라또"], ans: 0 }
 ];
 
+
+const BUFF_SHOP_ITEMS = [
+  { id: "sh1", icon: "⚡", name: "60초 슈퍼 2배 부스트", desc: "1분 동안 원두·경험치 보상 2배 각성!", cost: 120 },
+  { id: "sh2", icon: "🌈", name: "즉시 핑크 피버 3배권", desc: "25초간 보상 3배 핑크 피버 즉시 발동!", cost: 220 },
+  { id: "sh3", icon: "🎁", name: "필드 보물 8개 대량 소환", desc: "현재 위치 주변 3D 지도에 보물 8개 생성!", cost: 90 },
+  { id: "sh4", icon: "💖", name: "펫 슈퍼 특제 간식", desc: "동행 펫 친밀도 즉시 +2 UP!", cost: 150 },
+  { id: "sh5", icon: "👑", name: "황금 보스 소환권", desc: "보스 즉시 분노·부활 & 다음 격파 보상 보너스!", cost: 180 }
+];
+
 const ATELIER_ITEMS = [
   { id: "f1", icon: "🪴", name: "유리온실 화분", desc: "분당 +12🫘 생산", cost: 140, rate: 12 },
   { id: "f2", icon: "🛋️", name: "구름 벨벳 소파", desc: "분당 +20🫘 생산", cost: 240, rate: 20 },
@@ -1440,6 +1612,10 @@ const state = {
   atelierOwned: ["f1"],
   atelierLastHarvest: Date.now(),
   claimedAch: [],
+  shareCount: 0,
+  lastShareDate: "",
+  nearbyCat: "전체",
+  memGame: { cards: [], flipped: [], matched: [], moves: 0, clears: 0, busy: false },
   skyMode: "auto",
   is3D: true,
   realTemp: 12,
@@ -1475,7 +1651,7 @@ function saveState() {
       bossIdx: state.bossIdx, bossClears: state.bossClears, fieldCollected: state.fieldCollected,
       feverPct: state.feverPct, fortuneDate: state.fortuneDate, fortuneIdx: state.fortuneIdx,
       quizIdx: state.quizIdx, quizStreak: state.quizStreak, quizCorrect: state.quizCorrect,
-      atelierOwned: state.atelierOwned, atelierLastHarvest: state.atelierLastHarvest, claimedAch: state.claimedAch,
+      atelierOwned: state.atelierOwned, atelierLastHarvest: state.atelierLastHarvest, claimedAch: state.claimedAch, shareCount: state.shareCount, lastShareDate: state.lastShareDate, memClears: state.memGame.clears,
       quests: state.quests.map(q => ({ id: q.id, progress: q.progress, claimed: q.claimed }))
     }));
   } catch (e) {}
@@ -1514,6 +1690,9 @@ function loadState() {
     if (Array.isArray(d.atelierOwned) && d.atelierOwned.length) state.atelierOwned = d.atelierOwned;
     if (typeof d.atelierLastHarvest === "number") state.atelierLastHarvest = d.atelierLastHarvest;
     if (Array.isArray(d.claimedAch)) state.claimedAch = d.claimedAch;
+    if (typeof d.shareCount === "number") state.shareCount = d.shareCount;
+    if (d.lastShareDate) state.lastShareDate = d.lastShareDate;
+    if (typeof d.memClears === "number") state.memGame.clears = d.memClears;
     state.bossHp = BOSSES[state.bossIdx].maxHp;
     if (Array.isArray(d.quests)) {
       d.quests.forEach(sq => {
@@ -2482,6 +2661,7 @@ function initMap() {
     applyMapRasterTheme();
     spawnFieldDrops(state.player.lat, state.player.lng);
     setTimeout(() => showPetBubble(`${getPet().short} 동행 출발! ✨`), 800);
+    applyDeepLinkOnBoot();
 
     map.on("pitchend", () => {
       state.is3D = map.getPitch() > 20;
@@ -2739,6 +2919,7 @@ function renderCharPickerHtml() {
       <button class="sub-m-btn ${state.charSubTab === "pet" ? "active" : ""}" data-do="csub" data-v="pet">🐾 동행 펫 (지도출격)</button>
       <button class="sub-m-btn ${state.charSubTab === "gear" ? "active" : ""}" data-do="csub" data-v="gear">🔨 장비 강화</button>
       <button class="sub-m-btn ${state.charSubTab === "atelier" ? "active" : ""}" data-do="csub" data-v="atelier">🏡 마이카페</button>
+      <button class="sub-m-btn ${state.charSubTab === "shop" ? "active" : ""}" data-do="csub" data-v="shop">🧪 버프상점</button>
     </div>
   `;
 
@@ -2753,6 +2934,26 @@ function renderCharPickerHtml() {
       </div>
     </div>
   `;
+
+  if (state.charSubTab === "shop") {
+    return subBar + banner + `
+      <div class="box-card" style="background:linear-gradient(135deg,#F5F0FF,#FFF5F8);">
+        <h4>🧪 살롱 마법 버프 상점 <span style="color:#D97706;">보유 ${state.beans.toLocaleString()}🫘</span></h4>
+        <p style="margin:0;">탐험으로 모은 원두로 즉시 발동되는 특별 아이템을 구매하세요!</p>
+      </div>
+    ` + BUFF_SHOP_ITEMS.map(it => `
+      <div class="gear-row">
+        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
+          <div style="width:44px;height:44px;border-radius:15px;background:#FFF3F8;border:1.5px solid #FFCADB;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${it.icon}</div>
+          <div>
+            <div style="font-size:13px;font-weight:900;">${it.name}</div>
+            <div style="font-size:11px;color:var(--sub);margin-top:2px;">${it.desc}</div>
+          </div>
+        </div>
+        <button class="act-btn rose" style="flex-shrink:0;" data-do="buy-buff" data-sid="${it.id}">${it.cost}🫘</button>
+      </div>
+    `).join("");
+  }
 
   if (state.charSubTab === "atelier") {
     const rate = getAtelierRatePerMin();
@@ -2922,6 +3123,7 @@ function renderBookContent() {
   const subBar = `
     <div class="sub-menu-bar">
       <button class="sub-m-btn ${state.bookSubTab === "today" ? "active" : ""}" data-do="bsub" data-v="today">🌟 오늘의 추천</button>
+      <button class="sub-m-btn ${state.bookSubTab === "nearby" ? "active" : ""}" data-do="bsub" data-v="nearby">📍 내 주변 BEST</button>
       <button class="sub-m-btn ${state.bookSubTab === "dining" ? "active" : ""}" data-do="bsub" data-v="dining">🍽️ 고급레스토랑</button>
       <button class="sub-m-btn ${state.bookSubTab === "brunch" ? "active" : ""}" data-do="bsub" data-v="brunch">🥂 브런치</button>
       <button class="sub-m-btn ${state.bookSubTab === "vibe" ? "active" : ""}" data-do="bsub" data-v="vibe">🌸 감성·취향별</button>
@@ -2942,6 +3144,48 @@ function renderBookContent() {
       `).join("")}
     </div>
   `;
+
+  if (state.bookSubTab === "nearby") {
+    const nCats = ["전체", "고급·브런치", "감성핫플", "카페"];
+    const catChips = nCats.map(nc => `<button class="filter-chip ${state.nearbyCat === nc ? "on" : ""}" data-do="f-ncat" data-v="${nc}">${nc}</button>`).join("");
+    const nearList = CAFES
+      .filter(c => {
+        if (state.nearbyCat === "전체") return true;
+        if (state.nearbyCat === "고급·브런치") return c.b === "고급레스토랑" || c.b === "브런치";
+        if (state.nearbyCat === "감성핫플") return c.b === "로컬감성";
+        return !["고급레스토랑", "브런치", "로컬감성"].includes(c.b);
+      })
+      .map(c => ({ c, dist: Math.round(haversineMeters(state.player.lat, state.player.lng, c.lat, c.lng)) }))
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, 20);
+    const rows = nearList.map(({ c, dist }) => {
+      const m = BRANDS[c.b] || BRANDS["로컬감성"];
+      const walkM = Math.max(1, Math.round(dist / 72));
+      return `
+        <div class="c-row">
+          <div style="flex:1;min-width:0;cursor:pointer;" data-do="ins-one" data-cid="${c.id}">
+            <div style="font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              <span class="b-badge" style="background:${m.bg};">${m.icon} ${m.short}</span>${c.n}
+            </div>
+            <div style="font-size:11px;color:var(--emerald);font-weight:900;margin-top:2px;">🚶 도보 약 ${walkM}분 (${dist < 1000 ? dist + "m" : (dist/1000).toFixed(1) + "km"}) · ${c.s}역</div>
+            <div style="font-size:11px;color:var(--sub);">⭐ ${c.r} · 🍴 ${c.m}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+            <button class="act-btn indigo" style="padding:6px 9px;font-size:11px;" data-do="spot-one" data-cid="${c.id}">🎯지도</button>
+            <button class="act-btn rose" style="padding:6px 9px;font-size:11px;" data-do="chk-one" data-cid="${c.id}">체크인</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return subBar + `
+      <div class="box-card" style="background:linear-gradient(135deg,#ECFEFF,#FFF5F8);">
+        <h4>📍 내 현재 위치(${state.player.station}역 부근) 가장 가까운 핫플</h4>
+        <div class="chip-grid" style="margin-bottom:6px;">${catChips}</div>
+        <button class="act-btn kakao" style="width:100%;" data-do="share-favlist">💌 내 주변 추천 리스트 친구에게 공유</button>
+      </div>
+      ${rows}
+    `;
+  }
 
   if (state.bookSubTab === "today") {
     const smart = getTodaySmartPicks();
@@ -3033,7 +3277,10 @@ function renderBookContent() {
       <div class="box-card">
         <h4>${cs.title}</h4>
         <p>${cs.desc}<br/><b style="color:var(--emerald);">📍 루트: ${cs.stations.join(" → ")}</b></p>
-        <button class="act-btn" data-do="go-course" data-cidx="${idx}">🚀 3D 지도 코스 출발</button>
+        <div style="display:flex;gap:7px;">
+          <button class="act-btn" style="flex:1;" data-do="go-course" data-cidx="${idx}">🚀 3D 지도 코스 출발</button>
+          <button class="act-btn kakao" style="flex:0 0 auto;padding:10px 12px;" data-do="share-course" data-cidx="${idx}">💌 공유</button>
+        </div>
       </div>
     `).join("");
   }
@@ -3058,9 +3305,29 @@ function renderPlayArenaHtml() {
       <button class="sub-m-btn ${state.playSubTab === "attend" ? "active" : ""}" data-do="psub" data-v="attend">📅 출석·뽑기</button>
       <button class="sub-m-btn ${state.playSubTab === "barista" ? "active" : ""}" data-do="psub" data-v="barista">☕ 바리스타 3종</button>
       <button class="sub-m-btn ${state.playSubTab === "fortune" ? "active" : ""}" data-do="psub" data-v="fortune">🔮 운세·퀴즈</button>
+      <button class="sub-m-btn ${state.playSubTab === "memory" ? "active" : ""}" data-do="psub" data-v="memory">🃏 짝맞추기</button>
       <button class="sub-m-btn ${state.playSubTab === "rush" ? "active" : ""}" data-do="psub" data-v="rush">⚡ 10초 러시</button>
     </div>
   `;
+
+  if (state.playSubTab === "memory") {
+    if (!state.memGame.cards || state.memGame.cards.length !== 12) initMemoryGame();
+    const mg = state.memGame;
+    const allDone = mg.matched.length >= 12;
+    const cardsHtml = mg.cards.map((ic, idx) => {
+      const isMatched = mg.matched.includes(idx);
+      const isOpen = isMatched || mg.flipped.includes(idx);
+      return `<button class="mem-card ${isMatched ? "matched" : isOpen ? "open" : ""}" data-do="mem-flip" data-midx="${idx}">${isOpen ? ic : "🎀"}</button>`;
+    }).join("");
+    return subBar + `
+      <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#FFFBEB);">
+        <h4>🃏 카페 큐티 카드 짝맞추기 <span style="color:#DB2777;font-size:12px;">누적 ${mg.clears}승 · +180🫘</span></h4>
+        <p style="margin-bottom:6px;">같은 카페·디저트 카드 6쌍을 맞춰보세요! (시도: <b>${mg.moves}회</b> · 완료: <b>${mg.matched.length / 2}/6쌍</b>)</p>
+        <div class="mem-grid">${cardsHtml}</div>
+        <button class="act-btn ${allDone ? "rose" : "light"}" style="width:100%;" data-do="mem-reset">${allDone ? "🎉 클리어! 새 게임 시작하기" : "🔄 카드 다시 섞기"}</button>
+      </div>
+    `;
+  }
 
   if (state.playSubTab === "fortune") {
     const fort = getTodayFortune();
@@ -3231,13 +3498,47 @@ function renderPlayArenaHtml() {
 function renderQuestConquestHtml() {
   const subBar = `
     <div class="sub-menu-bar">
+      <button class="sub-m-btn ${state.questSubTab === "share" ? "active" : ""}" data-do="qsub" data-v="share">💌 공유센터</button>
       <button class="sub-m-btn ${state.questSubTab === "conquest" ? "active" : ""}" data-do="qsub" data-v="conquest">🏰 정복·퀘스트</button>
+      <button class="sub-m-btn ${state.questSubTab === "lines" ? "active" : ""}" data-do="qsub" data-v="lines">🚉 노선별탐험</button>
       <button class="sub-m-btn ${state.questSubTab === "ach" ? "active" : ""}" data-do="qsub" data-v="ach">🏅 업적</button>
-      <button class="sub-m-btn ${state.questSubTab === "mastery" ? "active" : ""}" data-do="qsub" data-v="mastery">🏆 브랜드 도감</button>
-      <button class="sub-m-btn ${state.questSubTab === "favs" ? "active" : ""}" data-do="qsub" data-v="favs">💛 찜한 핫플 (${state.favoriteIds.size})</button>
-      <button class="sub-m-btn ${state.questSubTab === "relic" ? "active" : ""}" data-do="qsub" data-v="relic">💎 유물·공유</button>
+      <button class="sub-m-btn ${state.questSubTab === "mastery" ? "active" : ""}" data-do="qsub" data-v="mastery">🏆 브랜드도감</button>
+      <button class="sub-m-btn ${state.questSubTab === "favs" ? "active" : ""}" data-do="qsub" data-v="favs">💛 찜(${state.favoriteIds.size})</button>
+      <button class="sub-m-btn ${state.questSubTab === "relic" ? "active" : ""}" data-do="qsub" data-v="relic">💎 유물</button>
     </div>
   `;
+
+  if (state.questSubTab === "share") {
+    return subBar + renderShareCenterHtml();
+  }
+
+  if (state.questSubTab === "lines") {
+    const cards = REAL_LINES.map(ln => {
+      const stNames = new Set(ln.stations.map(x => x[0]));
+      const lineCafes = CAFES.filter(c => stNames.has(c.s));
+      const vis = lineCafes.filter(c => state.visitedIds.has(c.id)).length;
+      const hub = ln.stations[Math.floor(ln.stations.length / 2)][0];
+      return `
+        <div class="line-card">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
+            <span class="line-pill" style="background:${ln.color};">${ln.name.replace("(과천·안산)","")}</span>
+            <div style="min-width:0;">
+              <div style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ln.region} (${ln.stations.length}개 역)</div>
+              <div style="font-size:11px;color:var(--sub);">매장 ${lineCafes.length}곳 · 방문 <b>${vis}곳</b></div>
+            </div>
+          </div>
+          <button class="act-btn" style="padding:7px 10px;font-size:11px;flex-shrink:0;" data-do="zoom-st" data-st="${hub}">🚀 ${hub}</button>
+        </div>
+      `;
+    }).join("");
+    return subBar + `
+      <div class="box-card" style="background:linear-gradient(135deg,#EFF6FF,#FFF5F8);">
+        <h4>🚉 수도권 14개 노선별 카페·핫플 탐험</h4>
+        <p style="margin:0;">원하는 노선의 대표역으로 바로 순간이동해 노선 정복을 즐겨보세요!</p>
+      </div>
+      ${cards}
+    `;
+  }
 
   if (state.questSubTab === "ach") {
     const claimedCnt = state.claimedAch.length;
@@ -3373,7 +3674,7 @@ function openTab(tab) {
   if (tab === "map") { closeDrawer(); return; }
   if (tab === "book") { openDrawer("🥂 살롱 드 서울 · 시그니처 큐레이션", renderBookContent()); return; }
   if (tab === "char") { openDrawer("🎀 영웅 · 동행 펫 · 마이카페", renderCharPickerHtml()); return; }
-  if (tab === "quest") { openDrawer("🏰 수도권 정복 · 도감 · 유물", renderQuestConquestHtml()); return; }
+  if (tab === "quest") { openDrawer("🏰 도감 · 노선탐험 · 공유센터", renderQuestConquestHtml()); return; }
   if (tab === "play") {
     openDrawer("🎮 레이드 · 운세퀴즈 · 미니게임", renderPlayArenaHtml());
     if (state.playSubTab === "barista") setupArtCup();
@@ -3485,11 +3786,268 @@ function openGachaBox() {
   toast(prize.msg);
 }
 
-function shareMsg(txt) {
-  const msg = txt || `☕ 커피서울 · 지브리·3D픽사 MMORPG 카페지도\n${getChar().name} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\nhttps://hsc780813.github.io/cms-seoul/download.html`;
-  if (window.AndroidBridge && typeof window.AndroidBridge.shareKakao === "function") window.AndroidBridge.shareKakao(msg);
-  else if (navigator.share) navigator.share({ title: "커피서울", text: msg, url: "https://hsc780813.github.io/cms-seoul/download.html" }).catch(() => {});
-  else { navigator.clipboard?.writeText(msg); toast("📋 초대 메시지가 복사되었습니다"); }
+
+const APP_BASE_URL = "https://hsc780813.github.io/cms-seoul/";
+const APP_DOWNLOAD_URL = "https://hsc780813.github.io/cms-seoul/download.html";
+
+function getCurrentShareLink() {
+  if (state.focusedCafeId !== null) {
+    return `${APP_BASE_URL}?cafe=${state.focusedCafeId}`;
+  }
+  return `${APP_BASE_URL}?st=${encodeURIComponent(state.player.station || "인덕원")}`;
+}
+
+function awardDailyShareBonus(channelLabel) {
+  state.shareCount = (state.shareCount || 0) + 1;
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (state.lastShareDate !== todayStr) {
+    state.lastShareDate = todayStr;
+    addFever(35);
+    reward(120, 100, true);
+    burstCuteConfetti(14);
+    showPetBubble("💌 공유 보너스 +120🫘!");
+    toast(`💌 ${channelLabel} 완료! 오늘 첫 공유 보너스 +120🫘!`);
+  } else {
+    saveState();
+    toast(`💌 ${channelLabel} 완료! (누적 ${state.shareCount}회 공유)`);
+  }
+}
+
+function buildFavoriteShareText() {
+  const favs = CAFES.filter(c => state.favoriteIds.has(c.id));
+  const list = favs.length ? favs.slice(0, 6) : CAFES
+    .map(c => ({ c, d: haversineMeters(state.player.lat, state.player.lng, c.lat, c.lng) }))
+    .sort((a, b) => a.d - b.d).slice(0, 5).map(x => x.c);
+  const header = favs.length
+    ? `💛 [커피서울 · 살롱 드 서울] 내가 찜한 추천 리스트 (${favs.length}곳)`
+    : `📍 [커피서울 · 살롱 드 서울] ${state.player.station}역 주변 추천 TOP 5`;
+  const lines = list.map((c, i) => `${i + 1}. ${c.i} ${c.n} (${c.s}역 · ⭐${c.r} · ${c.m})`);
+  return `${header}\n${lines.join("\n")}\n\n🗺️ 3D 카페지도 바로가기: ${getCurrentShareLink()}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+}
+
+async function generateAndShareCardPng() {
+  try {
+    const W = 720, H = 960;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+
+    // Soft pastel gradient background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#FFF4F7");
+    bg.addColorStop(0.5, "#FFF9EB");
+    bg.addColorStop(1, "#EEF5FF");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer rounded frame
+    ctx.strokeStyle = "#FFACC4";
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.roundRect(24, 24, W - 48, H - 48, 42); ctx.stroke();
+
+    // Header badge
+    ctx.fillStyle = "#FF739B";
+    ctx.beginPath(); ctx.roundRect(150, 56, 420, 56, 28); ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 26px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("☕ 커피서울 · 살롱 드 서울", W / 2, 93);
+
+    // Hero portrait circle
+    const ch = getChar();
+    const pet = getPet();
+    const img = new Image();
+    img.src = ch.p;
+    await new Promise(res => { img.onload = res; img.onerror = res; });
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W / 2, 265, 118, 0, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = "#FFFDFB"; ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = "#FFB78B"; ctx.stroke();
+    ctx.clip();
+    if (img.complete && img.naturalWidth > 0) ctx.drawImage(img, W / 2 - 118, 265 - 118, 236, 236);
+    ctx.restore();
+
+    // Pet orb badge
+    ctx.beginPath(); ctx.arc(W / 2 + 95, 345, 42, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFF5F8"; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = "#FF85A6"; ctx.stroke();
+    ctx.font = "44px sans-serif";
+    ctx.fillText(pet.icon, W / 2 + 95, 360);
+
+    // Name & Rank
+    ctx.fillStyle = "#4A3B32";
+    ctx.font = "bold 38px sans-serif";
+    ctx.fillText(`${ch.name}`, W / 2, 445);
+    ctx.fillStyle = "#1EA896";
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillText(`Lv.${state.lv} ${getRankTitle()}  ·  ${pet.icon} ${pet.short} Lv.${state.petAffinity[pet.id] || 1}`, W / 2, 492);
+
+    // Stats Box
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.strokeStyle = "#F6DFCE"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(62, 535, W - 124, 240, 28); ctx.fill(); ctx.stroke();
+
+    const stats = [
+      ["🏅 스탬프", `${state.visitedIds.size}곳`],
+      ["🫘 보유 원두", `${state.beans.toLocaleString()}개`],
+      ["🐉 보스 격파", `${state.bossClears}회`],
+      ["📍 현재 탐험역", `${state.player.station}역`]
+    ];
+    stats.forEach((st, idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2);
+      const sx = 195 + col * 330, sy = 605 + row * 105;
+      ctx.fillStyle = "#8A7568"; ctx.font = "bold 22px sans-serif"; ctx.fillText(st[0], sx, sy);
+      ctx.fillStyle = "#4A3B32"; ctx.font = "bold 32px sans-serif"; ctx.fillText(st[1], sx, sy + 42);
+    });
+
+    // Footer URL & Credit
+    ctx.fillStyle = "#B83260"; ctx.font = "bold 21px sans-serif";
+    ctx.fillText("지금 3D 수도권 카페 & 살롱 지도에서 만나요 ✨", W / 2, 835);
+    ctx.fillStyle = "#6B4E3D"; ctx.font = "19px sans-serif";
+    ctx.fillText("hsc780813.github.io/cms-seoul/download.html", W / 2, 875);
+    ctx.fillStyle = "#9C8578"; ctx.font = "16px sans-serif";
+    ctx.fillText("created by hsc780813@nec.go.kr · Nicolar_teslar369", W / 2, 912);
+
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    if (blob && navigator.canShare) {
+      const file = new File([blob], "coffee-seoul-card.png", { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: "커피서울 탐험 카드", text: "내 커피서울 캐릭터 카드예요 ☕✨", files: [file] }).catch(() => {});
+        awardDailyShareBonus("탐험 카드 이미지 공유");
+        return;
+      }
+    }
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = `커피서울_탐험카드_Lv${state.lv}.png`;
+    a.click();
+    awardDailyShareBonus("탐험 카드 PNG 저장");
+  } catch (err) {
+    toast("⚠️ 이미지 저장 중 문제가 생겼어요. 링크 공유를 이용해 주세요.");
+  }
+}
+
+function renderShareCenterHtml() {
+  const ch = getChar();
+  const pet = getPet();
+  const pAff = state.petAffinity[pet.id] || 1;
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const bonusReady = state.lastShareDate !== todayStr;
+  const curLink = getCurrentShareLink();
+  const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
+  const smsBody = encodeURIComponent(`☕ 커피서울 · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n${curLink}`);
+  const twText = encodeURIComponent(`☕ 커피서울 Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
+
+  return `
+    <div class="share-preview-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="char-art" style="width:74px;height:74px;margin:0;flex-shrink:0;"><img src="${ch.p}" alt="${ch.name}" /></div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:11px;font-weight:900;color:#DB2777;">${bonusReady ? "🎁 오늘 첫 공유 시 +120🫘 & 피버 +35%!" : `✅ 오늘 공유 보너스 수령 · 누적 ${state.shareCount}회`}</div>
+          <div style="font-size:15.5px;font-weight:900;margin:2px 0;">${ch.name} & ${pet.icon}${pet.short}(Lv.${pAff})</div>
+          <div style="font-size:11.5px;font-weight:800;color:#0F766E;">Lv.${state.lv} ${getRankTitle()} · 🏅 ${state.visitedIds.size}곳 · 🐉 ${state.bossClears}승</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:2px;">📍 현재 공유 위치: <b>${focusCf ? focusCf.n : `${state.player.station}역`}</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share-grid">
+      <button class="share-tile kakao-t" data-do="share-app">
+        <span class="s-ic">💬</span>
+        <span>카카오톡 초대</span>
+        <span class="s-sub">친구에게 바로 보내기</span>
+      </button>
+      <button class="share-tile pink-t" data-do="share-card-png">
+        <span class="s-ic">🖼️</span>
+        <span>탐험 카드 저장</span>
+        <span class="s-sub">예쁜 PNG 포토카드</span>
+      </button>
+      <button class="share-tile mint-t" data-do="copy-deeplink">
+        <span class="s-ic">📍</span>
+        <span>현재 위치 링크</span>
+        <span class="s-sub">${focusCf ? "선택 매장 바로열기" : `${state.player.station}역 바로열기`}</span>
+      </button>
+      <button class="share-tile lav-t" data-do="share-favlist">
+        <span class="s-ic">💛</span>
+        <span>추천 리스트 공유</span>
+        <span class="s-sub">${state.favoriteIds.size ? `찜한 ${state.favoriteIds.size}곳 모음` : "내 주변 TOP 5 모음"}</span>
+      </button>
+    </div>
+
+    <div class="box-card">
+      <h4>📲 추가 공유 채널 & 링크 복사</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+        <a class="act-btn light" href="sms:?body=${smsBody}" data-do="track-share-sms">📩 문자(SMS)</a>
+        <a class="act-btn indigo" href="https://twitter.com/intent/tweet?text=${twText}&url=${encodeURIComponent(curLink)}" target="_blank" rel="noopener">🐦 X 공유</a>
+        <button class="act-btn amber" data-do="copy-url">🔗 설치 링크</button>
+      </div>
+      <div style="background:#FAF5EE;border:1.5px dashed #EBD5C2;border-radius:12px;padding:8px 10px;font-size:11px;color:#6B4E3D;word-break:break-all;">
+        🔗 ${curLink}
+      </div>
+    </div>
+
+    <div class="box-card" style="background:#FFFDF7;">
+      <h4>💾 내 탐험 데이터 백업 / 복원</h4>
+      <p style="margin-bottom:8px;">앱 캐시를 삭제하거나 기기를 바꿀 때 레벨·원두·스탬프·마이카페를 안전하게 옮길 수 있어요!</p>
+      <div style="display:flex;gap:7px;">
+        <button class="act-btn" style="flex:1;" data-do="export-save">📤 백업코드 복사</button>
+        <button class="act-btn light" style="flex:1;" data-do="import-save">📥 백업 불러오기</button>
+      </div>
+    </div>
+  `;
+}
+
+function openShareCenter() {
+  document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "quest"));
+  openDrawer("💌 커피서울 공유 센터 · 카드 · 딥링크", renderShareCenterHtml());
+}
+
+function initMemoryGame() {
+  const icons = ["☕", "🍰", "🥐", "🥂", "🍷", "🐈‍⬛"];
+  const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+  state.memGame = { cards: deck, flipped: [], matched: [], moves: 0, clears: state.memGame.clears || 0, busy: false };
+}
+
+function applyDeepLinkOnBoot() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const cid = params.get("cafe");
+    const stName = params.get("st");
+    if (cid) {
+      const cf = CAFES.find(c => c.id === Number(cid));
+      if (cf) {
+        state.focusedCafeId = cf.id;
+        syncSpotPill(); renderBrandStrip(); refreshCafeLayers();
+        movePlayerTo(cf.lat, cf.lng, 16.0, true);
+        setTimeout(() => openCafeDrawer(cf), 750);
+        toast(`💌 공유받은 매장 [${cf.n}]으로 이동했습니다!`);
+        return;
+      }
+    }
+    if (stName) {
+      const st = STATIONS.find(s => s.name === stName);
+      if (st) {
+        movePlayerTo(st.lat, st.lng, 15.0, false);
+        toast(`💌 공유받은 [${st.name}역]으로 이동했습니다!`);
+      }
+    }
+  } catch (e) {}
+}
+
+function shareMsg(txt, label) {
+  const link = getCurrentShareLink();
+  const msg = txt || `☕ 커피서울 · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  if (window.AndroidBridge && typeof window.AndroidBridge.shareKakao === "function") {
+    window.AndroidBridge.shareKakao(msg);
+    awardDailyShareBonus(label || "카카오톡 공유");
+  } else if (navigator.share) {
+    navigator.share({ title: "커피서울 · 살롱 드 서울", text: msg, url: link })
+      .then(() => awardDailyShareBonus(label || "공유"))
+      .catch(() => { navigator.clipboard?.writeText(msg); awardDailyShareBonus("메시지 복사"); });
+  } else {
+    navigator.clipboard?.writeText(msg);
+    awardDailyShareBonus(label || "초대 메시지 복사");
+  }
 }
 
 document.addEventListener("click", e => {
@@ -3744,6 +4302,113 @@ document.addEventListener("click", e => {
     syncHud(); saveState(); openTab("play");
     const av = document.getElementById("bossAvatar");
     if (av) { av.classList.add("hit"); setTimeout(() => av.classList.remove("hit"), 160); }
+  } else if (act === "share-card-png") {
+    generateAndShareCardPng();
+  } else if (act === "copy-deeplink") {
+    const link = getCurrentShareLink();
+    navigator.clipboard?.writeText(link);
+    awardDailyShareBonus("현재 위치 딥링크 복사");
+    openShareCenter();
+  } else if (act === "share-favlist") {
+    shareMsg(buildFavoriteShareText(), "추천 리스트 공유");
+  } else if (act === "share-course") {
+    const cs = COURSES[Number(actEl.dataset.cidx)];
+    if (cs) {
+      shareMsg(`🌿 [커피서울 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}`, "살롱 코스 공유");
+    }
+  } else if (act === "export-save") {
+    saveState();
+    const raw = localStorage.getItem("coffeesoul_v34") || "{}";
+    navigator.clipboard?.writeText(raw);
+    toast("📤 내 게임 데이터 백업 코드가 클립보드에 복사되었습니다!");
+  } else if (act === "import-save") {
+    const pasted = prompt("백업해 둔 JSON 코드를 붙여넣어 주세요:");
+    if (pasted && pasted.trim().startsWith("{")) {
+      try {
+        JSON.parse(pasted);
+        localStorage.setItem("coffeesoul_v34", pasted.trim());
+        loadState(); syncHud(); refreshCafeLayers();
+        burstCuteConfetti(14);
+        toast("📥 백업 데이터를 성공적으로 복원했습니다!");
+        openShareCenter();
+      } catch (e) { toast("⚠️ 올바른 백업 코드 형식이 아닙니다"); }
+    }
+  } else if (act === "f-ncat") {
+    state.nearbyCat = actEl.dataset.v; openTab("book");
+  } else if (act === "buy-buff") {
+    const it = BUFF_SHOP_ITEMS.find(x => x.id === actEl.dataset.sid);
+    if (!it) return;
+    if (state.beans < it.cost) { toast(`⚠️ 원두가 부족해요 (필요: ${it.cost}🫘)`); return; }
+    state.beans -= it.cost;
+    if (it.id === "sh1") {
+      state.boostUntil = Date.now() + 60000;
+      syncHeroMarkerVisual();
+      toast("⚡ 60초 슈퍼 2배 부스트 발동!");
+    } else if (it.id === "sh2") {
+      state.feverPct = 0; state.feverUntil = Date.now() + 25000;
+      document.body.classList.add("fever-on");
+      burstCuteConfetti(18);
+      toast("🌈 25초 핑크 피버 3배 즉시 발동!");
+    } else if (it.id === "sh3") {
+      spawnFieldDrops(state.player.lat, state.player.lng);
+      for (let k = 0; k < 3; k++) {
+        state.fieldDrops.push({
+          id: Date.now() + 100 + k,
+          lat: state.player.lat + (Math.random() - 0.5) * 0.008,
+          lng: state.player.lng + (Math.random() - 0.5) * 0.01,
+          beans: 95 + Math.floor(Math.random() * 80), xp: 75
+        });
+      }
+      refreshFieldDropLayer();
+      toast("🎁 주변에 필드 보물 8개가 대량 소환되었습니다!");
+    } else if (it.id === "sh4") {
+      const pet = getPet();
+      state.petAffinity[pet.id] = Math.min(10, (state.petAffinity[pet.id] || 1) + 2);
+      burstCuteConfetti(12);
+      showPetBubble(`💖 특제 간식 최고! Lv.${state.petAffinity[pet.id]}`);
+      toast(`💖 ${pet.name} 친밀도가 Lv.${state.petAffinity[pet.id]}로 상승!`);
+    } else if (it.id === "sh5") {
+      state.bossHp = BOSSES[state.bossIdx].maxHp;
+      state.bossFury = true; state.bossUlt = 100;
+      state.playSubTab = "raid";
+      toast("👑 황금 보스 소환! 필살기 & 카운터가 준비되었습니다!");
+      syncHud(); saveState(); openTab("play"); return;
+    }
+    playSfx("level"); syncHud(); saveState(); openTab("char");
+  } else if (act === "mem-reset") {
+    initMemoryGame(); openTab("play");
+  } else if (act === "mem-flip") {
+    const mg = state.memGame;
+    const idx = Number(actEl.dataset.midx);
+    if (mg.busy || mg.matched.includes(idx) || mg.flipped.includes(idx)) return;
+    mg.flipped.push(idx);
+    playSfx("coin");
+    if (mg.flipped.length === 2) {
+      mg.moves += 1;
+      const [a, b] = mg.flipped;
+      if (mg.cards[a] === mg.cards[b]) {
+        mg.matched.push(a, b);
+        mg.flipped = [];
+        if (mg.matched.length >= 12) {
+          mg.clears += 1;
+          addFever(35);
+          reward(180, 160, true);
+          burstCuteConfetti(18);
+          toast(`🎉 짝맞추기 클리어! (${mg.moves}회 시도 · +180🫘)`);
+        }
+        openTab("play");
+      } else {
+        mg.busy = true;
+        openTab("play");
+        setTimeout(() => {
+          state.memGame.flipped = [];
+          state.memGame.busy = false;
+          if (drawerBg.classList.contains("open") && state.playSubTab === "memory") openTab("play");
+        }, 620);
+      }
+    } else {
+      openTab("play");
+    }
   } else if (act === "buy-furn") {
     const f = ATELIER_ITEMS.find(x => x.id === actEl.dataset.fid);
     if (!f || state.atelierOwned.includes(f.id)) return;
@@ -3894,8 +4559,8 @@ document.addEventListener("click", e => {
   } else if (act === "share-app") {
     shareMsg();
   } else if (act === "copy-url") {
-    navigator.clipboard?.writeText("https://hsc780813.github.io/cms-seoul/download.html");
-    toast("🔗 링크가 복사되었습니다");
+    navigator.clipboard?.writeText(APP_DOWNLOAD_URL);
+    awardDailyShareBonus("앱 설치 링크 복사");
   }
 });
 
@@ -3904,7 +4569,8 @@ document.getElementById("clearSpotFocusBtn").addEventListener("click", () => {
   toast("🗺️ 전체 커피숍 보기로 복귀했습니다");
 });
 document.getElementById("profileOpen").addEventListener("click", () => openTab("char"));
-document.getElementById("topSalonBtn").addEventListener("click", () => { state.bookSubTab = "today"; openTab("book"); });
+document.getElementById("topShareBtn").addEventListener("click", () => openShareCenter());
+document.getElementById("sideShareBtn").addEventListener("click", () => openShareCenter());
 document.getElementById("tiltToggleBtn").addEventListener("click", () => {
   state.is3D = !state.is3D; syncTiltBtn();
   if (map) {
