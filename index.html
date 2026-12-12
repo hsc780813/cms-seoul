@@ -2025,6 +2025,56 @@
     transform: translateZ(0);
   }
 
+
+  /* ==============================================================
+     REAL-TIME PEDOMETER & WALKING RPG SYSTEM
+     ============================================================== */
+  .pedo-hud-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border: 1.5px solid #6EE7B7; color: #065F46;
+    border-radius: 999px; padding: 1px 6px;
+    font-size: 9.5px; font-weight: 900;
+    cursor: pointer; margin-left: 3px;
+  }
+  .pedo-hero-card {
+    background: linear-gradient(135deg, #ECFDF5 0%, #FFFBEB 52%, #FFF1F5 100%);
+    border: 2.5px solid #6EE7B7;
+    border-radius: 24px; padding: 15px; margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16), inset 0 2px 0 #FFF;
+  }
+  .pedo-ring-wrap {
+    width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(#10B981 calc(var(--p-pct, 0) * 1%), #E6F4EA 0);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+  }
+  .pedo-ring-inner {
+    width: 74px; height: 74px; border-radius: 50%;
+    background: #FFFDFB;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1.1;
+  }
+  .pedo-stat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0;
+  }
+  .pedo-stat-pill {
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid #D1FAE5; border-radius: 14px;
+    padding: 7px 4px; text-align: center;
+  }
+  .pedo-stat-pill .ps-k { font-size: 9.5px; font-weight: 800; color: var(--sub); }
+  .pedo-stat-pill .ps-v { font-size: 12.5px; font-weight: 900; color: #047857; margin-top: 2px; }
+  .pedo-mile-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 16px; margin-bottom: 7px;
+    background: #FFF; border: 1.5px solid #E2F1E8;
+  }
+  .pedo-mile-row.ready {
+    border-color: #10B981;
+    background: linear-gradient(135deg, #ECFDF5, #FFFBEB);
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2050,7 +2100,7 @@
             <div class="xp-bar"><div class="xp-fill" id="hudXpFill"></div></div>
             <span id="hudTitle">견습 바리스타</span>
           </div>
-          <div class="p-stat">🫘<span id="hudBeans">350</span> · 🏅<span id="hudStamps">1</span> · 🔥<span id="hudCombo">1</span>x</div>
+          <div class="p-stat">🫘<span id="hudBeans">350</span> · 🏅<span id="hudStamps">1</span> · 👟<span id="hudSteps">0</span>보</div>
         </div>
       </div>
 
@@ -2385,11 +2435,21 @@ const RANKS = [
   { lv: 16, title: "전설의 커피 아크메이지" }
 ];
 
+const WALK_TITLES = [
+  { steps: 0, title: "동네 산책 입문자" },
+  { steps: 500, title: "살랑살랑 산책러" },
+  { steps: 1500, title: "아로마 워킹 메이트" },
+  { steps: 3000, title: "카페거리 스텝 마스터" },
+  { steps: 5000, title: "서울 5천보 레인저" },
+  { steps: 10000, title: "만보의 전설 로드워커" }
+];
+
 const PETS = [
   { id: "p1", icon: "🐈‍⬛", name: "지브리 검은고양이 지지", short: "지지", bonus: "체크인 원두 +15% (+친밀도 보너스)", unlockBeans: 0, lines: ["냐옹! 향기 좋아☕", "여기 분위기 최고냥!", "원두 찾았다냥✨"] },
   { id: "p2", icon: "🦊", name: "햇살 아기여우 루루", short: "루루", bonus: "보스 레이드 데미지 +20% (+합동공격)", unlockBeans: 250, lines: ["킁킁! 보물 냄새!", "보스 혼내주자🦊", "브런치 먹으러 가자!"] },
   { id: "p3", icon: "☁️", name: "몽실 구름정령 포포", short: "포포", bonus: "경험치 획득 +20% (+친밀도 보너스)", unlockBeans: 400, lines: ["몽실몽실~ 힐링☁️", "레벨업 가자✨", "오늘 날씨 딱이야!"] },
-  { id: "p4", icon: "🐶", name: "라떼 웰시코기 모카", short: "모카", bonus: "SSR 보물상자 확률 UP (+필드 보물)", unlockBeans: 600, lines: ["멍! 산책 최고🐶", "황금원두 발견!", "여기 단골 찜하자💛"] }
+  { id: "p4", icon: "🐶", name: "라떼 웰시코기 모카", short: "모카", bonus: "SSR 보물상자 확률 UP (+필드 보물)", unlockBeans: 600, lines: ["멍! 산책 최고🐶", "황금원두 발견!", "여기 단골 찜하자💛"] },
+  { id: "p5", icon: "🐰", name: "산책 토끼 삐삐", short: "삐삐", bonus: "걸음 보상 원두 +35% & 이동 걸음 +25%", unlockBeans: 350, walkBonus: true, lines: ["깡총! 오늘 몇 보 걸었어?🐰", "산책하면 원두가 퐁퐁!", "상쾌한 공기 최고야🌿"] }
 ];
 
 
@@ -2442,7 +2502,8 @@ const ACHIEVEMENTS = [
   { id: "a5", icon: "🎁", title: "반짝이는 보물 사냥꾼", desc: "필드 보물 3개 수집", reward: 220, check: s => s.fieldCollected >= 3, prog: s => `${Math.min(3, s.fieldCollected)}/3` },
   { id: "a6", icon: "🧠", title: "커피·미식 퀴즈 박사", desc: "퀴즈 정답 3회 달성", reward: 250, check: s => s.quizCorrect >= 3, prog: s => `${Math.min(3, s.quizCorrect)}/3` },
   { id: "a7", icon: "🏡", title: "나만의 아뜰리에 사장님", desc: "마이카페 가구 2종 배치", reward: 280, check: s => s.atelierOwned.length >= 2, prog: s => `${Math.min(2, s.atelierOwned.length)}/2` },
-  { id: "a8", icon: "🥂", title: "살롱 미식 큐레이터", desc: "매장 별점 또는 메모 2회 기록", reward: 260, check: s => (Object.keys(s.userRatings).length + Object.keys(s.userNotes).length) >= 2, prog: s => `${Math.min(2, Object.keys(s.userRatings).length + Object.keys(s.userNotes).length)}/2` }
+  { id: "a8", icon: "🥂", title: "살롱 미식 큐레이터", desc: "매장 별점 또는 메모 2회 기록", reward: 260, check: s => (Object.keys(s.userRatings).length + Object.keys(s.userNotes).length) >= 2, prog: s => `${Math.min(2, Object.keys(s.userRatings).length + Object.keys(s.userNotes).length)}/2` },
+  { id: "a9", icon: "👟", title: "서울 산책 마스터", desc: "만보기 누적 3,000보 달성", reward: 350, check: s => (s.pedometer?.totalSteps || 0) >= 3000, prog: s => `${Math.min(3000, s.pedometer?.totalSteps || 0).toLocaleString()}/3,000보` }
 ];
 
 const BOSSES = [
@@ -2455,7 +2516,7 @@ const state = {
   charId: "h01",
   petId: "p1",
   unlockedPets: ["p1"],
-  petAffinity: { p1: 1, p2: 1, p3: 1, p4: 1 },
+  petAffinity: { p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 },
   gear: { grinder: 1, dripper: 1, tumbler: 1 },
   lv: 1,
   xp: 45,
@@ -2519,8 +2580,21 @@ const state = {
     { id: "q4", title: "🎡 살롱 운명 룰렛 1회 돌리기", targetType: "ROULETTE", progress: 0, goal: 1, rewardBeans: 200, claimed: false },
     { id: "q5", title: "🐉 일일 보스 레이드 1회 격파", targetType: "BOSS", progress: 0, goal: 1, rewardBeans: 450, claimed: false },
     { id: "q6", title: "☕ 핸드드립 S등급 추출하기", targetType: "BARISTA", progress: 0, goal: 1, rewardBeans: 280, claimed: false },
-    { id: "q7", title: "✨ 필드 보물/황금원두 2개 수집하기", targetType: "DROP", progress: 0, goal: 2, rewardBeans: 240, claimed: false }
+    { id: "q7", title: "✨ 필드 보물/황금원두 2개 수집하기", targetType: "DROP", progress: 0, goal: 2, rewardBeans: 240, claimed: false },
+    { id: "q8", title: "👟 만보기 오늘 1,000보 걷기", targetType: "STEPS", progress: 0, goal: 1000, rewardBeans: 300, claimed: false }
   ],
+  pedometer: {
+    date: "",
+    todaySteps: 0,
+    totalSteps: 0,
+    todayMeters: 0,
+    goalSteps: 5000,
+    sensorActive: false,
+    gpsWatchId: null,
+    lastAccelPeak: 0,
+    lastGpsPos: null,
+    claimedMilestones: []
+  },
   drip: { running: false, pct: 0, timer: null },
   rush: { active: false, score: 0, timeLeft: 10, timer: null },
   orderGame: { recipeIdx: 0, stepIdx: 0, servedCount: 0 },
@@ -2543,6 +2617,14 @@ function saveState() {
       feverPct: state.feverPct, fortuneDate: state.fortuneDate, fortuneIdx: state.fortuneIdx,
       quizIdx: state.quizIdx, quizStreak: state.quizStreak, quizCorrect: state.quizCorrect,
       atelierOwned: state.atelierOwned, atelierLastHarvest: state.atelierLastHarvest, claimedAch: state.claimedAch, shareCount: state.shareCount, lastShareDate: state.lastShareDate, memClears: state.memGame.clears,
+      pedometer: {
+        date: state.pedometer.date,
+        todaySteps: state.pedometer.todaySteps,
+        totalSteps: state.pedometer.totalSteps,
+        todayMeters: state.pedometer.todayMeters,
+        goalSteps: state.pedometer.goalSteps,
+        claimedMilestones: state.pedometer.claimedMilestones
+      },
       quests: state.quests.map(q => ({ id: q.id, progress: q.progress, claimed: q.claimed }))
     }));
   } catch (e) {}
@@ -2556,7 +2638,7 @@ function loadState() {
     if (d.charId && CHARACTERS.some(c => c.id === d.charId)) state.charId = d.charId;
     if (d.petId && PETS.some(p => p.id === d.petId)) state.petId = d.petId;
     if (Array.isArray(d.unlockedPets)) state.unlockedPets = d.unlockedPets;
-    if (d.petAffinity) state.petAffinity = Object.assign({ p1: 1, p2: 1, p3: 1, p4: 1 }, d.petAffinity);
+    if (d.petAffinity) state.petAffinity = Object.assign({ p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 }, d.petAffinity);
     if (d.gear) state.gear = Object.assign({ grinder: 1, dripper: 1, tumbler: 1 }, d.gear);
     if (d.lv) state.lv = d.lv;
     if (typeof d.xp === "number") state.xp = d.xp;
@@ -2585,6 +2667,22 @@ function loadState() {
     if (d.lastShareDate) state.lastShareDate = d.lastShareDate;
     if (typeof d.memClears === "number") state.memGame.clears = d.memClears;
     state.bossHp = BOSSES[state.bossIdx].maxHp;
+    if (d.pedometer) {
+      const tStr = new Date().toISOString().slice(0, 10);
+      state.pedometer.totalSteps = d.pedometer.totalSteps || 0;
+      state.pedometer.goalSteps = d.pedometer.goalSteps || 5000;
+      if (d.pedometer.date === tStr) {
+        state.pedometer.date = tStr;
+        state.pedometer.todaySteps = d.pedometer.todaySteps || 0;
+        state.pedometer.todayMeters = d.pedometer.todayMeters || 0;
+        state.pedometer.claimedMilestones = Array.isArray(d.pedometer.claimedMilestones) ? d.pedometer.claimedMilestones : [];
+      } else {
+        state.pedometer.date = tStr;
+        state.pedometer.todaySteps = 0;
+        state.pedometer.todayMeters = 0;
+        state.pedometer.claimedMilestones = [];
+      }
+    }
     if (Array.isArray(d.quests)) {
       d.quests.forEach(sq => {
         const q = state.quests.find(x => x.id === sq.id);
@@ -2717,16 +2815,188 @@ function syncHud() {
   document.getElementById("hudXpFill").style.width = pct + "%";
   document.getElementById("hudBeans").textContent = state.beans.toLocaleString();
   document.getElementById("hudStamps").textContent = state.visitedIds.size.toLocaleString();
-  document.getElementById("hudCombo").textContent = state.combo;
+  ensurePedometerToday();
+  const hsEl = document.getElementById("hudSteps");
+  if (hsEl) hsEl.textContent = (state.pedometer.todaySteps || 0).toLocaleString();
   syncHeroMarkerVisual();
   syncPetMarkerVisual();
   // Notification dots on tabs
   const todayStr = new Date().toISOString().slice(0, 10);
   const dotP = document.getElementById("dotPlay");
-  if (dotP) dotP.classList.toggle("show", state.lastAttendDate !== todayStr || state.fortuneDate !== todayStr);
+  const hasPedoReward = PEDO_MILESTONES.some(m => (state.pedometer.todaySteps || 0) >= m.steps && !state.pedometer.claimedMilestones.includes(m.id));
+  if (dotP) dotP.classList.toggle("show", hasPedoReward || state.lastAttendDate !== todayStr || state.fortuneDate !== todayStr);
   const dotQ = document.getElementById("dotQuest");
   const hasAch = ACHIEVEMENTS.some(a => a.check(state) && !state.claimedAch.includes(a.id));
   if (dotQ) dotQ.classList.toggle("show", hasAch || state.quests.some(q => !q.claimed && q.progress >= q.goal));
+}
+
+
+// ============================================================================
+// REAL-TIME PEDOMETER + WALKING RPG GAME ENGINE
+// ============================================================================
+const PEDO_MILESTONES = [
+  { id: "pm500", steps: 500, beans: 80, xp: 70, label: "500보 · 동네 산책 워밍업", icon: "🌱" },
+  { id: "pm1500", steps: 1500, beans: 180, xp: 150, label: "1,500보 · 라떼 한 잔 칼로리", icon: "☕" },
+  { id: "pm3000", steps: 3000, beans: 320, xp: 260, label: "3,000보 · 카페 투어 러너", icon: "👟" },
+  { id: "pm5000", steps: 5000, beans: 550, xp: 450, label: "5,000보 · 오늘의 목표 완주!", icon: "🏆" },
+  { id: "pm10000", steps: 10000, beans: 1100, xp: 900, label: "10,000보 · 전설의 서울 워커", icon: "👑" }
+];
+
+function ensurePedometerToday() {
+  const tStr = new Date().toISOString().slice(0, 10);
+  if (state.pedometer.date !== tStr) {
+    state.pedometer.date = tStr;
+    state.pedometer.todaySteps = 0;
+    state.pedometer.todayMeters = 0;
+    state.pedometer.claimedMilestones = [];
+  }
+}
+
+function getWalkingTitle() {
+  ensurePedometerToday();
+  const st = state.pedometer.todaySteps || 0;
+  let wt = WALK_TITLES[0].title;
+  for (const w of WALK_TITLES) {
+    if (st >= w.steps) wt = w.title;
+  }
+  return wt;
+}
+
+function getPedometerAtkBonus() {
+  ensurePedometerToday();
+  // Every 250 steps today grants +3 ATK (up to +60 ATK) in Boss Raid!
+  const base = Math.min(60, Math.floor((state.pedometer.todaySteps || 0) / 250) * 3);
+  return state.petId === "p5" ? Math.round(base * 1.15) : base;
+}
+
+function addPedometerSteps(deltaSteps, deltaMeters, sourceTag) {
+  if (!deltaSteps || deltaSteps <= 0) return;
+  ensurePedometerToday();
+  const prev = state.pedometer.todaySteps;
+  state.pedometer.todaySteps += deltaSteps;
+  state.pedometer.totalSteps += deltaSteps;
+  state.pedometer.todayMeters += Math.round(deltaMeters || deltaSteps * 0.72);
+
+  // Update daily walking quest q8
+  const qWalk = state.quests.find(q => q.targetType === "STEPS");
+  if (qWalk) qWalk.progress = state.pedometer.todaySteps;
+
+  // Every 100 steps crossed -> automatic walking EXP & Pink Fever charge + pet cheer!
+  const prevHundred = Math.floor(prev / 100);
+  const currHundred = Math.floor(state.pedometer.todaySteps / 100);
+  if (currHundred > prevHundred) {
+    const bundles = currHundred - prevHundred;
+    const petBeanMul = state.petId === "p5" ? 1.35 : 1.0;
+    const beansGain = Math.round(bundles * 12 * petBeanMul);
+    addFever(bundles * 6);
+    reward(beansGain, bundles * 18, false);
+    showPetBubble(`👟 ${state.pedometer.todaySteps.toLocaleString()}보 돌파! +${beansGain}🫘`);
+  }
+
+  const prevTitle = WALK_TITLES.slice().reverse().find(w => prev >= w.steps)?.title || WALK_TITLES[0].title;
+  const currTitle = getWalkingTitle();
+  if (currTitle !== prevTitle) {
+    toast(`🏅 새 걷기 칭호 획득: [${currTitle}]!`);
+  }
+
+  // Check if any milestone just became claimable
+  const newlyReady = PEDO_MILESTONES.find(m => prev < m.steps && state.pedometer.todaySteps >= m.steps && !state.pedometer.claimedMilestones.includes(m.id));
+  if (newlyReady) {
+    playSfx("level");
+    burstCuteConfetti(14);
+    toast(`👟 만보기 [${newlyReady.label}] 달성! 게임·운세 → 만보기에서 보상을 받으세요!`);
+  }
+
+  syncHud();
+  saveState();
+
+  const liveEl = document.getElementById("pedoLiveSteps");
+  if (liveEl) {
+    liveEl.textContent = state.pedometer.todaySteps.toLocaleString();
+    const ringEl = document.getElementById("pedoRingWrap");
+    if (ringEl) {
+      const pct = Math.min(100, Math.round((state.pedometer.todaySteps / state.pedometer.goalSteps) * 100));
+      ringEl.style.setProperty("--p-pct", pct);
+    }
+    const subEl = document.getElementById("pedoLiveSub");
+    if (subEl) {
+      const distKm = (state.pedometer.todayMeters / 1000).toFixed(2);
+      const kcal = Math.round(state.pedometer.todaySteps * 0.038);
+      subEl.textContent = `📏 ${distKm}km · 🔥 ${kcal}kcal · ⚔️ 보스공격 +${getPedometerAtkBonus()}`;
+    }
+  }
+}
+
+function handleDeviceMotionStep(e) {
+  if (!state.pedometer.sensorActive) return;
+  const acc = e.accelerationIncludingGravity || e.acceleration;
+  if (!acc) return;
+  const mag = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
+  const now = Date.now();
+  // Detect natural human walking stride peak (~11.4 ~ 22 m/s^2 with 360ms debounce)
+  if (mag > 11.6 && mag < 26 && (now - state.pedometer.lastAccelPeak) > 360) {
+    state.pedometer.lastAccelPeak = now;
+    addPedometerSteps(1, 0.72, "sensor");
+  }
+}
+
+async function startPedometerSensors() {
+  ensurePedometerToday();
+  // Request iOS 13+ DeviceMotion permission if needed
+  if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+    try {
+      const perm = await DeviceMotionEvent.requestPermission();
+      if (perm !== "granted") {
+        toast("⚠️ 동작 센서 권한이 거부되어 GPS·지도 산책 모드로 동작합니다");
+      }
+    } catch (err) {}
+  }
+  if (!state.pedometer.sensorActive) {
+    state.pedometer.sensorActive = true;
+    window.addEventListener("devicemotion", handleDeviceMotionStep);
+  }
+  // Also start real GPS walking distance watcher so outdoor walks accurately add steps!
+  if (navigator.geolocation && state.pedometer.gpsWatchId === null) {
+    state.pedometer.gpsWatchId = navigator.geolocation.watchPosition(
+      pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        if (state.pedometer.lastGpsPos) {
+          const distM = haversineMeters(state.pedometer.lastGpsPos.lat, state.pedometer.lastGpsPos.lng, lat, lng);
+          // Filter GPS jitter (< 4m) and vehicle jumps (> 120m per update)
+          if (distM >= 4 && distM <= 120) {
+            const estSteps = Math.max(1, Math.round(distM / 0.72));
+            addPedometerSteps(estSteps, distM, "gps");
+            state.gpsActual = { lat, lng };
+            if (gpsMarker) gpsMarker.setLngLat([lng, lat]);
+            movePlayerTo(lat, lng);
+          }
+        }
+        state.pedometer.lastGpsPos = { lat, lng };
+      },
+      () => {},
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+    );
+  }
+  saveState();
+  toast("👟 실시간 만보기 센서 & GPS 산책 트래킹이 켜졌습니다!");
+  if (drawerBg.classList.contains("open") && state.playSubTab === "pedometer") {
+    openTab("play", { replace: true, preserveScroll: true });
+  }
+}
+
+function stopPedometerSensors() {
+  state.pedometer.sensorActive = false;
+  window.removeEventListener("devicemotion", handleDeviceMotionStep);
+  if (navigator.geolocation && state.pedometer.gpsWatchId !== null) {
+    navigator.geolocation.clearWatch(state.pedometer.gpsWatchId);
+    state.pedometer.gpsWatchId = null;
+  }
+  state.pedometer.lastGpsPos = null;
+  toast("⏸️ 만보기 실시간 센서를 일시정지했습니다");
+  if (drawerBg.classList.contains("open") && state.playSubTab === "pedometer") {
+    openTab("play", { replace: true, preserveScroll: true });
+  }
 }
 
 function reward(beans, xp, showFloat) {
@@ -3241,6 +3511,14 @@ function refreshFieldDropLayer() {
 }
 
 function movePlayerTo(lat, lng, flyZoom, besideCafe) {
+  const prevLat = state.player.lat;
+  const prevLng = state.player.lng;
+  const movedM = haversineMeters(prevLat, prevLng, lat, lng);
+  if (movedM >= 5 && movedM <= 3500) {
+    const rawSteps = Math.min(250, Math.max(4, Math.round(movedM / 7.5)));
+    const walkSteps = state.petId === "p5" ? Math.round(rawSteps * 1.25) : rawSteps;
+    addPedometerSteps(walkSteps, Math.round(walkSteps * 0.72), "map");
+  }
   state.player.lat = lat;
   state.player.lng = lng;
   const ns = nearestStation(lat, lng);
@@ -3655,7 +3933,7 @@ const SUBTAB_LABELS = {
   today: "오늘의 추천", nearby: "내 주변 BEST", dining: "고급레스토랑", brunch: "브런치",
   local: "감성핫플", course: "살롱코스", spot: "스팟탐색",
   hero: "영웅 8종", pet: "동행 펫", gear: "장비 강화", atelier: "마이카페", shop: "버프상점",
-  raid: "보스 레이드", fortune: "운세·퀴즈", memory: "짝맞추기", barista: "바리스타", attend: "출석·보상",
+  pedometer: "만보기·산책", raid: "보스 레이드", fortune: "운세·퀴즈", memory: "짝맞추기", barista: "바리스타", attend: "출석·보상",
   share: "공유센터", conquest: "정복·퀘스트", lines: "노선별탐험", ach: "업적", mastery: "브랜드도감", favs: "찜한 핫플", relic: "유물"
 };
 const TAB_LABELS = { book: "살롱픽", char: "영웅·펫", play: "게임·운세", quest: "도감·공유" };
@@ -4324,7 +4602,7 @@ function openStationDrawer(stName, opts) {
 
 function getHeroPower() {
   const ch = getChar();
-  const atk = ch.atk + (state.gear.grinder - 1) * 14 + (state.lv - 1) * 5;
+  const atk = ch.atk + (state.gear.grinder - 1) * 14 + (state.lv - 1) * 5 + getPedometerAtkBonus();
   const bar = ch.bar + (state.gear.dripper - 1) * 12 + (state.lv - 1) * 4;
   const luk = ch.luk + (state.gear.tumbler - 1) * 12 + (state.lv - 1) * 4;
   return { atk, bar, luk };
@@ -4732,6 +5010,7 @@ function renderBookContent() {
 function renderPlayArenaHtml() {
   const subBar = `
     <div class="sub-menu-bar">
+      <button class="sub-m-btn ${state.playSubTab === "pedometer" ? "active" : ""}" data-do="psub" data-v="pedometer">👟 만보기·산책</button>
       <button class="sub-m-btn ${state.playSubTab === "barista" ? "active" : ""}" data-do="psub" data-v="barista">☕ 미니게임 7종</button>
       <button class="sub-m-btn ${state.playSubTab === "fortune" ? "active" : ""}" data-do="psub" data-v="fortune">🔮 커피·운세점수</button>
       <button class="sub-m-btn ${state.playSubTab === "memory" ? "active" : ""}" data-do="psub" data-v="memory">🃏 짝맞추기</button>
@@ -4740,6 +5019,84 @@ function renderPlayArenaHtml() {
       <button class="sub-m-btn ${state.playSubTab === "attend" ? "active" : ""}" data-do="psub" data-v="attend">📅 출석·뽑기</button>
     </div>
   `;
+
+  if (state.playSubTab === "pedometer") {
+    ensurePedometerToday();
+    const pd = state.pedometer;
+    const pct = Math.min(100, Math.round((pd.todaySteps / pd.goalSteps) * 100));
+    const distKm = (pd.todayMeters / 1000).toFixed(2);
+    const kcal = Math.round(pd.todaySteps * 0.038);
+    const atkBonus = getPedometerAtkBonus();
+    const pet = getPet();
+    const mileHtml = PEDO_MILESTONES.map(m => {
+      const done = pd.todaySteps >= m.steps;
+      const claimed = pd.claimedMilestones.includes(m.id);
+      return `
+        <div class="pedo-mile-row ${done && !claimed ? "ready" : ""}">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:900;">${m.icon} ${m.label}</div>
+            <div style="font-size:11px;color:var(--sub);margin-top:2px;">보상: <b>+${m.beans}🫘</b> · +${m.xp}XP (${Math.min(pd.todaySteps, m.steps).toLocaleString()}/${m.steps.toLocaleString()}보)</div>
+          </div>
+          ${claimed
+            ? `<button class="act-btn light" disabled>✅ 수령완료</button>`
+            : done
+              ? `<button class="act-btn rose" data-do="pedo-claim" data-mid="${m.id}">🎁 받기</button>`
+              : `<button class="act-btn light" disabled>진행중</button>`
+          }
+        </div>
+      `;
+    }).join("");
+
+    return subBar + `
+      <div class="pedo-hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:15px;font-weight:900;color:#065F46;">👟 Cafe♡Metro 실시간 RPG 만보기</span>
+          <span style="font-size:11px;font-weight:900;color:${pd.sensorActive ? "#059669" : "#D97706"};">${pd.sensorActive ? "● 센서+GPS 측정중" : "○ 대기중"}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;background:rgba(255,255,255,0.78);padding:6px 10px;border-radius:14px;border:1px solid #A7F3D0;">
+          <span style="font-size:11px;font-weight:900;color:#047857;">🏅 걷기 칭호: <b>${getWalkingTitle()}</b></span>
+          <div style="display:flex;gap:3px;">
+            ${[3000, 5000, 10000].map(g => `<button class="sub-m-btn ${pd.goalSteps === g ? "active" : ""}" style="padding:3px 7px;font-size:10px;" data-do="pedo-goal" data-goal="${g}">${(g/1000)}천보</button>`).join("")}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:13px;background:rgba(255,255,255,0.94);border-radius:20px;padding:12px;border:1.5px solid #A7F3D0;">
+          <div class="pedo-ring-wrap" id="pedoRingWrap" style="--p-pct:${pct};">
+            <div class="pedo-ring-inner">
+              <span style="font-size:9px;font-weight:900;color:#059669;">오늘 걸음</span>
+              <span id="pedoLiveSteps" style="font-size:17px;font-weight:900;color:#064E3B;">${pd.todaySteps.toLocaleString()}</span>
+              <span style="font-size:9px;font-weight:800;color:#64748B;">/ ${pd.goalSteps.toLocaleString()}보</span>
+            </div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13.5px;font-weight:900;color:#065F46;">${pet.icon} ${pet.short}와 함께 건강 산책!</div>
+            <div id="pedoLiveSub" style="font-size:11px;font-weight:800;color:#047857;margin-top:3px;">📏 ${distKm}km · 🔥 ${kcal}kcal · ⚔️ 보스공격 +${atkBonus}</div>
+            <div style="font-size:10.5px;color:#6B584E;margin-top:3px;">100보마다 <b>+12🫘·+18XP·피버+6%</b> 자동 적립!</div>
+          </div>
+        </div>
+
+        <div class="pedo-stat-grid">
+          <div class="pedo-stat-pill"><div class="ps-k">🏆 누적 총 걸음</div><div class="ps-v">${pd.totalSteps.toLocaleString()}보</div></div>
+          <div class="pedo-stat-pill"><div class="ps-k">⚔️ 레이드 버프</div><div class="ps-v">ATK +${atkBonus}</div></div>
+          <div class="pedo-stat-pill"><div class="ps-k">🎯 목표 달성률</div><div class="ps-v">${pct}%</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;">
+          ${pd.sensorActive
+            ? `<button class="act-btn amber" data-do="pedo-stop">⏸️ 만보기 센서 일시정지</button>`
+            : `<button class="act-btn" data-do="pedo-start">▶️ 실시간 만보기 켜기</button>`
+          }
+          <button class="act-btn rose" data-do="pedo-walk-sim">👣 산책 +150보 체험</button>
+        </div>
+        <button class="act-btn indigo" style="width:100%;" data-do="share-walk-card">🖼️ 산책기록 공유카드 만들기·공유</button>
+      </div>
+
+      <div class="box-card">
+        <h4>🎁 일일 걸음 수 단계별 보상 <span style="font-size:11px;color:var(--emerald);">매일 자정 초기화</span></h4>
+        <p style="margin-bottom:8px;">스마트폰을 들고 걷거나 3D 지도를 탐험하면 걸음 수가 쌓여 원두·경험치·보스 공격력으로 전환됩니다.</p>
+        ${mileHtml}
+      </div>
+    `;
+  }
 
   if (state.playSubTab === "memory") {
     if (!state.memGame.cards || state.memGame.cards.length !== 12) initMemoryGame();
@@ -5477,7 +5834,7 @@ function buildFavoriteShareText() {
     ? `💛 [Cafe♡Metro · 살롱 드 서울] 내가 찜한 추천 리스트 (${favs.length}곳)`
     : `📍 [Cafe♡Metro · 살롱 드 서울] ${state.player.station}역 주변 추천 TOP 5`;
   const lines = list.map((c, i) => `${i + 1}. ${c.i} ${c.n} (${c.s}역 · ⭐${c.r} · ${c.m})`);
-  return `${header}\n${lines.join("\n")}\n\n🗺️ 3D 카페지도 바로가기: ${getCurrentShareLink()}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  return `${header}\n${lines.join("\n")}\n\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
 }
 
 async function generateAndShareCardPng() {
@@ -5582,6 +5939,105 @@ async function generateAndShareCardPng() {
   }
 }
 
+async function generateAndShareWalkCardPng() {
+  try {
+    ensurePedometerToday();
+    const pd = state.pedometer;
+    const pct = Math.min(100, Math.round((pd.todaySteps / pd.goalSteps) * 100));
+    const distKm = (pd.todayMeters / 1000).toFixed(2);
+    const kcal = Math.round(pd.todaySteps * 0.038);
+    const wTitle = getWalkingTitle();
+    const ch = getChar();
+    const pet = getPet();
+
+    const W = 720, H = 960;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#E8FFF5");
+    bg.addColorStop(0.52, "#FFF9EB");
+    bg.addColorStop(1, "#FFF1F6");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "#6EE7B7";
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.roundRect(24, 24, W - 48, H - 48, 42); ctx.stroke();
+
+    ctx.fillStyle = "#10B981";
+    ctx.beginPath(); ctx.roundRect(145, 56, 430, 56, 28); ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 25px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("👟 Cafe♡Metro · 오늘의 산책 기록 카드", W / 2, 93);
+
+    const img = new Image();
+    img.src = ch.p;
+    await new Promise(res => { img.onload = res; img.onerror = res; });
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W / 2, 232, 94, 0, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = "#FFFDFB"; ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = "#34D399"; ctx.stroke();
+    ctx.clip();
+    if (img.complete && img.naturalWidth > 0) ctx.drawImage(img, W / 2 - 94, 232 - 94, 188, 188);
+    ctx.restore();
+
+    ctx.fillStyle = "#065F46";
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText(`${pd.todaySteps.toLocaleString()} 보`, W / 2, 386);
+
+    ctx.fillStyle = "#047857";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(`🏅 칭호: ${wTitle}  (${pct}% 달성 · 목표 ${pd.goalSteps.toLocaleString()}보)`, W / 2, 428);
+
+    ctx.fillStyle = "rgba(255,255,255,0.94)";
+    ctx.strokeStyle = "#A7F3D0"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(62, 464, W - 124, 286, 28); ctx.fill(); ctx.stroke();
+
+    const wStats = [
+      ["📏 산책 거리", `${distKm} km`],
+      ["🔥 소모 칼로리", `${kcal} kcal`],
+      ["🐾 동행 펫", `${pet.icon} ${pet.short}`],
+      ["⚔️ 레이드 버프", `ATK +${getPedometerAtkBonus()}`]
+    ];
+    wStats.forEach((st, idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2);
+      const sx = 205 + col * 310, sy = 532 + row * 124;
+      ctx.fillStyle = "#7C5846"; ctx.font = "bold 22px sans-serif"; ctx.fillText(st[0], sx, sy);
+      ctx.fillStyle = "#064E3B"; ctx.font = "bold 32px sans-serif"; ctx.fillText(st[1], sx, sy + 44);
+    });
+
+    ctx.fillStyle = "#047857"; ctx.font = "bold 21px sans-serif";
+    ctx.fillText("hsc780813.github.io/cms-seoul/download.html", W / 2, 814);
+    ctx.fillStyle = "#7C5846"; ctx.font = "17px sans-serif";
+    ctx.fillText("hsc780813@gmail.com, All right reserved", W / 2, 852);
+
+    const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+    const shareTxt = `👟 [Cafe♡Metro 오늘의 산책 기록]\n걸음 수: ${pd.todaySteps.toLocaleString()}보 (${pct}% 달성)\n🏅 걷기 칭호: ${wTitle}\n📏 거리 ${distKm}km · 🔥 ${kcal}kcal · ${pet.icon}${pet.short}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+    if (blob && navigator.canShare) {
+      const file = new File([blob], "CafeMetro-walk-card.png", { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: "Cafe♡Metro 오늘의 산책 기록 카드", text: shareTxt, files: [file] });
+        awardDailyShareBonus("산책 기록 카드 공유");
+        return;
+      }
+    }
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = `Cafe♡Metro_산책기록_${pd.todaySteps}보.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    navigator.clipboard?.writeText(shareTxt);
+    awardDailyShareBonus("산책 기록 카드 PNG 저장");
+  } catch (err) {
+    toast("⚠️ 산책 카드 생성 중 문제가 생겼어요. 텍스트 공유를 이용해 주세요.");
+  }
+}
+
+
 function renderShareCenterHtml() {
   const ch = getChar();
   const pet = getPet();
@@ -5590,7 +6046,7 @@ function renderShareCenterHtml() {
   const bonusReady = state.lastShareDate !== todayStr;
   const curLink = getCurrentShareLink();
   const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
-  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}\n🗺️ 바로가기: ${curLink}`);
+  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}`);
   const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
 
   return `
@@ -5620,12 +6076,22 @@ function renderShareCenterHtml() {
       <button class="share-tile mint-t" data-do="copy-deeplink">
         <span class="s-ic">📍</span>
         <span>현재 위치 링크</span>
-        <span class="s-sub">${focusCf ? "선택 매장 바로열기" : `${state.player.station}역 바로열기`}</span>
+        <span class="s-sub">앱 설치 주소 복사</span>
       </button>
       <button class="share-tile lav-t" data-do="share-favlist">
         <span class="s-ic">💛</span>
         <span>추천 리스트 공유</span>
         <span class="s-sub">${state.favoriteIds.size ? `찜한 ${state.favoriteIds.size}곳 모음` : "내 주변 TOP 5 모음"}</span>
+      </button>
+      <button class="share-tile kakao-t" data-do="share-walk-card">
+        <span class="s-ic">👟</span>
+        <span>산책기록 공유카드</span>
+        <span class="s-sub">오늘 ${(state.pedometer?.todaySteps || 0).toLocaleString()}보 포토카드</span>
+      </button>
+      <button class="share-tile pink-t" data-do="share-walk-text">
+        <span class="s-ic">🌿</span>
+        <span>산책 기록 텍스트</span>
+        <span class="s-sub">${getWalkingTitle()} 공유</span>
       </button>
     </div>
 
@@ -5637,8 +6103,7 @@ function renderShareCenterHtml() {
         <button class="act-btn amber" data-do="copy-url">🔗 설치 링크</button>
       </div>
       <div style="background:#FAF5EE;border:1.5px dashed #EBD5C2;border-radius:12px;padding:8px 10px;font-size:11px;color:#6B4E3D;word-break:break-all;">
-        📱 설치 링크: <b>${APP_DOWNLOAD_URL}</b><br/>
-        🗺️ 위치 링크: ${curLink}
+        📱 앱 설치 주소: <b>${APP_DOWNLOAD_URL}</b>
       </div>
     </div>
 
@@ -5701,7 +6166,7 @@ function ensureInstallLink(raw) {
 
 function shareMsg(txt, label) {
   const link = getCurrentShareLink();
-  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
   const msg = ensureInstallLink(baseMsg);
   // 1. Prioritize native OS "텍스트 공유" sheet (Direct Share: 나와의 채팅, 친구, 카톡, 퀵셰어, 크롬 등)
   if (navigator.share) {
@@ -6028,17 +6493,15 @@ document.addEventListener("click", e => {
   } else if (act === "share-card-png") {
     generateAndShareCardPng();
   } else if (act === "copy-deeplink") {
-    const link = getCurrentShareLink();
-    const copyPayload = `☕ Cafe♡Metro · 살롱 드 서울\n🗺️ 위치 바로가기: ${link}\n📱 앱 설치 링크: ${APP_DOWNLOAD_URL}`;
-    navigator.clipboard?.writeText(copyPayload);
-    awardDailyShareBonus("현재 위치 + 설치 링크 복사");
+    navigator.clipboard?.writeText(APP_DOWNLOAD_URL);
+    awardDailyShareBonus("앱 설치 링크 복사");
     openShareCenter();
   } else if (act === "share-favlist") {
     shareMsg(buildFavoriteShareText(), "추천 리스트 공유");
   } else if (act === "share-course") {
     const cs = COURSES[Number(actEl.dataset.cidx)];
     if (cs) {
-      shareMsg(`🌿 [Cafe♡Metro 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`, "살롱 코스 공유");
+      shareMsg(`🌿 [Cafe♡Metro 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`, "살롱 코스 공유");
     }
   } else if (act === "export-save") {
     saveState();
@@ -6281,7 +6744,8 @@ document.addEventListener("click", e => {
   } else if (act === "q-go") {
     const q = state.quests.find(x => x.id === actEl.dataset.qid);
     if (!q) return;
-    if (q.targetType === "BARISTA") { state.playSubTab = "barista"; openTab("play"); }
+    if (q.targetType === "STEPS") { state.playSubTab = "pedometer"; openTab("play"); }
+    else if (q.targetType === "BARISTA") { state.playSubTab = "barista"; openTab("play"); }
     else if (q.targetType === "BOSS") { state.playSubTab = "raid"; openTab("play"); }
     else if (q.targetType === "ROULETTE") { state.bookSubTab = "today"; openTab("book"); }
     else if (q.targetType === "DROP") { spawnFieldDrops(state.player.lat, state.player.lng); closeDrawer(); toast("✨ 주변 필드 보물을 클릭해 수집하세요!"); }
@@ -6312,6 +6776,39 @@ document.addEventListener("click", e => {
     }
   } else if (act === "open-gacha") {
     openGachaBox(); openTab("quest");
+  } else if (act === "pedo-start") {
+    startPedometerSensors();
+  } else if (act === "pedo-stop") {
+    stopPedometerSensors();
+  } else if (act === "pedo-walk-sim") {
+    addPedometerSteps(150, 108, "sim");
+    burstCuteConfetti(8);
+    toast("👟 가벼운 카페 산책 +150보 적립!");
+    openTab("play", { replace: true, preserveScroll: true });
+  } else if (act === "pedo-claim") {
+    const m = PEDO_MILESTONES.find(x => x.id === actEl.dataset.mid);
+    if (m && state.pedometer.todaySteps >= m.steps && !state.pedometer.claimedMilestones.includes(m.id)) {
+      state.pedometer.claimedMilestones.push(m.id);
+      addFever(20);
+      reward(m.beans, m.xp, true);
+      burstCuteConfetti(16);
+      toast(`🏆 만보기 [${m.label}] 보상 +${m.beans}🫘 수령!`);
+      openTab("play", { replace: true, preserveScroll: true });
+    }
+  } else if (act === "pedo-goal") {
+    const g = Number(actEl.dataset.goal) || 5000;
+    state.pedometer.goalSteps = g;
+    saveState();
+    toast(`🎯 일일 만보기 목표가 ${g.toLocaleString()}보로 설정되었습니다!`);
+    openTab("play", { replace: true, preserveScroll: true });
+  } else if (act === "share-walk-card") {
+    generateAndShareWalkCardPng();
+  } else if (act === "share-walk-text") {
+    ensurePedometerToday();
+    const pd = state.pedometer;
+    const distKm = (pd.todayMeters / 1000).toFixed(2);
+    const kcal = Math.round(pd.todaySteps * 0.038);
+    shareMsg(`👟 [Cafe♡Metro 오늘의 산책 기록]\n걸음 수: ${pd.todaySteps.toLocaleString()}보 (목표 ${pd.goalSteps.toLocaleString()}보)\n🏅 걷기 칭호: ${getWalkingTitle()}\n📏 거리 ${distKm}km · 🔥 ${kcal}kcal · ${getPet().icon}${getPet().short}`, "산책 기록 텍스트 공유");
   } else if (act === "share-app") {
     shareMsg();
   } else if (act === "copy-url") {
