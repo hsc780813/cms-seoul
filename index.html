@@ -353,8 +353,8 @@
 
   /* Anime RPG Bottom Dock */
   .tab-bar {
-    position: absolute; left: 10px; right: 10px; bottom: calc(var(--safe-bottom) + 18px);
-    height: 58px; z-index: 40;
+    position: absolute; left: 10px; right: 10px; bottom: calc(var(--safe-bottom) + 2px);
+    height: 56px; z-index: 40;
     background: linear-gradient(180deg, rgba(255,253,247,0.97), rgba(248,242,229,0.95));
     backdrop-filter: blur(16px);
     border-radius: 22px;
@@ -1415,8 +1415,8 @@
 
   /* Crisp Bottom Dock & Credit */
   .tab-bar {
-    bottom: calc(var(--safe-bottom) + 18px);
-    height: 58px;
+    bottom: calc(var(--safe-bottom) + 2px);
+    height: 56px;
   }
   .t-btn { font-size: 10px; padding: 2px 1px; }
   .t-btn .ic { font-size: 17px; }
@@ -1961,7 +1961,7 @@
     position: absolute;
     left: 0 !important;
     right: 0 !important;
-    bottom: calc(var(--safe-bottom) + 18px) !important;
+    bottom: calc(var(--safe-bottom) + 2px) !important;
     width: 100% !important;
     height: 54px !important;
     border-radius: 0 !important;
@@ -2000,16 +2000,17 @@
     right: 0 !important;
     transform: none !important;
     width: 100% !important;
-    bottom: calc(var(--safe-bottom) + 2px) !important;
-    background: rgba(255, 252, 248, 0.96) !important;
+    bottom: var(--safe-bottom) !important;
+    background: transparent !important;
     backdrop-filter: none !important;
     border: none !important;
     border-radius: 0 !important;
-    padding: 2px 6px !important;
-    font-size: 8.8px !important;
-    font-weight: 800 !important;
-    color: #6B584E !important;
+    padding: 0 6px 1px !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    color: rgba(107, 88, 78, 0.65) !important;
     text-align: center !important;
+    z-index: 42 !important;
   }
 
 
@@ -2075,6 +2076,64 @@
     background: linear-gradient(135deg, #ECFDF5, #FFFBEB);
   }
 
+
+  /* ==============================================================
+     HARMONIOUS BALANCED SCREEN DISTRIBUTION (LOW MAP OCCLUSION)
+     ============================================================== */
+  .left-action-cluster {
+    position: absolute;
+    left: 10px;
+    bottom: calc(var(--safe-bottom) + 66px);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    pointer-events: auto;
+  }
+  .left-action-cluster > .f-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 11px;
+    justify-content: center;
+  }
+  .left-sub-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .left-sub-row .f-btn.sm {
+    height: 27px;
+    padding: 0 7.5px;
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .side-btns {
+    width: 84px !important;
+    gap: 5px !important;
+    right: 10px !important;
+    bottom: calc(var(--safe-bottom) + 66px) !important;
+  }
+  .side-btns .zoom-row {
+    padding: 2.5px;
+    gap: 3px;
+  }
+  .side-btns .z-btn {
+    height: 27px;
+    font-size: 15px;
+  }
+  .side-btns > .f-btn {
+    height: 30px !important;
+    padding: 0 6px !important;
+    font-size: 10.5px !important;
+    justify-content: center !important;
+  }
+  .side-btns .f-share {
+    height: 28px !important;
+    font-size: 10.5px !important;
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2134,22 +2193,22 @@
 
 
 
+  <div class="left-action-cluster" id="leftActionCluster">
+    <button class="f-btn f-gps" id="gpsBtn" title="내 위치로 이동">📡 내 위치</button>
+    <button class="f-btn f-chk" id="checkinBtn" title="주변 매장 체크인">📍 체크인</button>
+    <div class="left-sub-row">
+      <button class="f-btn sm f-box" id="mysteryBoxBtn" title="랜덤 보물상자">🎁상자</button>
+      <button class="f-btn sm f-bst" id="boostBtn" title="보상 2배 부스트">⚡2배</button>
+      <button class="f-btn sm f-auto" id="autoBtn" title="자동 순회 탐험">🧭순회</button>
+    </div>
+  </div>
+
   <div class="side-btns">
     <div class="zoom-row">
       <button class="z-btn" id="zoomInBtn" title="확대" aria-label="지도 확대">+</button>
       <button class="z-btn" id="zoomOutBtn" title="축소" aria-label="지도 축소">−</button>
     </div>
-    <button class="f-btn f-fit" id="zoomFitBtn" title="수도권 전체 지도 보기">🗺️ 전체보기</button>
-    <button class="f-btn f-gps" id="gpsBtn">📡 내 위치</button>
-    <button class="f-btn f-chk" id="checkinBtn">📍 체크인</button>
-    <div class="mini-act-row">
-      <button class="f-btn sm f-box" id="mysteryBoxBtn">🎁상자</button>
-      <button class="f-btn sm f-share" id="sideShareBtn">💌공유</button>
-    </div>
-    <div class="mini-act-row">
-      <button class="f-btn sm f-bst" id="boostBtn">⚡2배</button>
-      <button class="f-btn sm f-auto" id="autoBtn">🧭순회</button>
-    </div>
+    <button class="f-btn f-fit" id="zoomFitBtn" title="수도권 전체 지도 보기">🗺️ 전체</button>
   </div>
 
   <nav class="tab-bar" id="tabBar">
@@ -2497,7 +2556,7 @@ const ATELIER_ITEMS = [
 const ACHIEVEMENTS = [
   { id: "a1", icon: "📍", title: "설레는 첫 발걸음", desc: "매장 체크인 3곳 달성", reward: 150, check: s => s.visitedIds.size >= 3, prog: s => `${Math.min(3, s.visitedIds.size)}/3` },
   { id: "a2", icon: "🗺️", title: "수도권 핫플 탐험가", desc: "매장 체크인 10곳 달성", reward: 320, check: s => s.visitedIds.size >= 10, prog: s => `${Math.min(10, s.visitedIds.size)}/10` },
-  { id: "a3", icon: "🐉", title: "드래곤 슬레이어", desc: "보스 레이드 1회 격파", reward: 300, check: s => s.bossClears >= 1, prog: s => `${Math.min(1, s.bossClears)}/1` },
+  { id: "a3", icon: "🧁", title: "스위트 파티시에", desc: "디저트 보스 1회 클리어", reward: 300, check: s => s.bossClears >= 1, prog: s => `${Math.min(1, s.bossClears)}/1` },
   { id: "a4", icon: "🐾", title: "찰떡 단짝 친구", desc: "동행 펫 친밀도 Lv.3 달성", reward: 240, check: s => Math.max(...Object.values(s.petAffinity || {p1:1})) >= 3, prog: s => `Lv.${Math.max(...Object.values(s.petAffinity || {p1:1}))}/3` },
   { id: "a5", icon: "🎁", title: "반짝이는 보물 사냥꾼", desc: "필드 보물 3개 수집", reward: 220, check: s => s.fieldCollected >= 3, prog: s => `${Math.min(3, s.fieldCollected)}/3` },
   { id: "a6", icon: "🧠", title: "커피·미식 퀴즈 박사", desc: "퀴즈 정답 3회 달성", reward: 250, check: s => s.quizCorrect >= 3, prog: s => `${Math.min(3, s.quizCorrect)}/3` },
@@ -2507,9 +2566,9 @@ const ACHIEVEMENTS = [
 ];
 
 const BOSSES = [
-  { id: "b1", name: "🔥 다크 로스트 드래곤", emoji: "🐉", maxHp: 600, rewardBeans: 380, rewardXp: 320, relic: "🐉 SSR 드래곤 브레스 에스프레소잔" },
-  { id: "b2", name: "🍰 설탕폭풍 마카롱 골렘", emoji: "👾", maxHp: 900, rewardBeans: 520, rewardXp: 440, relic: "👑 SSR 로열 애프터눈티 티아라" },
-  { id: "b3", name: "❄️ 만년설 콜드브루 타이탄", emoji: "🧊", maxHp: 1300, rewardBeans: 750, rewardXp: 600, relic: "🌟 SSR 크리스탈 와인 디캔터" }
+  { id: "b1", name: "🍓 딸기크림 케이크 요정", emoji: "🧁", maxHp: 600, rewardBeans: 380, rewardXp: 320, relic: "🍓 SSR 베리벨벳 애프터눈티 세트" },
+  { id: "b2", name: "🎀 핑크마카롱 디저트 공주", emoji: " macarons".strip() and "🍨", maxHp: 900, rewardBeans: 520, rewardXp: 440, relic: "👑 SSR 로열 애프터눈티 티아라" },
+  { id: "b3", name: "✨ 별빛바닐라 슈크림 요정", emoji: "🧚‍♀️", maxHp: 1300, rewardBeans: 750, rewardXp: 600, relic: "🌟 SSR 크리스탈 샴페인 디캔터" }
 ];
 
 const state = {
@@ -2578,7 +2637,7 @@ const state = {
     { id: "q2", title: "🍽️ 살롱 고급레스토랑 1곳 체크인", targetBrand: "고급레스토랑", progress: 0, goal: 1, rewardBeans: 320, claimed: false },
     { id: "q3", title: "🥂 시그니처 브런치 명소 1곳 체크인", targetBrand: "브런치", progress: 0, goal: 1, rewardBeans: 260, claimed: false },
     { id: "q4", title: "🎡 살롱 운명 룰렛 1회 돌리기", targetType: "ROULETTE", progress: 0, goal: 1, rewardBeans: 200, claimed: false },
-    { id: "q5", title: "🐉 일일 보스 레이드 1회 격파", targetType: "BOSS", progress: 0, goal: 1, rewardBeans: 450, claimed: false },
+    { id: "q5", title: "🧁 디저트 보스 1회 클리어", targetType: "BOSS", progress: 0, goal: 1, rewardBeans: 450, claimed: false },
     { id: "q6", title: "☕ 핸드드립 S등급 추출하기", targetType: "BARISTA", progress: 0, goal: 1, rewardBeans: 280, claimed: false },
     { id: "q7", title: "✨ 필드 보물/황금원두 2개 수집하기", targetType: "DROP", progress: 0, goal: 2, rewardBeans: 240, claimed: false },
     { id: "q8", title: "👟 만보기 오늘 1,000보 걷기", targetType: "STEPS", progress: 0, goal: 1000, rewardBeans: 300, claimed: false }
@@ -3099,7 +3158,14 @@ function renderBrandStrip() {
   const chips = [
     `<button class="b-chip ${state.brandFilter === "전체" && state.focusedCafeId === null ? "active" : ""}" data-brand="전체">☕ 전체 <span class="b-cnt">${allCnt}</span></button>`
   ];
-  Object.entries(BRANDS).forEach(([bk, info]) => {
+  const orderedBrandKeys = Object.keys(BRANDS).sort((a, b) => {
+    const aSalon = (BRANDS[a]?.vip || a === "고급레스토랑" || a === "브런치" || a === "로컬감성") ? 1 : 0;
+    const bSalon = (BRANDS[b]?.vip || b === "고급레스토랑" || b === "브런치" || b === "로컬감성") ? 1 : 0;
+    return aSalon - bSalon;
+  });
+  orderedBrandKeys.forEach(bk => {
+    const info = BRANDS[bk];
+    if (!info) return;
     const cnt = CAFES.filter(c => c.b === bk).length;
     const active = state.brandFilter === bk && state.focusedCafeId === null;
     const vipCls = info.vip ? "vip-chip" : "";
@@ -5481,7 +5547,7 @@ function renderQuestConquestHtml() {
       </div>
       <div class="box-card" style="background:#FEF9C3;">
         <h4>💛 친구에게 Cafe♡Metro 공유</h4>
-        <p><b>${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()})</b> · 스탬프 <b>${state.visitedIds.size}곳</b> · 보스 <b>${state.bossClears}회 격파</b></p>
+        <p><b>${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()})</b> · 스탬프 <b>${state.visitedIds.size}곳</b> · 스위트보스 <b>${state.bossClears}회 클리어</b></p>
         <div style="display:flex;gap:8px;">
           <button class="act-btn kakao" style="flex:1;" data-do="share-app">💬 카카오톡 공유</button>
           <button class="act-btn light" style="flex:1;" data-do="copy-url">🔗 링크 복사</button>
@@ -5782,7 +5848,7 @@ function openGachaBox() {
   const roll = Math.min(0.99, Math.random() + luckBoost);
   let prize;
   if (roll > 0.82) {
-    const ssrItems = ["👑 SSR 황금 에스프레소 왕관", "🌟 SSR 지브리 별빛 텀블러", "🐉 SSR 아기드래곤 원두주머니"];
+    const ssrItems = ["👑 SSR 황금 에스프레소 왕관", "🌟 SSR 지브리 별빛 텀블러", "🍓 SSR 딸기크림 원두주머니"];
     const rel = ssrItems[Math.floor(Math.random() * ssrItems.length)];
     if (!state.relics.includes(rel)) state.relics.push(rel);
     prize = { beans: 300, xp: 240, msg: `🌈 [SSR 레전드!] ${rel} 획득! (+300🫘)` };
@@ -6056,7 +6122,7 @@ function renderShareCenterHtml() {
         <div style="flex:1;min-width:0;">
           <div style="font-size:11px;font-weight:900;color:#DB2777;">${bonusReady ? "🎁 오늘 첫 공유 시 +120🫘 & 피버 +35%!" : `✅ 오늘 공유 보너스 수령 · 누적 ${state.shareCount}회`}</div>
           <div style="font-size:15.5px;font-weight:900;margin:2px 0;">${ch.name} & ${pet.icon}${pet.short}(Lv.${pAff})</div>
-          <div style="font-size:11.5px;font-weight:800;color:#0F766E;">Lv.${state.lv} ${getRankTitle()} · 🏅 ${state.visitedIds.size}곳 · 🐉 ${state.bossClears}승</div>
+          <div style="font-size:11.5px;font-weight:800;color:#0F766E;">Lv.${state.lv} ${getRankTitle()} · 🏅 ${state.visitedIds.size}곳 · 🧁 ${state.bossClears}승</div>
           <div style="font-size:11px;color:var(--sub);margin-top:2px;">📍 현재 공유 위치: <b>${focusCf ? focusCf.n : `${state.player.station}역`}</b></div>
         </div>
       </div>
