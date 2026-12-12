@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#FFF6EC" />
-<title>커피서울 · 지브리·3D픽사 MMORPG 카페지도</title>
+<title>Cafe♡Metro · 지브리·3D픽사 MMORPG 카페지도</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1917,7 +1917,7 @@
     <button id="clearSpotFocusBtn">전체보기</button>
   </div>
 
-  <div class="toast-bar" id="toastBar">커피서울 · 지브리·3D픽사 MMORPG 월드에 오신 것을 환영합니다 ✨</div>
+  <div class="toast-bar" id="toastBar">Cafe♡Metro · 지브리·3D픽사 MMORPG 월드에 오신 것을 환영합니다 ✨</div>
 
 
 
@@ -1957,7 +1957,7 @@
           <span class="bk-ico">←</span>
         </button>
         <div class="drawer-head-mid">
-          <div class="drawer-ttl" id="drawerTtl">☕ 커피서울</div>
+          <div class="drawer-ttl" id="drawerTtl">☕ Cafe♡Metro</div>
           <div class="drawer-crumb" id="drawerCrumb"></div>
         </div>
         <button class="drawer-x" id="drawerX" title="지도로 돌아가기" aria-label="닫기">✕</button>
@@ -3671,7 +3671,7 @@ const FALLBACK_SVG_PHOTO = "data:image/svg+xml;charset=UTF-8," + encodeURICompon
   `<rect width="720" height="420" fill="url(#g)"/>` +
   `<circle cx="360" cy="180" r="82" fill="#FFFFFF" opacity="0.88"/>` +
   `<text x="360" y="200" text-anchor="middle" font-size="68">☕</text>` +
-  `<text x="360" y="305" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="24" fill="#6B4E3D">커피서울 · 네이버 플레이스</text></svg>`
+  `<text x="360" y="305" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="24" fill="#6B4E3D">Cafe♡Metro · 네이버 플레이스</text></svg>`
 );
 
 const CURATED_PHOTO_POOLS = {
@@ -4870,7 +4870,7 @@ function renderQuestConquestHtml() {
         <button class="act-btn amber" style="width:100%;" data-do="open-gacha">🎁 SSR 보물상자 뽑기</button>
       </div>
       <div class="box-card" style="background:#FEF9C3;">
-        <h4>💛 친구에게 커피서울 공유</h4>
+        <h4>💛 친구에게 Cafe♡Metro 공유</h4>
         <p><b>${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()})</b> · 스탬프 <b>${state.visitedIds.size}곳</b> · 보스 <b>${state.bossClears}회 격파</b></p>
         <div style="display:flex;gap:8px;">
           <button class="act-btn kakao" style="flex:1;" data-do="share-app">💬 카카오톡 공유</button>
@@ -5076,8 +5076,8 @@ function buildFavoriteShareText() {
     .map(c => ({ c, d: haversineMeters(state.player.lat, state.player.lng, c.lat, c.lng) }))
     .sort((a, b) => a.d - b.d).slice(0, 5).map(x => x.c);
   const header = favs.length
-    ? `💛 [커피서울 · 살롱 드 서울] 내가 찜한 추천 리스트 (${favs.length}곳)`
-    : `📍 [커피서울 · 살롱 드 서울] ${state.player.station}역 주변 추천 TOP 5`;
+    ? `💛 [Cafe♡Metro · 살롱 드 서울] 내가 찜한 추천 리스트 (${favs.length}곳)`
+    : `📍 [Cafe♡Metro · 살롱 드 서울] ${state.player.station}역 주변 추천 TOP 5`;
   const lines = list.map((c, i) => `${i + 1}. ${c.i} ${c.n} (${c.s}역 · ⭐${c.r} · ${c.m})`);
   return `${header}\n${lines.join("\n")}\n\n🗺️ 3D 카페지도 바로가기: ${getCurrentShareLink()}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
 }
@@ -5108,7 +5108,7 @@ async function generateAndShareCardPng() {
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "bold 26px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("☕ 커피서울 · 살롱 드 서울", W / 2, 93);
+    ctx.fillText("☕ Cafe♡Metro · 살롱 드 서울", W / 2, 93);
 
     // Hero portrait circle
     const ch = getChar();
@@ -5169,14 +5169,14 @@ async function generateAndShareCardPng() {
     if (blob && navigator.canShare) {
       const file = new File([blob], "coffee-seoul-card.png", { type: "image/png" });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: "커피서울 탐험 카드", text: "내 커피서울 캐릭터 카드예요 ☕✨", files: [file] }).catch(() => {});
+        await navigator.share({ title: "Cafe♡Metro 탐험 카드", text: "내 Cafe♡Metro 캐릭터 카드예요 ☕✨", files: [file] }).catch(() => {});
         awardDailyShareBonus("탐험 카드 이미지 공유");
         return;
       }
     }
     const a = document.createElement("a");
     a.href = cv.toDataURL("image/png");
-    a.download = `커피서울_탐험카드_Lv${state.lv}.png`;
+    a.download = `Cafe♡Metro_탐험카드_Lv${state.lv}.png`;
     a.click();
     awardDailyShareBonus("탐험 카드 PNG 저장");
   } catch (err) {
@@ -5192,8 +5192,8 @@ function renderShareCenterHtml() {
   const bonusReady = state.lastShareDate !== todayStr;
   const curLink = getCurrentShareLink();
   const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
-  const smsBody = encodeURIComponent(`☕ 커피서울 · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n${curLink}`);
-  const twText = encodeURIComponent(`☕ 커피서울 Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
+  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n${curLink}`);
+  const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
 
   return `
     <div class="share-preview-card">
@@ -5211,8 +5211,8 @@ function renderShareCenterHtml() {
     <div class="share-grid">
       <button class="share-tile kakao-t" data-do="share-app">
         <span class="s-ic">💬</span>
-        <span>카카오톡 초대</span>
-        <span class="s-sub">친구에게 바로 보내기</span>
+        <span>텍스트 · 카톡 공유</span>
+        <span class="s-sub">친구·채팅방·앱 선택</span>
       </button>
       <button class="share-tile pink-t" data-do="share-card-png">
         <span class="s-ic">🖼️</span>
@@ -5259,7 +5259,7 @@ function openShareCenter(opts) {
   currentCafeDrawerId = null;
   pushNavState({ type: "share" }, o);
   document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "quest"));
-  openDrawer("💌 커피서울 공유 센터 · 카드 · 딥링크", renderShareCenterHtml(), o.preserveScroll);
+  openDrawer("💌 Cafe♡Metro 공유 센터 · 카드 · 딥링크", renderShareCenterHtml(), o.preserveScroll);
 }
 
 function initMemoryGame() {
@@ -5296,16 +5296,35 @@ function applyDeepLinkOnBoot() {
 
 function shareMsg(txt, label) {
   const link = getCurrentShareLink();
-  const msg = txt || `☕ 커피서울 · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  const msg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  // 1. Prioritize native OS "텍스트 공유" sheet (Direct Share: 나와의 채팅, 친구, 카톡, 퀵셰어, 크롬 등)
+  if (navigator.share) {
+    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울", text: msg })
+      .then(() => awardDailyShareBonus(label || "텍스트 공유"))
+      .catch(err => {
+        if (err && err.name === "AbortError") return;
+        navigator.clipboard?.writeText(msg);
+        awardDailyShareBonus("메시지 복사");
+      });
+    return;
+  }
+  // 2. Generic AndroidBridge text share chooser (if provided by APK)
+  if (window.AndroidBridge && typeof window.AndroidBridge.shareText === "function") {
+    window.AndroidBridge.shareText(msg);
+    awardDailyShareBonus(label || "텍스트 공유");
+    return;
+  }
+  if (window.AndroidBridge && typeof window.AndroidBridge.share === "function") {
+    window.AndroidBridge.share(msg);
+    awardDailyShareBonus(label || "텍스트 공유");
+    return;
+  }
+  // 3. Fallback: copy to clipboard + AndroidBridge.shareKakao if available
+  navigator.clipboard?.writeText(msg);
   if (window.AndroidBridge && typeof window.AndroidBridge.shareKakao === "function") {
     window.AndroidBridge.shareKakao(msg);
-    awardDailyShareBonus(label || "카카오톡 공유");
-  } else if (navigator.share) {
-    navigator.share({ title: "커피서울 · 살롱 드 서울", text: msg, url: link })
-      .then(() => awardDailyShareBonus(label || "공유"))
-      .catch(() => { navigator.clipboard?.writeText(msg); awardDailyShareBonus("메시지 복사"); });
+    awardDailyShareBonus(label || "공유");
   } else {
-    navigator.clipboard?.writeText(msg);
     awardDailyShareBonus(label || "초대 메시지 복사");
   }
 }
@@ -5612,7 +5631,7 @@ document.addEventListener("click", e => {
   } else if (act === "share-course") {
     const cs = COURSES[Number(actEl.dataset.cidx)];
     if (cs) {
-      shareMsg(`🌿 [커피서울 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}`, "살롱 코스 공유");
+      shareMsg(`🌿 [Cafe♡Metro 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}`, "살롱 코스 공유");
     }
   } else if (act === "export-save") {
     saveState();
