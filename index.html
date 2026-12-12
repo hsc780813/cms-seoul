@@ -2012,6 +2012,19 @@
     text-align: center !important;
   }
 
+
+  /* ==============================================================
+     SMOOTH ZOOM & HIGH-DPI ANTI-PIXELATION POLISH
+     ============================================================== */
+  #map, #map canvas {
+    image-rendering: auto !important;
+    will-change: transform;
+  }
+  .focus-cafe-marker, .pet-map-marker, .hero-map-marker {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2098,7 +2111,7 @@
     <button class="t-btn" data-tab="share"><span class="ic">💌</span><span>공유</span></button>
   </nav>
 
-  <div class="credit">created by hsc780813@nec.go.kr · hsc780813@gmail.com · Nicolar_teslar369</div>
+  <div class="credit">hsc780813@gmail.com</div>
 
   <div class="drawer-bg" id="drawerBg">
     <div class="drawer-box" id="drawerBox">
@@ -2979,29 +2992,31 @@ function registerMapSprites() {
     [false, true].forEach(isVisited => {
       const id = (isVisited ? "pin_v_" : "pin_") + bname;
       if (map.hasImage(id)) return;
-      const sz = 76;
+      const sz = 160;
       const c = document.createElement("canvas");
       c.width = sz; c.height = sz;
       const g = c.getContext("2d");
+      g.save();
+      g.scale(2, 2);
 
-      const cx = sz / 2, cy = 32, r = 23.5;
+      const cx = 40, cy = 34, r = 24.5;
 
       // Soft ground shadow
-      g.fillStyle = "rgba(42, 28, 20, 0.24)";
-      g.beginPath(); g.ellipse(cx, sz - 6, 13, 4.5, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(42, 28, 20, 0.22)";
+      g.beginPath(); g.ellipse(cx, 73, 13.5, 4.5, 0, 0, Math.PI * 2); g.fill();
 
       // Pin bottom pointer triangle
       const outerStroke = isVisited ? "#10B981" : (info.ring || "#FFFFFF");
       g.fillStyle = outerStroke;
       g.beginPath();
-      g.moveTo(cx - 10, cy + 17);
-      g.lineTo(cx, sz - 7);
-      g.lineTo(cx + 10, cy + 17);
+      g.moveTo(cx - 10.5, cy + 17);
+      g.lineTo(cx, 72);
+      g.lineTo(cx + 10.5, cy + 17);
       g.closePath(); g.fill();
 
       // White / Ring outer halo
       g.fillStyle = outerStroke;
-      g.beginPath(); g.arc(cx, cy, r + 3.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(cx, cy, r + 3.6, 0, Math.PI * 2); g.fill();
 
       // Brand primary circular fill
       g.fillStyle = info.bg;
@@ -3026,18 +3041,19 @@ function registerMapSprites() {
       // Visited emerald-gold badge
       if (isVisited) {
         g.fillStyle = "#10B981";
-        g.beginPath(); g.arc(cx + 17, cy - 17, 9, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(cx + 17.5, cy - 17.5, 9.2, 0, Math.PI * 2); g.fill();
         g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.2; g.stroke();
         g.fillStyle = "#FFFFFF"; g.font = "900 11px sans-serif";
         g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillText("✓", cx + 17, cy - 16.5);
+        g.fillText("✓", cx + 17.5, cy - 17);
       }
 
-      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 2 });
+      g.restore();
+      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 4 });
     });
   });
 
-  // 2. Crisp Korean Subway Station Nameplate Pills
+  // 2. Ultra-Crisp Retina Korean Subway Station Nameplate Pills (2x canvas, pixelRatio: 4)
   const mCanvas = document.createElement("canvas");
   const mCtx = mCanvas.getContext("2d");
   STATIONS.forEach(st => {
@@ -3049,13 +3065,14 @@ function registerMapSprites() {
     const w = Math.max(76, tw + 38);
     const h = 40;
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    c.width = w * 2; c.height = h * 2;
     const g = c.getContext("2d");
+    g.save();
+    g.scale(2, 2);
 
-    // Pill background (universal path for all Android WebViews)
-    g.fillStyle = "rgba(255, 253, 248, 0.96)";
+    g.fillStyle = "rgba(255, 253, 248, 0.97)";
     g.strokeStyle = st.colors[0];
-    g.lineWidth = 3.5;
+    g.lineWidth = 3.2;
     const rx = 3, ry = 3, rw = w - 6, rh = h - 6, rr = rh / 2;
     g.beginPath();
     g.moveTo(rx + rr, ry);
@@ -3071,18 +3088,17 @@ function registerMapSprites() {
     g.fill();
     g.stroke();
 
-    // Line color badge dot
     g.fillStyle = st.colors[0];
     g.beginPath(); g.arc(17, h / 2, 6.5, 0, Math.PI * 2); g.fill();
 
-    // Station Korean Name
     g.font = "800 21px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     g.fillStyle = "#1C1917";
     g.textAlign = "left";
     g.textBaseline = "middle";
     g.fillText(label, 28, h / 2 + 1);
 
-    map.addImage(id, g.getImageData(0, 0, w, h), { pixelRatio: 2 });
+    g.restore();
+    map.addImage(id, g.getImageData(0, 0, w * 2, h * 2), { pixelRatio: 4 });
   });
 
   // 3. Field Treasure / Golden Bean Drop Sprite on 3D Map!
@@ -3347,7 +3363,7 @@ function initMap() {
         }
       },
       layers: [
-        { id: "kr-base", type: "raster", source: "kr-osm", paint: { "raster-opacity": 0.96 } }
+        { id: "kr-base", type: "raster", source: "kr-osm", paint: { "raster-opacity": 0.96, "raster-resampling": "linear", "raster-fade-duration": 180 } }
       ]
     }
   });
@@ -3430,24 +3446,27 @@ function initMap() {
       }
     });
 
-    // Base cafe dots visible across all zoom levels (so coffee shops around every station always appear!)
+    // Base cafe dots visible at far/mid zoom, smoothly fading out as crisp brand pins take over at zoom >= 12.2
     map.addLayer({
       id: "cafes-circle", type: "circle", source: "cafes-src",
+      maxzoom: 12.4,
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 4.5, 12.0, 7.5, 15.0, 10.5],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 4.2, 11.5, 6.2, 12.4, 7.2],
         "circle-color": ["get", "c"],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 11.6, 0.92, 12.4, 0.0],
         "circle-stroke-color": "#FFFFFF",
-        "circle-stroke-width": 2
+        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 11.6, 0.95, 12.4, 0.0],
+        "circle-stroke-width": 1.8
       }
     });
 
-    // Medium/Close-zoom Glossy 3D Brand Pin Sprites with Color Emojis!
+    // Medium/Close-zoom Retina Glossy 3D Brand Pin Sprites (capped at 1.0x so they never upscale into soft pixels!)
     map.addLayer({
       id: "cafes-pin", type: "symbol", source: "cafes-src",
       minzoom: 11.8,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.68, 14.0, 0.94, 16.5, 1.18],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.68, 14.0, 0.88, 16.5, 1.0],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
@@ -3573,17 +3592,20 @@ const particles = Array.from({ length: 42 }, () => ({
   r: 1.8 + Math.random() * 2.6, sp: 0.7 + Math.random() * 1.4, ph: Math.random() * 6.28
 }));
 
+let weatherDpr = Math.min(window.devicePixelRatio || 1, 2);
 function resizeWeather() {
-  wCanvas.width = window.innerWidth;
-  wCanvas.height = window.innerHeight;
+  weatherDpr = Math.min(window.devicePixelRatio || 1, 2);
+  wCanvas.width = Math.round(window.innerWidth * weatherDpr);
+  wCanvas.height = Math.round(window.innerHeight * weatherDpr);
+  wCtx.setTransform(weatherDpr, 0, 0, weatherDpr, 0, 0);
 }
 window.addEventListener("resize", resizeWeather);
 resizeWeather();
 
 function animateWeather(t) {
-  wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+  wCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   const sky = getSky();
-  const W = wCanvas.width, H = wCanvas.height;
+  const W = window.innerWidth, H = window.innerHeight;
   particles.forEach(p => {
     if (sky === "rain") {
       p.y += p.sp * 6.5; p.x -= 1.8;
@@ -5539,7 +5561,7 @@ async function generateAndShareCardPng() {
     ctx.fillStyle = "#6B4E3D"; ctx.font = "19px sans-serif";
     ctx.fillText("hsc780813.github.io/cms-seoul/download.html", W / 2, 875);
     ctx.fillStyle = "#9C8578"; ctx.font = "16px sans-serif";
-    ctx.fillText("created by hsc780813@nec.go.kr · Nicolar_teslar369", W / 2, 912);
+    ctx.fillText("hsc780813@gmail.com", W / 2, 912);
 
     const blob = await new Promise(res => cv.toBlob(res, "image/png"));
     if (blob && navigator.canShare) {
