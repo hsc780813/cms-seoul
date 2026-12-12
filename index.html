@@ -512,6 +512,22 @@
     0% { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
     100% { transform: translate(-50%, -56px) scale(1.1); opacity: 0; }
   }
+
+  .focus-cafe-marker {
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
+  }
+  .focus-cafe-label {
+    background: linear-gradient(135deg, #E11D48, #BE123C);
+    color: #FFF; font-size: 11.5px; font-weight: 900;
+    padding: 4px 10px; border-radius: 999px;
+    border: 2px solid #FFF;
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.45);
+    white-space: nowrap;
+    margin-bottom: 4px;
+    animation: heroBob 1.3s ease-in-out infinite;
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -902,6 +918,7 @@ function nearestStation(lat, lng) {
 let map = null;
 let heroMarker = null;
 let gpsMarker = null;
+let focusCafeMarker = null;
 
 function makeSquarePoly(lat, lng, halfMeters) {
   const dlat = halfMeters / 111320;
@@ -931,7 +948,12 @@ function buildStationGeoJSON() {
     type: "FeatureCollection",
     features: STATIONS.map(st => ({
       type: "Feature",
-      properties: { name: st.name, color: st.colors[0], isTransfer: st.colors.length > 1 ? 1 : 0 },
+      properties: {
+        name: st.name,
+        color: st.colors[0],
+        iconId: "st_" + st.name,
+        isTransfer: st.colors.length > 1 ? 1 : 0
+      },
       geometry: { type: "Point", coordinates: [st.lng, st.lat] }
     }))
   };
@@ -945,9 +967,9 @@ function buildStation3DGeoJSON() {
       properties: {
         name: st.name,
         color: st.colors[0],
-        height: st.colors.length > 1 ? 62 : 36
+        height: st.colors.length > 1 ? 58 : 34
       },
-      geometry: { type: "Polygon", coordinates: makeSquarePoly(st.lat, st.lng, st.colors.length > 1 ? 42 : 28) }
+      geometry: { type: "Polygon", coordinates: makeSquarePoly(st.lat, st.lng, st.colors.length > 1 ? 38 : 26) }
     }))
   };
 }
@@ -960,11 +982,13 @@ function buildCafeGeoJSON() {
   for (const cf of visible) {
     const visited = state.visitedIds.has(cf.id) ? 1 : 0;
     const focused = state.focusedCafeId === cf.id ? 1 : 0;
+    const pinKey = (visited ? "pin_v_" : "pin_") + (BRANDS[cf.b] ? cf.b : "로컬감성");
     points.push({
       type: "Feature",
       properties: {
         id: cf.id, n: cf.n, b: cf.b, i: cf.i,
         c: visited ? "#059669" : cf.c,
+        pin: pinKey,
         st: cf.st, visited, focused
       },
       geometry: { type: "Point", coordinates: [cf.lng, cf.lat] }
@@ -988,11 +1012,134 @@ function buildCafeGeoJSON() {
   };
 }
 
+// Register crisp 2x Canvas Brand Pin Sprites & Korean Station Labels directly into MapLibre WebGL!
+function registerMapSprites() {
+  // 1. Glossy 3D Brand Pin Sprites (normal + visited emerald)
+  Object.entries(BRANDS).forEach(([bname, info]) => {
+    [false, true].forEach(isVisited => {
+      const id = (isVisited ? "pin_v_" : "pin_") + bname;
+      if (map.hasImage(id)) return;
+      const sz = 68;
+      const c = document.createElement("canvas");
+      c.width = sz; c.height = sz;
+      const g = c.getContext("2d");
+
+      // Soft ground shadow
+      g.fillStyle = "rgba(28, 25, 23, 0.28)";
+      g.beginPath(); g.ellipse(sz / 2, sz - 7, 14, 5, 0, 0, Math.PI * 2); g.fill();
+
+      // Main 3D glossy badge orb
+      const cx = sz / 2, cy = sz / 2 - 3, r = 23;
+      const col = isVisited ? "#059669" : info.bg;
+      g.fillStyle = col;
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+
+      // Top specular highlight
+      const hi = g.createRadialGradient(cx - 7, cy - 8, 2, cx, cy, r);
+      hi.addColorStop(0, "rgba(255,255,255,0.48)");
+      hi.addColorStop(0.55, "rgba(255,255,255,0.06)");
+      hi.addColorStop(1, "rgba(0,0,0,0.18)");
+      g.fillStyle = hi;
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+
+      // Crisp white border
+      g.lineWidth = 4;
+      g.strokeStyle = "#FFFFFF";
+      g.beginPath(); g.arc(cx, cy, r - 1, 0, Math.PI * 2); g.stroke();
+
+      // Brand emoji icon
+      g.font = "26px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillStyle = "#FFFFFF";
+      g.fillText(info.icon, cx, cy + 1);
+
+      // Visited checkmark dot
+      if (isVisited) {
+        g.fillStyle = "#FACC15";
+        g.beginPath(); g.arc(cx + 16, cy - 16, 8, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#FFF"; g.lineWidth = 2; g.stroke();
+        g.fillStyle = "#1C1917"; g.font = "900 10px sans-serif";
+        g.fillText("✓", cx + 16, cy - 15.5);
+      }
+
+      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 2 });
+    });
+  });
+
+  // 2. Crisp Korean Subway Station Nameplate Pills
+  const mCanvas = document.createElement("canvas");
+  const mCtx = mCanvas.getContext("2d");
+  STATIONS.forEach(st => {
+    const id = "st_" + st.name;
+    if (map.hasImage(id)) return;
+    const label = st.name;
+    mCtx.font = "800 22px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    const tw = Math.ceil(mCtx.measureText(label).width);
+    const w = Math.max(76, tw + 38);
+    const h = 40;
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const g = c.getContext("2d");
+
+    // Pill background (universal path for all Android WebViews)
+    g.fillStyle = "rgba(255, 253, 248, 0.96)";
+    g.strokeStyle = st.colors[0];
+    g.lineWidth = 3.5;
+    const rx = 3, ry = 3, rw = w - 6, rh = h - 6, rr = rh / 2;
+    g.beginPath();
+    g.moveTo(rx + rr, ry);
+    g.lineTo(rx + rw - rr, ry);
+    g.arcTo(rx + rw, ry, rx + rw, ry + rr, rr);
+    g.lineTo(rx + rw, ry + rh - rr);
+    g.arcTo(rx + rw, ry + rh, rx + rw - rr, ry + rh, rr);
+    g.lineTo(rx + rr, ry + rh);
+    g.arcTo(rx, ry + rh, rx, ry + rh - rr, rr);
+    g.lineTo(rx, ry + rr);
+    g.arcTo(rx, ry, rx + rr, ry, rr);
+    g.closePath();
+    g.fill();
+    g.stroke();
+
+    // Line color badge dot
+    g.fillStyle = st.colors[0];
+    g.beginPath(); g.arc(17, h / 2, 6.5, 0, Math.PI * 2); g.fill();
+
+    // Station Korean Name
+    g.font = "800 21px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    g.fillStyle = "#1C1917";
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    g.fillText(label, 28, h / 2 + 1);
+
+    map.addImage(id, g.getImageData(0, 0, w, h), { pixelRatio: 2 });
+  });
+}
+
+function syncFocusCafeMarker() {
+  if (focusCafeMarker) {
+    focusCafeMarker.remove();
+    focusCafeMarker = null;
+  }
+  if (state.focusedCafeId !== null && map) {
+    const cf = CAFES.find(c => c.id === state.focusedCafeId);
+    if (cf) {
+      const el = document.createElement("div");
+      el.className = "focus-cafe-marker";
+      el.innerHTML = `<div class="focus-cafe-label">${cf.i} ${cf.n}</div>`;
+      focusCafeMarker = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -24] })
+        .setLngLat([cf.lng, cf.lat])
+        .addTo(map);
+    }
+  }
+}
+
 function refreshCafeLayers() {
   if (!map || !map.getSource("cafes-src")) return;
   const data = buildCafeGeoJSON();
   map.getSource("cafes-src").setData(data.points);
   map.getSource("stems-src").setData(data.stems);
+  syncFocusCafeMarker();
 }
 
 // Create genuine AAA 3D Pixar / Ghibli Hero DOM Marker on the real 3D map
@@ -1113,16 +1260,15 @@ function initMap() {
   map = new maplibregl.Map({
     container: "map",
     center: [state.player.lng, state.player.lat],
-    zoom: 13.8,
-    pitch: 56,
-    bearing: -12,
+    zoom: 14.5,
+    pitch: 52,
+    bearing: -10,
     maxPitch: 68,
     minZoom: 9.2,
     maxZoom: 18.5,
     antialias: true,
     style: {
       version: 8,
-      glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
       sources: {
         "kr-osm": {
           type: "raster",
@@ -1138,17 +1284,19 @@ function initMap() {
   });
 
   map.on("load", () => {
+    registerMapSprites();
+
     // 1. Real-coordinate Seoul Metropolitan Subway Lines
     map.addSource("lines-src", { type: "geojson", data: buildLineGeoJSON() });
     map.addLayer({
       id: "lines-casing", type: "line", source: "lines-src",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 15, 9], "line-opacity": 0.9 }
+      paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 15, 9], "line-opacity": 0.92 }
     });
     map.addLayer({
       id: "lines-main", type: "line", source: "lines-src",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 15, 5.5], "line-opacity": 0.92 }
+      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 15, 5.5], "line-opacity": 0.94 }
     });
 
     // 2. True 3D Extruded Station Towers (visible in 3D view!)
@@ -1159,73 +1307,95 @@ function initMap() {
         "fill-extrusion-color": ["get", "color"],
         "fill-extrusion-height": ["get", "height"],
         "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.55
+        "fill-extrusion-opacity": 0.48
       }
     });
 
-    // 3. Station Nodes
+    // 3. Station Nodes & Crisp Korean Station Labels
     map.addSource("stations-src", { type: "geojson", data: buildStationGeoJSON() });
     map.addLayer({
       id: "stations-circle", type: "circle", source: "stations-src",
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3.5, 14, 7.5, 17, 10],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 4.5, 14, 8.5, 17, 11],
         "circle-color": "#FFFFFF",
         "circle-stroke-color": ["get", "color"],
-        "circle-stroke-width": 2.5
-      }
-    });
-
-    // 4. In-Station Cafe Stem Lines (ONLY for in-station cafes `st === 1`; nearby street cafes have NO stick line!)
-    const initCafeData = buildCafeGeoJSON();
-    map.addSource("stems-src", { type: "geojson", data: initCafeData.stems });
-    map.addLayer({
-      id: "cafe-stems", type: "line", source: "stems-src",
-      minzoom: 11.5,
-      paint: {
-        "line-color": ["get", "color"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 11.5, 1.4, 15, 2.6],
-        "line-opacity": 0.85
-      }
-    });
-
-    // 5. Cafes Layer (brand colored pins + glowing halo for single-spot focused cafe!)
-    map.addSource("cafes-src", { type: "geojson", data: initCafeData.points });
-    map.addLayer({
-      id: "cafes-focus-halo", type: "circle", source: "cafes-src",
-      filter: ["==", ["get", "focused"], 1],
-      paint: {
-        "circle-radius": 24,
-        "circle-color": "rgba(225, 29, 72, 0.25)",
-        "circle-stroke-color": "#E11D48",
         "circle-stroke-width": 3
       }
     });
     map.addLayer({
-      id: "cafes-circle", type: "circle", source: "cafes-src",
-      paint: {
-        "circle-radius": [
-          "case",
-          ["==", ["get", "focused"], 1], 14,
-          ["interpolate", ["linear"], ["zoom"], 9.5, 3.5, 13, 8.5, 16, 13.5]
-        ],
-        "circle-color": ["get", "c"],
-        "circle-stroke-color": "#FFFFFF",
-        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9.5, 1, 14, 2.2]
-      }
-    });
-    map.addLayer({
-      id: "cafes-emoji", type: "symbol", source: "cafes-src",
-      minzoom: 12.6,
+      id: "stations-label", type: "symbol", source: "stations-src",
       layout: {
-        "text-field": ["get", "i"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 12.6, 10, 15.5, 14],
-        "text-allow-overlap": true,
-        "text-ignore-placement": true
+        "icon-image": ["get", "iconId"],
+        "icon-anchor": "bottom",
+        "icon-offset": [0, -10],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.72, 13, 0.92, 16, 1.05],
+        "icon-allow-overlap": false
       }
     });
 
-    // Click cafe pin -> open anime RPG cafe detail card!
-    map.on("click", "cafes-circle", e => {
+    // 4. In-Station Cafe Stem Lines (ONLY for cafes inside subway station `st === 1`!)
+    const initCafeData = buildCafeGeoJSON();
+    map.addSource("stems-src", { type: "geojson", data: initCafeData.stems });
+    map.addLayer({
+      id: "cafe-stems", type: "line", source: "stems-src",
+      minzoom: 11.2,
+      paint: {
+        "line-color": ["get", "color"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 11.2, 1.8, 15, 3.0],
+        "line-opacity": 0.92
+      }
+    });
+
+    // 5. Cafes Layer: 100% Spec-Valid Zoom Expressions + Glossy 3D Brand Pin Icons!
+    map.addSource("cafes-src", { type: "geojson", data: initCafeData.points });
+
+    map.addLayer({
+      id: "cafes-focus-halo", type: "circle", source: "cafes-src",
+      filter: ["==", ["get", "focused"], 1],
+      paint: {
+        "circle-radius": 28,
+        "circle-color": "rgba(225, 29, 72, 0.28)",
+        "circle-stroke-color": "#E11D48",
+        "circle-stroke-width": 3.5
+      }
+    });
+
+    // Base cafe dots visible across all zoom levels (so coffee shops around every station always appear!)
+    map.addLayer({
+      id: "cafes-circle", type: "circle", source: "cafes-src",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 4.5, 12.0, 7.5, 15.0, 10.5],
+        "circle-color": ["get", "c"],
+        "circle-stroke-color": "#FFFFFF",
+        "circle-stroke-width": 2
+      }
+    });
+
+    // Medium/Close-zoom Glossy 3D Brand Pin Sprites with Color Emojis!
+    map.addLayer({
+      id: "cafes-pin", type: "symbol", source: "cafes-src",
+      minzoom: 11.8,
+      layout: {
+        "icon-image": ["get", "pin"],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.68, 14.0, 0.94, 16.5, 1.18],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      }
+    });
+
+    // Enlarged pin layer for single-cafe Focus Mode
+    map.addLayer({
+      id: "cafes-focus-pin", type: "symbol", source: "cafes-src",
+      filter: ["==", ["get", "focused"], 1],
+      layout: {
+        "icon-image": ["get", "pin"],
+        "icon-size": 1.35,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      }
+    });
+
+    const handleCafeClick = e => {
       const f = e.features && e.features[0];
       if (!f) return;
       const cf = CAFES.find(c => c.id === Number(f.properties.id));
@@ -1233,10 +1403,12 @@ function initMap() {
         movePlayerTo(cf.lat, cf.lng);
         openCafeDrawer(cf);
       }
-    });
+    };
+    map.on("click", "cafes-pin", handleCafeClick);
+    map.on("click", "cafes-circle", handleCafeClick);
+    map.on("click", "cafes-focus-pin", handleCafeClick);
 
-    // Click station -> open station cafe list!
-    map.on("click", "stations-circle", e => {
+    const handleStationClick = e => {
       const f = e.features && e.features[0];
       if (!f) return;
       const st = STATIONS.find(s => s.name === f.properties.name);
@@ -1244,11 +1416,13 @@ function initMap() {
         movePlayerTo(st.lat, st.lng);
         openStationDrawer(st.name);
       }
-    });
+    };
+    map.on("click", "stations-circle", handleStationClick);
+    map.on("click", "stations-label", handleStationClick);
 
     // Click anywhere else on map -> hero walks to that exact real-world spot!
     map.on("click", e => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ["cafes-circle", "stations-circle"] });
+      const hits = map.queryRenderedFeatures(e.point, { layers: ["cafes-focus-pin", "cafes-pin", "cafes-circle", "stations-circle", "stations-label"] });
       if (hits.length > 0) return;
       movePlayerTo(e.lngLat.lat, e.lngLat.lng);
     });
@@ -1258,8 +1432,8 @@ function initMap() {
       .setLngLat([state.player.lng, state.player.lat])
       .addTo(map);
     syncHeroMarkerVisual();
+    syncFocusCafeMarker();
 
-    // Update 2D/3D pill button if user tilts with two fingers!
     map.on("pitchend", () => {
       state.is3D = map.getPitch() > 20;
       syncTiltBtn();
