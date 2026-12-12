@@ -1955,40 +1955,50 @@
 
 
   /* ==============================================================
-     "심장을 바쳐라" STYLE FULL-WIDTH 6-SLOT BOTTOM BAR + FOOTER
+     RE-LAID-OUT 6-SLOT BOTTOM DOCK + DEDICATED FOOTER STRIP (ZERO OVERLAP)
      ============================================================== */
   .tab-bar {
     position: absolute;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: calc(var(--safe-bottom) + 2px) !important;
-    width: 100% !important;
-    height: 54px !important;
-    border-radius: 0 !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(var(--safe-bottom) + 17px) !important;
+    width: auto !important;
+    height: 52px !important;
+    border-radius: 22px !important;
+    display: grid !important;
     grid-template-columns: repeat(6, 1fr) !important;
-    padding: 3px 2px !important;
-    background: rgba(255, 253, 250, 0.98) !important;
-    border: none !important;
-    border-top: 1.5px solid #F2DFD2 !important;
-    box-shadow: 0 -4px 14px rgba(130, 88, 64, 0.08) !important;
+    align-items: center !important;
+    padding: 3px 4px !important;
+    gap: 2px !important;
+    background: linear-gradient(180deg, rgba(255,254,252,0.98), rgba(255,244,234,0.96)) !important;
+    border: 2px solid #F6D5BE !important;
+    box-shadow: 0 8px 22px rgba(130, 88, 64, 0.16), 0 3px 0 rgba(242, 198, 170, 0.72), inset 0 1.5px 0 #FFF !important;
+    z-index: 40 !important;
   }
   .t-btn {
-    border-radius: 10px !important;
-    gap: 1.5px !important;
+    height: 100% !important;
+    border-radius: 17px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
     font-size: 9.5px !important;
-    font-weight: 800 !important;
-    color: #7A685E !important;
+    line-height: 1.1 !important;
+    font-weight: 900 !important;
+    color: #7A6254 !important;
+    padding: 2px 1px !important;
     transform: none !important;
   }
   .t-btn .ic {
     font-size: 16px !important;
-    line-height: 1.05 !important;
+    line-height: 1 !important;
     animation: none !important;
   }
   .t-btn.active {
-    background: rgba(255, 130, 166, 0.14) !important;
-    color: #E11D48 !important;
-    box-shadow: none !important;
+    background: linear-gradient(135deg, #FF82A6, #FF5E8A) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(255, 94, 138, 0.34), 0 2px 0 #D43E69 !important;
     transform: none !important;
   }
   .t-btn.active .ic {
@@ -1996,19 +2006,23 @@
     animation: none !important;
   }
   .credit {
+    position: absolute;
     left: 0 !important;
     right: 0 !important;
     transform: none !important;
     width: 100% !important;
-    bottom: var(--safe-bottom) !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
+    height: 14px !important;
+    line-height: 14px !important;
+    bottom: calc(var(--safe-bottom) + 1px) !important;
+    background: rgba(255, 251, 246, 0.86) !important;
+    backdrop-filter: blur(6px) !important;
     border: none !important;
+    border-top: 1px solid rgba(242, 212, 190, 0.65) !important;
     border-radius: 0 !important;
-    padding: 0 6px 1px !important;
-    font-size: 8px !important;
-    font-weight: 700 !important;
-    color: rgba(107, 88, 78, 0.65) !important;
+    padding: 0 8px !important;
+    font-size: 8.2px !important;
+    font-weight: 800 !important;
+    color: rgba(107, 84, 70, 0.78) !important;
     text-align: center !important;
     z-index: 42 !important;
   }
@@ -2083,7 +2097,7 @@
   .left-action-cluster {
     position: absolute;
     left: 10px;
-    bottom: calc(var(--safe-bottom) + 66px);
+    bottom: calc(var(--safe-bottom) + 78px);
     z-index: 25;
     display: flex;
     flex-direction: column;
@@ -3686,6 +3700,8 @@ function locateRealGps(openDrawerAfter) {
 }
 
 function initMap() {
+  if (typeof maplibregl === "undefined") return;
+  try {
   map = new maplibregl.Map({
     container: "map",
     center: [state.player.lng, state.player.lat],
@@ -3920,6 +3936,8 @@ function initMap() {
       syncTiltBtn();
     });
   });
+
+  } catch (err) { console.warn(err); }
 }
 
 function syncTiltBtn() {
@@ -6938,7 +6956,6 @@ document.getElementById("clearSpotFocusBtn").addEventListener("click", () => {
 });
 document.getElementById("profileOpen").addEventListener("click", () => openTab("char"));
 document.getElementById("topShareBtn").addEventListener("click", () => shareMsg(null, "앱 설치 링크 공유"));
-document.getElementById("sideShareBtn").addEventListener("click", () => shareMsg(null, "앱 설치 링크 공유"));
 document.getElementById("tiltToggleBtn").addEventListener("click", () => {
   state.is3D = !state.is3D; syncTiltBtn();
   if (map) {
