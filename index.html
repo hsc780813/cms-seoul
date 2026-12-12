@@ -3075,15 +3075,15 @@ function movePlayerTo(lat, lng, flyZoom, besideCafe) {
   const ns = nearestStation(lat, lng);
   state.player.station = ns.station.name;
   if (heroMarker) {
-    heroMarker.setOffset(besideCafe ? [-30, 8] : [0, 0]);
+    heroMarker.setOffset(besideCafe ? [-44, 6] : [-42, 4]);
     heroMarker.setLngLat([lng, lat]);
   }
-  // Companion pet trails slightly behind the hero on the map!
+  // Companion pet trails slightly behind the hero on the left side so station labels stay unobstructed!
   if (petMarker) {
     clearTimeout(petFollowTimer);
     petFollowTimer = setTimeout(() => {
       if (!petMarker) return;
-      petMarker.setOffset(besideCafe ? [-66, 12] : [36, 8]);
+      petMarker.setOffset(besideCafe ? [-80, 14] : [-78, 12]);
       petMarker.setLngLat([lng, lat]);
       if (Math.random() < 0.35) showPetBubble();
     }, 180);
@@ -3241,9 +3241,10 @@ function initMap() {
       layout: {
         "icon-image": ["get", "iconId"],
         "icon-anchor": "bottom",
-        "icon-offset": [0, -10],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.72, 13, 0.92, 16, 1.05],
-        "icon-allow-overlap": false
+        "icon-offset": [0, -14],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.76, 13, 0.96, 16, 1.08],
+        "icon-allow-overlap": ["step", ["zoom"], false, 13.5, true],
+        "icon-ignore-placement": ["step", ["zoom"], false, 13.5, true]
       }
     });
 
@@ -3380,11 +3381,11 @@ function initMap() {
       movePlayerTo(e.lngLat.lat, e.lngLat.lng, undefined, false);
     });
 
-    // Add AAA 3D Pixar / Ghibli Hero Marker & Companion Pet Marker on the real 3D map!
-    heroMarker = new maplibregl.Marker({ element: createHeroMarkerEl(), anchor: "bottom" })
+    // Add AAA 3D Pixar / Ghibli Hero Marker & Companion Pet Marker offset to the left so station names/rings stay 100% visible!
+    heroMarker = new maplibregl.Marker({ element: createHeroMarkerEl(), anchor: "bottom", offset: [-42, 4] })
       .setLngLat([state.player.lng, state.player.lat])
       .addTo(map);
-    petMarker = new maplibregl.Marker({ element: createPetMarkerEl(), anchor: "bottom", offset: [36, 8] })
+    petMarker = new maplibregl.Marker({ element: createPetMarkerEl(), anchor: "bottom", offset: [-78, 12] })
       .setLngLat([state.player.lng, state.player.lat])
       .addTo(map);
 
