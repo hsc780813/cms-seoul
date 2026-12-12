@@ -215,12 +215,12 @@
   .hud-hidden .restore-hud { display: block; }
 
   /* 3D Map Hero Marker (Genuine AAA Studio Pixar/Ghibli Artwork!) */
+  .maplibregl-marker { pointer-events: none !important; }
+  .hero-map-marker, .hero-map-marker * { pointer-events: none !important; }
   .hero-map-marker {
     position: relative;
     width: 74px; height: 86px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    cursor: pointer;
-    pointer-events: auto;
   }
   .hero-nameplate {
     background: linear-gradient(135deg, rgba(28,25,23,0.92), rgba(68,64,60,0.92));
@@ -266,6 +266,7 @@
     background: #2563EB; border: 3px solid #FFF;
     box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.25);
     animation: gpsPulse 1.8s ease-out infinite;
+    pointer-events: none !important;
   }
   @keyframes gpsPulse {
     0% { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.55); }
@@ -1151,10 +1152,6 @@ function createHeroMarkerEl() {
     <div class="hero-sprite-wrap" id="mapHeroWrap"><img id="mapHeroImg" alt="영웅" /></div>
     <div class="hero-aura"></div>
   `;
-  el.addEventListener("click", ev => {
-    ev.stopPropagation();
-    openTab("char");
-  });
   return el;
 }
 
@@ -1168,12 +1165,15 @@ function syncHeroMarkerVisual() {
   if (wr) wr.classList.toggle("boosted", Date.now() < state.boostUntil);
 }
 
-function movePlayerTo(lat, lng, flyZoom) {
+function movePlayerTo(lat, lng, flyZoom, besideCafe) {
   state.player.lat = lat;
   state.player.lng = lng;
   const ns = nearestStation(lat, lng);
   state.player.station = ns.station.name;
-  if (heroMarker) heroMarker.setLngLat([lng, lat]);
+  if (heroMarker) {
+    heroMarker.setOffset(besideCafe ? [-30, 8] : [0, 0]);
+    heroMarker.setLngLat([lng, lat]);
+  }
   if (map && typeof flyZoom === "number") {
     map.easeTo({ center: [lng, lat], zoom: flyZoom, duration: 700 });
   } else if (map) {
@@ -1395,36 +1395,39 @@ function initMap() {
       }
     });
 
-    const handleCafeClick = e => {
-      const f = e.features && e.features[0];
-      if (!f) return;
-      const cf = CAFES.find(c => c.id === Number(f.properties.id));
-      if (cf) {
-        movePlayerTo(cf.lat, cf.lng);
-        openCafeDrawer(cf);
-      }
-    };
-    map.on("click", "cafes-pin", handleCafeClick);
-    map.on("click", "cafes-circle", handleCafeClick);
-    map.on("click", "cafes-focus-pin", handleCafeClick);
-
-    const handleStationClick = e => {
-      const f = e.features && e.features[0];
-      if (!f) return;
-      const st = STATIONS.find(s => s.name === f.properties.name);
-      if (st) {
-        movePlayerTo(st.lat, st.lng);
-        openStationDrawer(st.name);
-      }
-    };
-    map.on("click", "stations-circle", handleStationClick);
-    map.on("click", "stations-label", handleStationClick);
-
-    // Click anywhere else on map -> hero walks to that exact real-world spot!
+    // Unified mobile-friendly click handler: cafes always take priority, generous 16px touch box, never blocked by hero!
     map.on("click", e => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ["cafes-focus-pin", "cafes-pin", "cafes-circle", "stations-circle", "stations-label"] });
-      if (hits.length > 0) return;
-      movePlayerTo(e.lngLat.lat, e.lngLat.lng);
+      const pad = 16;
+      const bbox = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+
+      const cafeHits = map.queryRenderedFeatures(bbox, { layers: ["cafes-focus-pin", "cafes-pin", "cafes-circle"] });
+      if (cafeHits.length > 0) {
+        let bestCafe = null, bestDist = Infinity;
+        for (const f of cafeHits) {
+          const cf = CAFES.find(c => c.id === Number(f.properties.id));
+          if (!cf) continue;
+          const pt = map.project([cf.lng, cf.lat]);
+          const dist = Math.hypot(pt.x - e.point.x, pt.y - e.point.y);
+          if (dist < bestDist) { bestDist = dist; bestCafe = cf; }
+        }
+        if (bestCafe) {
+          movePlayerTo(bestCafe.lat, bestCafe.lng, undefined, true);
+          openCafeDrawer(bestCafe);
+          return;
+        }
+      }
+
+      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-circle", "stations-label"] });
+      if (stHits.length > 0) {
+        const st = STATIONS.find(s => s.name === stHits[0].properties.name);
+        if (st) {
+          movePlayerTo(st.lat, st.lng, undefined, false);
+          openStationDrawer(st.name);
+          return;
+        }
+      }
+
+      movePlayerTo(e.lngLat.lat, e.lngLat.lng, undefined, false);
     });
 
     // Add AAA 3D Pixar / Ghibli Hero Marker at player's real location!
@@ -1875,7 +1878,7 @@ function doCheckin(specificId) {
     }
   }
   if (!target) return;
-  movePlayerTo(target.lat, target.lng);
+  movePlayerTo(target.lat, target.lng, undefined, true);
   const first = !state.visitedIds.has(target.id);
   state.visitedIds.add(target.id);
   state.combo = Math.min(9, state.combo + 1);
@@ -1946,7 +1949,7 @@ document.addEventListener("click", e => {
       if (s) { movePlayerTo(s.lat, s.lng, 15.0); openStationDrawer(s.name); }
     } else {
       const c = CAFES.find(x => x.id === Number(hit.dataset.v));
-      if (c) { movePlayerTo(c.lat, c.lng, 16.0); openCafeDrawer(c); }
+      if (c) { movePlayerTo(c.lat, c.lng, 16.0, true); openCafeDrawer(c); }
     }
     return;
   }
@@ -1966,7 +1969,7 @@ document.addEventListener("click", e => {
       } else {
         state.focusedCafeId = cid;
         syncSpotPill(); renderBrandStrip(); refreshCafeLayers();
-        movePlayerTo(cf.lat, cf.lng, 16.2);
+        movePlayerTo(cf.lat, cf.lng, 16.2, true);
         closeDrawer();
         toast(`🎯 [${cf.n}] 한 곳만 지도에 표시합니다`);
       }
@@ -1995,7 +1998,7 @@ document.addEventListener("click", e => {
     saveState(); const cf = CAFES.find(c => c.id === cid); if (cf) openCafeDrawer(cf);
   } else if (act === "ins-one") {
     const cf = CAFES.find(c => c.id === Number(actEl.dataset.cid));
-    if (cf) { movePlayerTo(cf.lat, cf.lng, 16.0); openCafeDrawer(cf); }
+    if (cf) { movePlayerTo(cf.lat, cf.lng, 16.0, true); openCafeDrawer(cf); }
   } else if (act === "st-list") {
     openStationDrawer(actEl.dataset.st);
   } else if (act === "zoom-st") {
@@ -2101,7 +2104,7 @@ document.getElementById("autoBtn").addEventListener("click", e => {
       const pool = CAFES.filter(matchesFilter);
       if (!pool.length) return;
       const pick = pool[Math.floor(Math.random() * pool.length)];
-      movePlayerTo(pick.lat, pick.lng, 15.2);
+      movePlayerTo(pick.lat, pick.lng, 15.2, true);
       if (!state.visitedIds.has(pick.id)) {
         state.visitedIds.add(pick.id);
         refreshCafeLayers();
