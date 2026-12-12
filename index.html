@@ -5168,9 +5168,9 @@ async function generateAndShareCardPng() {
 
     const blob = await new Promise(res => cv.toBlob(res, "image/png"));
     if (blob && navigator.canShare) {
-      const file = new File([blob], "coffee-seoul-card.png", { type: "image/png" });
+      const file = new File([blob], "CafeMetro-card.png", { type: "image/png" });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: "Cafe♡Metro 탐험 카드", text: "내 Cafe♡Metro 캐릭터 카드예요 ☕✨", files: [file] }).catch(() => {});
+        await navigator.share({ title: "Cafe♡Metro 탐험 카드", text: `내 Cafe♡Metro 캐릭터 카드예요 ☕✨\n📱 앱 설치: ${APP_DOWNLOAD_URL}`, url: APP_DOWNLOAD_URL, files: [file] }).catch(() => {});
         awardDailyShareBonus("탐험 카드 이미지 공유");
         return;
       }
@@ -5193,7 +5193,7 @@ function renderShareCenterHtml() {
   const bonusReady = state.lastShareDate !== todayStr;
   const curLink = getCurrentShareLink();
   const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
-  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n${curLink}`);
+  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}\n🗺️ 바로가기: ${curLink}`);
   const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
 
   return `
@@ -5236,11 +5236,12 @@ function renderShareCenterHtml() {
       <h4>📲 추가 공유 채널 & 링크 복사</h4>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
         <a class="act-btn light" href="sms:?body=${smsBody}" data-do="track-share-sms">📩 문자(SMS)</a>
-        <a class="act-btn indigo" href="https://twitter.com/intent/tweet?text=${twText}&url=${encodeURIComponent(curLink)}" target="_blank" rel="noopener">🐦 X 공유</a>
+        <a class="act-btn indigo" href="https://twitter.com/intent/tweet?text=${twText}&url=${encodeURIComponent(APP_DOWNLOAD_URL)}" target="_blank" rel="noopener">🐦 X 공유</a>
         <button class="act-btn amber" data-do="copy-url">🔗 설치 링크</button>
       </div>
       <div style="background:#FAF5EE;border:1.5px dashed #EBD5C2;border-radius:12px;padding:8px 10px;font-size:11px;color:#6B4E3D;word-break:break-all;">
-        🔗 ${curLink}
+        📱 설치 링크: <b>${APP_DOWNLOAD_URL}</b><br/>
+        🗺️ 위치 링크: ${curLink}
       </div>
     </div>
 
@@ -5295,12 +5296,19 @@ function applyDeepLinkOnBoot() {
   } catch (e) {}
 }
 
+function ensureInstallLink(raw) {
+  const s = String(raw || "").trim();
+  if (s.includes(APP_DOWNLOAD_URL)) return s;
+  return `${s}\n📱 앱 설치 링크: ${APP_DOWNLOAD_URL}`;
+}
+
 function shareMsg(txt, label) {
   const link = getCurrentShareLink();
-  const msg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n🗺️ 바로가기: ${link}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  const msg = ensureInstallLink(baseMsg);
   // 1. Prioritize native OS "텍스트 공유" sheet (Direct Share: 나와의 채팅, 친구, 카톡, 퀵셰어, 크롬 등)
   if (navigator.share) {
-    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울", text: msg })
+    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울", text: msg, url: APP_DOWNLOAD_URL })
       .then(() => awardDailyShareBonus(label || "텍스트 공유"))
       .catch(err => {
         if (err && err.name === "AbortError") return;
@@ -5624,15 +5632,16 @@ document.addEventListener("click", e => {
     generateAndShareCardPng();
   } else if (act === "copy-deeplink") {
     const link = getCurrentShareLink();
-    navigator.clipboard?.writeText(link);
-    awardDailyShareBonus("현재 위치 딥링크 복사");
+    const copyPayload = `☕ Cafe♡Metro · 살롱 드 서울\n🗺️ 위치 바로가기: ${link}\n📱 앱 설치 링크: ${APP_DOWNLOAD_URL}`;
+    navigator.clipboard?.writeText(copyPayload);
+    awardDailyShareBonus("현재 위치 + 설치 링크 복사");
     openShareCenter();
   } else if (act === "share-favlist") {
     shareMsg(buildFavoriteShareText(), "추천 리스트 공유");
   } else if (act === "share-course") {
     const cs = COURSES[Number(actEl.dataset.cidx)];
     if (cs) {
-      shareMsg(`🌿 [Cafe♡Metro 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}`, "살롱 코스 공유");
+      shareMsg(`🌿 [Cafe♡Metro 살롱 코스 추천]\n${cs.title}\n📍 루트: ${cs.stations.join(" → ")}\n✨ ${cs.desc}\n🗺️ 바로가기: ${APP_BASE_URL}?st=${encodeURIComponent(cs.stations[0])}\n📱 앱 설치: ${APP_DOWNLOAD_URL}`, "살롱 코스 공유");
     }
   } else if (act === "export-save") {
     saveState();
@@ -5887,8 +5896,8 @@ document.getElementById("clearSpotFocusBtn").addEventListener("click", () => {
   toast("🗺️ 전체 커피숍 보기로 복귀했습니다");
 });
 document.getElementById("profileOpen").addEventListener("click", () => openTab("char"));
-document.getElementById("topShareBtn").addEventListener("click", () => openShareCenter());
-document.getElementById("sideShareBtn").addEventListener("click", () => openShareCenter());
+document.getElementById("topShareBtn").addEventListener("click", () => shareMsg(null, "앱 설치 링크 공유"));
+document.getElementById("sideShareBtn").addEventListener("click", () => shareMsg(null, "앱 설치 링크 공유"));
 document.getElementById("tiltToggleBtn").addEventListener("click", () => {
   state.is3D = !state.is3D; syncTiltBtn();
   if (map) {
