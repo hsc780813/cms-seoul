@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="theme-color" content="#F7F3E8" />
+<meta name="theme-color" content="#FFF6EC" />
 <title>커피서울 · 지브리·3D픽사 MMORPG 카페지도</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
@@ -762,13 +765,425 @@
   }
   .sk-4 { background: linear-gradient(135deg, #2563EB, #0EA5E9); }
 
+
+  /* ==============================================================
+     SOFT & CUTE MARSHMALLOW STORYBOOK UI OVERHAUL (COZY PASTEL!)
+     ============================================================== */
+  :root {
+    --gold: #F59E0B;
+    --gold-light: #FEF08A;
+    --emerald: #1EA896;
+    --emerald-hi: #38CDB8;
+    --rose: #FF6B8B;
+    --cream: rgba(255, 251, 246, 0.95);
+    --ink: #4A3B32;
+    --sub: #8A7568;
+    --border-rpg: rgba(246, 198, 165, 0.85);
+    --peach: #FF9EBB;
+    --lavender: #A78BFA;
+    --butter: #FFE7A8;
+  }
+
+  html, body {
+    font-family: "Gowun Dodum", "Apple SD Gothic Neo", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    background: #FFF6EC;
+    color: var(--ink);
+  }
+  .drawer-ttl, .p-name, .box-card h4, .lv-badge, .hero-nameplate, .focus-cafe-label {
+    font-family: "Jua", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    letter-spacing: 0.2px;
+  }
+
+  /* Fever Mode Rainbow Shimmer Border */
+  #feverGlow {
+    position: absolute; inset: 0; pointer-events: none; z-index: 15;
+    opacity: 0; transition: opacity 0.4s ease;
+    box-shadow: inset 0 0 0 4px rgba(255, 118, 168, 0.85), inset 0 0 36px rgba(255, 180, 210, 0.55);
+  }
+  body.fever-on #feverGlow {
+    opacity: 1;
+    animation: feverPulse 1.1s ease-in-out infinite;
+  }
+  @keyframes feverPulse {
+    0%, 100% { box-shadow: inset 0 0 0 4px rgba(255, 118, 168, 0.9), inset 0 0 34px rgba(253, 224, 71, 0.45); }
+    50% { box-shadow: inset 0 0 0 5px rgba(167, 139, 250, 0.95), inset 0 0 44px rgba(255, 118, 168, 0.55); }
+  }
+  .fever-banner {
+    position: fixed; top: calc(var(--safe-top) + 144px); left: 50%; transform: translateX(-50%);
+    z-index: 68; display: none; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #FF6B9D, #FFB347, #A78BFA);
+    color: #FFF; padding: 6px 14px; border-radius: 999px;
+    border: 2px solid #FFF; font-size: 12px; font-weight: 900;
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.42);
+    animation: heroBob 0.9s ease-in-out infinite;
+    pointer-events: none; white-space: nowrap;
+  }
+  body.fever-on .fever-banner { display: flex; }
+  body.fever-on.has-spot-focus .fever-banner { top: calc(var(--safe-top) + 184px); }
+
+  /* Soft Plush Top HUD Profile */
+  .rpg-profile {
+    background: linear-gradient(135deg, rgba(255,253,249,0.97), rgba(255,241,230,0.95));
+    border: 2.5px solid #FFD1A9;
+    box-shadow: 0 6px 18px rgba(180, 120, 88, 0.16), 0 3px 0 rgba(246, 186, 140, 0.55), inset 0 2px 0 #FFF;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .rpg-profile:active { transform: scale(0.95); }
+  .avatar-ring {
+    border: 2.5px solid #FFB38A;
+    box-shadow: 0 3px 10px rgba(255, 138, 165, 0.3), inset 0 0 6px #FFF;
+    background: #FFF6EE;
+  }
+  .hud-pet-badge {
+    border: 2px solid #FF9EBB;
+    background: #FFFDFB;
+    animation: petMiniBounce 2.2s ease-in-out infinite;
+  }
+  @keyframes petMiniBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.12) rotate(6deg); }
+  }
+  .lv-badge {
+    background: linear-gradient(135deg, #FF8FAB, #FF6B8B);
+    box-shadow: 0 2px 6px rgba(255, 107, 139, 0.35);
+    padding: 1.5px 6px;
+  }
+  .xp-bar { background: #F5E6DC; height: 5.5px; }
+  .xp-fill { background: linear-gradient(90deg, #FF9EBB, #FFD166, #38CDB8); }
+  .p-stat { color: #7C5846; }
+
+  /* Cute Marshmallow Top Right Pills */
+  .rpg-pill {
+    background: rgba(255, 252, 248, 0.95);
+    border: 2px solid #F7D9C4;
+    color: var(--ink);
+    box-shadow: 0 4px 12px rgba(180, 130, 100, 0.13), 0 2px 0 rgba(240, 200, 175, 0.6);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .rpg-pill:active { transform: scale(0.91); }
+  .rpg-pill.hot203040-btn {
+    background: linear-gradient(135deg, #FF7EA5, #FF5C8A);
+    border-color: #FFD6E5; color: #FFF;
+    box-shadow: 0 5px 14px rgba(255, 92, 138, 0.34), 0 2.5px 0 #D93D6B;
+  }
+  .rpg-pill.tilt-btn.on {
+    background: linear-gradient(135deg, #2EC4B6, #1EA896);
+    border-color: #B2F5EA; color: #FFF;
+    box-shadow: 0 4px 12px rgba(30, 168, 150, 0.32), 0 2.5px 0 #158476;
+  }
+
+  /* Soft Cloud Search Bar */
+  .search-box {
+    background: rgba(255, 253, 250, 0.96);
+    border: 2px solid #F7DFCE;
+    box-shadow: 0 8px 20px rgba(176, 128, 96, 0.12), inset 0 1px 0 #FFF;
+    padding: 8px 14px;
+  }
+  .search-box input::placeholder { color: #AD988C; }
+  .search-list {
+    border-radius: 22px; border: 2px solid #F6DEC9;
+    background: #FFFDFB;
+    box-shadow: 0 16px 36px rgba(110, 72, 48, 0.18);
+  }
+  .s-item { border-bottom: 1px dashed #F4E6DA; }
+
+  /* Cute Pastel Brand Filter Chips */
+  .b-chip {
+    background: rgba(255, 253, 250, 0.95);
+    border: 2px solid #F6DFCE;
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(176, 128, 96, 0.1), 0 2px 0 rgba(242, 206, 182, 0.65);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+  .b-chip:active { transform: scale(0.92); }
+  .b-chip.active {
+    background: linear-gradient(135deg, #2EC4B6, #1EA896);
+    border-color: #CCFBF1; color: #FFF;
+    box-shadow: 0 4px 14px rgba(30, 168, 150, 0.32), 0 2px 0 #148073;
+  }
+  .b-chip.vip-chip {
+    background: linear-gradient(135deg, #FFF5F8, #FFF8EE);
+    border-color: #FFC2D4; color: #B83260;
+  }
+  .b-chip.vip-chip.active {
+    background: linear-gradient(135deg, #FF759F, #B77CFF);
+    border-color: #FFE4EE; color: #FFF;
+    box-shadow: 0 4px 14px rgba(255, 117, 159, 0.36), 0 2px 0 #9949D8;
+  }
+
+  /* Softer Cute Hero & Pet Map Markers */
+  .hero-nameplate {
+    background: linear-gradient(135deg, rgba(255,253,248,0.97), rgba(255,244,229,0.96));
+    color: #5C3D2E;
+    border: 2px solid #FFB978;
+    font-size: 10.5px; padding: 2px 8px;
+    box-shadow: 0 4px 10px rgba(140, 88, 52, 0.22);
+  }
+  .hero-aura {
+    background: radial-gradient(circle, rgba(255,158,187,0.55) 0%, rgba(255,214,102,0.28) 65%, transparent 100%);
+    border: 2px solid rgba(255, 180, 130, 0.9);
+  }
+  .pet-bubble {
+    background: #FFFDFB; color: #6B442E;
+    border: 2px solid #FFB3C6;
+    font-size: 10px; padding: 3px 8px;
+    box-shadow: 0 4px 12px rgba(255, 128, 165, 0.22);
+    position: relative;
+  }
+  .pet-bubble::after {
+    content: ""; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    border-width: 5px 4px 0 4px; border-style: solid;
+    border-color: #FFB3C6 transparent transparent transparent;
+  }
+  .pet-orb {
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #FFF1F5 68%, #FFE2EC);
+    border: 2.5px solid #FFF;
+    box-shadow: 0 5px 14px rgba(255, 118, 160, 0.34), 0 0 0 2px rgba(255, 174, 198, 0.8);
+  }
+  .pet-lv-tag {
+    background: linear-gradient(135deg, #FF7CA8, #FF5D8F);
+    box-shadow: 0 2px 6px rgba(255, 93, 143, 0.35);
+  }
+
+  /* Macaron Cushion Move Pad */
+  .move-pad {
+    background: radial-gradient(circle at 35% 30%, rgba(255,253,250,0.95), rgba(255,240,232,0.92));
+    border: 2.5px solid #FAD3BC;
+    box-shadow: 0 10px 24px rgba(176, 120, 90, 0.18), 0 4px 0 rgba(242, 196, 170, 0.7), inset 0 2px 4px #FFF;
+  }
+  .m-btn {
+    background: #FFFDFB; color: #7C5846;
+    border: 1.5px solid #F7DFCE;
+    box-shadow: 0 2.5px 0 rgba(232, 194, 170, 0.8);
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .m-btn:active { background: #FF8FAB; color: #FFF; transform: scale(0.88); }
+  .m-gps {
+    background: linear-gradient(135deg, #60B5FF, #3B9EFF);
+    box-shadow: 0 3px 10px rgba(59, 158, 255, 0.42), 0 2px 0 #2678D4;
+  }
+
+  /* Pastel Marshmallow Right Action Buttons */
+  .z-btn {
+    background: rgba(255, 253, 250, 0.96);
+    border: 2px solid #F6DAC6; color: #6B4E3D;
+    box-shadow: 0 4px 10px rgba(170, 120, 90, 0.14), 0 2px 0 rgba(238, 198, 174, 0.7);
+  }
+  .f-btn {
+    border: 2px solid rgba(255,255,255,0.95);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .f-btn:active { transform: scale(0.9); }
+  .f-gps { background: linear-gradient(135deg, #5BB5FF, #3B9DF5); box-shadow: 0 5px 14px rgba(59,157,245,0.32), 0 2.5px 0 #2378C8; }
+  .f-chk { background: linear-gradient(135deg, #FF7B9C, #FF5582); box-shadow: 0 5px 14px rgba(255,85,130,0.34), 0 2.5px 0 #D83663; }
+  .f-box { background: linear-gradient(135deg, #FFC04D, #F59E0B); box-shadow: 0 5px 14px rgba(245,158,11,0.34), 0 2.5px 0 #C87A05; }
+  .f-bst { background: linear-gradient(135deg, #A78BFA, #7C5CFA); box-shadow: 0 5px 14px rgba(124,92,250,0.32), 0 2.5px 0 #5C3ED4; }
+  .f-auto { background: linear-gradient(135deg, #34D1BF, #1EA896); box-shadow: 0 5px 14px rgba(30,168,150,0.32), 0 2.5px 0 #148072; }
+  .f-auto.on { background: linear-gradient(135deg, #FFAA4C, #FF8330); box-shadow: 0 5px 14px rgba(255,131,48,0.36), 0 2.5px 0 #CC5C12; }
+
+  /* Floating Cloud Bottom Tab Dock */
+  .tab-bar {
+    height: 60px;
+    background: linear-gradient(180deg, rgba(255,254,252,0.98), rgba(255,246,238,0.96));
+    border-radius: 26px;
+    border: 2px solid #F7D8C4;
+    box-shadow: 0 12px 28px rgba(156, 104, 76, 0.2), 0 4px 0 rgba(242, 200, 174, 0.7), inset 0 2px 0 #FFF;
+    padding: 5px 4px;
+  }
+  .t-btn {
+    border-radius: 20px; color: #8C7466;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .t-btn:active { transform: scale(0.9); }
+  .t-btn.active {
+    background: linear-gradient(135deg, #FF85A6, #FF6690);
+    color: #FFF;
+    box-shadow: 0 5px 14px rgba(255, 102, 144, 0.36), 0 2.5px 0 #D8436E;
+    transform: translateY(-2px);
+  }
+  .t-btn.active .ic { animation: tabWiggle 0.45s ease; }
+  @keyframes tabWiggle {
+    0% { transform: scale(0.85) rotate(-8deg); }
+    50% { transform: scale(1.18) rotate(8deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* Smooth Slide-Up Cozy Drawer & Soft Cards */
+  .drawer-bg {
+    background: rgba(74, 52, 42, 0.34);
+    backdrop-filter: blur(5px);
+  }
+  .drawer-box {
+    background: #FFFBF6;
+    border-radius: 30px 30px 0 0;
+    border-top: 3px solid #FFD8B8;
+    box-shadow: 0 -16px 40px rgba(110, 68, 48, 0.22);
+    animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes sheetSlideUp {
+    from { transform: translateY(34px); opacity: 0.75; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .drawer-handle { width: 44px; height: 5px; background: #F0D6C4; margin: 9px auto 3px; }
+  .drawer-top { background: #FFFBF6; border-bottom: 2px dashed #F4E3D6; }
+  .drawer-ttl { font-size: 16.5px; color: #54382A; }
+  .drawer-x {
+    background: #FFF0E6; color: #8A5B44; border: 1.5px solid #F7D4BC;
+    transition: transform 0.14s ease;
+  }
+  .drawer-x:active { transform: scale(0.88); }
+
+  .sub-menu-bar { border-bottom: 1.5px dashed #F3E4D8; }
+  .sub-m-btn {
+    border: 1.5px solid #F2DED0; background: #FFFDFB; color: #8A7163;
+    border-radius: 999px; padding: 6px 12px;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .sub-m-btn:active { transform: scale(0.93); }
+  .sub-m-btn.active {
+    background: linear-gradient(135deg, #FF82A6, #FF638F);
+    border-color: #FF82A6; color: #FFF;
+    box-shadow: 0 4px 10px rgba(255, 99, 143, 0.28);
+  }
+
+  .box-card {
+    background: #FFFFFF;
+    border: 2px solid #F6E6D9;
+    border-radius: 22px; padding: 14px;
+    box-shadow: 0 6px 16px rgba(176, 128, 96, 0.07);
+  }
+  .c-row {
+    border-radius: 18px; border: 1.5px solid #F6E8DC;
+    background: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(176, 128, 96, 0.05);
+    transition: transform 0.14s ease;
+  }
+  .c-row:active { transform: scale(0.985); }
+
+  .act-btn {
+    border-radius: 15px;
+    background: linear-gradient(135deg, #2EC4B6, #1EA896);
+    box-shadow: 0 3px 0 rgba(20, 128, 114, 0.45);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .act-btn:active { transform: scale(0.94); }
+  .act-btn.rose { background: linear-gradient(135deg, #FF7B9C, #FF5885); box-shadow: 0 3px 0 rgba(212, 54, 98, 0.45); }
+  .act-btn.amber { background: linear-gradient(135deg, #FFC14D, #F59E0B); box-shadow: 0 3px 0 rgba(196, 120, 6, 0.42); }
+  .act-btn.indigo { background: linear-gradient(135deg, #9C7EFF, #7859F8); box-shadow: 0 3px 0 rgba(92, 60, 204, 0.42); }
+  .act-btn.light { background: #FFF2E8; color: #6B4E3D; border: 1.5px solid #F5D9C4; box-shadow: 0 2px 0 rgba(235, 198, 174, 0.6); }
+
+  .char-card {
+    border: 2px solid #F5E1D2; border-radius: 24px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F0 100%);
+    box-shadow: 0 6px 16px rgba(176, 128, 96, 0.09);
+  }
+  .char-card.sel {
+    border-color: #FF82A6;
+    background: linear-gradient(180deg, #FFF8FA 0%, #FFEAF1 100%);
+    box-shadow: 0 8px 22px rgba(255, 130, 166, 0.25);
+  }
+  .char-art { border-radius: 22px; border: 3px solid #FFE2C8; }
+
+  .kw-tile {
+    border: 2px solid #F6E3D5; border-radius: 18px;
+    background: linear-gradient(180deg, #FFFFFF, #FFF9F4);
+    box-shadow: 0 4px 10px rgba(176, 128, 96, 0.06);
+  }
+  .kw-tile.on {
+    border-color: #FF7B9C;
+    background: linear-gradient(135deg, #FFF2F6, #FFF7EE);
+    box-shadow: 0 5px 14px rgba(255, 123, 156, 0.2);
+  }
+
+  .roulette-box {
+    background: linear-gradient(135deg, #9B72F2, #D86FD8, #FF759F);
+    border: 2.5px solid #FFE8A3; border-radius: 24px;
+    box-shadow: 0 10px 26px rgba(216, 111, 216, 0.3);
+  }
+
+  .toast-bar {
+    background: linear-gradient(135deg, rgba(255,253,250,0.97), rgba(255,242,234,0.97));
+    border: 2px solid #FF9EBB;
+    color: #5C3A2E;
+    box-shadow: 0 8px 24px rgba(180, 108, 126, 0.24);
+  }
+
+  /* ==============================================================
+     NEW COZY GAME ELEMENTS: MY CAFE ATELIER, FORTUNE, QUIZ, TROPHIES
+     ============================================================== */
+  .atelier-room {
+    position: relative;
+    background: linear-gradient(180deg, #FFF3E4 0%, #FFE8D4 58%, #F4D5B8 58%, #E7C09D 100%);
+    border: 2.5px solid #F6C8A5; border-radius: 22px;
+    padding: 14px 12px 12px; margin-bottom: 12px;
+    box-shadow: inset 0 4px 12px rgba(255,255,255,0.7), 0 6px 16px rgba(180,120,80,0.12);
+    overflow: hidden;
+  }
+  .atelier-window {
+    width: 112px; height: 52px; margin: 0 auto 8px;
+    border-radius: 16px 16px 6px 6px;
+    background: linear-gradient(180deg, #BAE6FD, #FDE68A);
+    border: 3px solid #FFF; box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .atelier-items {
+    display: flex; justify-content: space-around; align-items: flex-end;
+    min-height: 54px; padding: 2px 4px;
+  }
+  .at-furn {
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 26px; filter: drop-shadow(0 4px 4px rgba(110,68,42,0.2));
+    transition: transform 0.2s ease;
+  }
+  .at-furn.locked { opacity: 0.22; filter: grayscale(1); }
+  .at-furn span {
+    font-size: 9px; font-weight: 900; color: #6B442E;
+    background: rgba(255,255,255,0.85); padding: 1px 5px; border-radius: 999px; margin-top: 2px;
+  }
+
+  .fortune-card {
+    background: linear-gradient(135deg, #FFF1F6, #F5F0FF, #FFF9EB);
+    border: 2px solid #F5C2E7; border-radius: 22px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(186, 120, 210, 0.14);
+  }
+  .quiz-opt {
+    width: 100%; text-align: left;
+    border: 2px solid #F3E2D4; background: #FFFDFB; color: var(--ink);
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 7px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease;
+  }
+  .quiz-opt:active { transform: scale(0.97); border-color: #FF7B9C; background: #FFF3F7; }
+
+  .trophy-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 18px; margin-bottom: 8px;
+    background: #FFF; border: 2px solid #F5E6D8;
+  }
+  .trophy-row.ready {
+    border-color: #FF82A6; background: linear-gradient(135deg, #FFF5F8, #FFFBEB);
+  }
+
+  /* Confetti pop burst */
+  .cute-confetti {
+    position: fixed; z-index: 220; pointer-events: none;
+    font-size: 18px;
+    animation: confettiFly 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  }
+  @keyframes confettiFly {
+    0% { transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot)); opacity: 0; }
+  }
+
 </style>
 </head>
 <body class="theme-naver">
 <div id="app">
   <div id="map"></div>
   <div id="skyWash"></div>
+  <div id="feverGlow"></div>
   <canvas id="weatherCanvas"></canvas>
+  <div class="fever-banner" id="feverBanner">🌈 핑크 피버 타임! 보상 3배 ✨ <span id="feverSec">25s</span></div>
 
   <button class="restore-hud" id="showHudBtn">👁️ 메뉴 보기</button>
 
@@ -927,6 +1342,50 @@ const PETS = [
   { id: "p4", icon: "🐶", name: "라떼 웰시코기 모카", short: "모카", bonus: "SSR 보물상자 확률 UP (+필드 보물)", unlockBeans: 600, lines: ["멍! 산책 최고🐶", "황금원두 발견!", "여기 단골 찜하자💛"] }
 ];
 
+
+const FORTUNES = [
+  { stars: "★★★★★", title: "달콤한 바닐라 행운일", drink: "바닐라빈 크림라떼", station: "성수", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "부드러운 크림처럼 달콤한 우연이 찾아오는 하루예요! ☕✨" },
+  { stars: "★★★★★", title: "황금 에스프레소 대박운", drink: "시그니처 아인슈페너", station: "판교", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "에너지가 꽉 차오르는 날! 레이드 보스도 단숨에 격파할 기세예요! 🐉🔥" },
+  { stars: "★★★★☆", title: "포근한 브런치 힐링운", drink: "에그베네딕트 & 플랫화이트", station: "인덕원", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "여유로운 브런치와 따뜻한 햇살이 기분 좋은 영감을 선물해요! 🥂🌿" },
+  { stars: "★★★★★", title: "반짝이는 노을 감성운", drink: "얼그레이 밀크티", station: "압구정", buffKey: "beans", buffTxt: "오늘 원두 획득 +20%", msg: "예쁜 사진과 소중한 대화가 하루를 반짝이게 채워줄 거예요! 📸💖" },
+  { stars: "★★★★☆", title: "산뜻한 말차 리프레시운", drink: "말차 아이스크림 라떼", station: "잠실", buffKey: "boss", buffTxt: "오늘 보스 공격력 +25%", msg: "가벼운 산책과 시원한 한 잔이 막혔던 생각을 톡 풀어줘요! 🍃🐾" },
+  { stars: "★★★★★", title: "로맨틱 와인·야경운", drink: "하우스 로제 와인 & 디저트", station: "한강진", buffKey: "ssr", buffTxt: "오늘 SSR 보물 확률 UP", msg: "특별한 분위기의 공간에서 잊지 못할 순간을 만나게 될 거예요! 🍷🌙" }
+];
+
+const CAFE_QUIZZES = [
+  { q: "에스프레소 위에 차가운 생크림을 듬뿍 올려 마시는 오스트리아 빈 전통 커피는?", opts: ["아인슈페너", "플랫화이트", "코르타도", "마끼아또"], ans: 0 },
+  { q: "우유 거품을 아주 곱고 얇게(마이크로폼) 만들어 진한 커피 맛을 살린 호주식 라떼는?", opts: ["카푸치노", "플랫화이트", "비엔나커피", "카페모카"], ans: 1 },
+  { q: "차가운 물로 장시간(8~12시간) 천천히 추출해 산미가 부드럽고 깔끔한 커피는?", opts: ["리스트레토", "룽고", "콜드브루(더치)", "에어로프레스"], ans: 2 },
+  { q: "프랑스어로 '버터와 햄'을 뜻하며 바게트에 무염버터와 햄을 넣는 인기 브런치 샌드위치는?", opts: ["에그베네딕트", "잠봉뵈르", "크로크무슈", "파니니"], ans: 1 },
+  { q: "수란 위에 홀landaise(홀랜다이즈) 소스를 얹어 즐기는 대표 브런치 메뉴는?", opts: ["프렌치토스트", "에그베네딕트", "리코타팬케이크", "부라타샐러드"], ans: 1 },
+  { q: "서울 2호선과 수인분당선이 지나며 '서울숲 카페거리'와 맞닿은 대표 감성 핫플은?", opts: ["성수·서울숲", "노량진", "금천구청", "오금"], ans: 0 },
+  { q: "에스프레소 추출 시 커피 위에 생기는 황금빛 고운 거품층을 무엇이라 부를까요?", opts: ["벨벳폼", "크레마(Crema)", "바디감", "블루밍"], ans: 1 },
+  { q: "핸드드립 추출 시작 전, 원두 가루에 소량의 뜨거운 물을 부어 가스를 빼는 과정은?", opts: ["탬핑", "뜸들이기(블루밍)", "로스팅", "디개싱"], ans: 1 },
+  { q: "바스크 지방에서 유래해 겉면을 진하게 캐러멜라이즈해 구워내는 인기 디저트는?", opts: ["바스크 치즈케이크", "티라미수", "까눌레", "마들렌"], ans: 0 },
+  { q: "경기도 안양시 동안구 4호선 역으로, 청계산·과천과 가깝고 카페·브런치가 모여있는 역은?", opts: ["인덕원역", "대화역", "오이도역", "별내역"], ans: 0 },
+  { q: "에스프레소보다 더 짧게(적은 물로) 진하게 뽑아 단맛과 농도를 극대화한 샷은?", opts: ["룽고", "아메리카노", "리스트레토", "도피오"], ans: 2 },
+  { q: "아이스크림 위에 뜨거운 에스프레소를 부어 즐기는 이탈리아 디저트 커피는?", opts: ["아포가토", "콘파냐", "마로끼노", "샤케라또"], ans: 0 }
+];
+
+const ATELIER_ITEMS = [
+  { id: "f1", icon: "🪴", name: "유리온실 화분", desc: "분당 +12🫘 생산", cost: 140, rate: 12 },
+  { id: "f2", icon: "🛋️", name: "구름 벨벳 소파", desc: "분당 +20🫘 생산", cost: 240, rate: 20 },
+  { id: "f3", icon: "🍰", name: "마카롱 쇼케이스", desc: "분당 +32🫘 생산", cost: 360, rate: 32 },
+  { id: "f4", icon: "🎵", name: "LP 빈티지 턴테이블", desc: "분당 +48🫘 생산", cost: 520, rate: 48 },
+  { id: "f5", icon: "🐱", name: "냥이 구름 캣타워", desc: "분당 +70🫘 + 펫행복", cost: 720, rate: 70 }
+];
+
+const ACHIEVEMENTS = [
+  { id: "a1", icon: "📍", title: "설레는 첫 발걸음", desc: "매장 체크인 3곳 달성", reward: 150, check: s => s.visitedIds.size >= 3, prog: s => `${Math.min(3, s.visitedIds.size)}/3` },
+  { id: "a2", icon: "🗺️", title: "수도권 핫플 탐험가", desc: "매장 체크인 10곳 달성", reward: 320, check: s => s.visitedIds.size >= 10, prog: s => `${Math.min(10, s.visitedIds.size)}/10` },
+  { id: "a3", icon: "🐉", title: "드래곤 슬레이어", desc: "보스 레이드 1회 격파", reward: 300, check: s => s.bossClears >= 1, prog: s => `${Math.min(1, s.bossClears)}/1` },
+  { id: "a4", icon: "🐾", title: "찰떡 단짝 친구", desc: "동행 펫 친밀도 Lv.3 달성", reward: 240, check: s => Math.max(...Object.values(s.petAffinity || {p1:1})) >= 3, prog: s => `Lv.${Math.max(...Object.values(s.petAffinity || {p1:1}))}/3` },
+  { id: "a5", icon: "🎁", title: "반짝이는 보물 사냥꾼", desc: "필드 보물 3개 수집", reward: 220, check: s => s.fieldCollected >= 3, prog: s => `${Math.min(3, s.fieldCollected)}/3` },
+  { id: "a6", icon: "🧠", title: "커피·미식 퀴즈 박사", desc: "퀴즈 정답 3회 달성", reward: 250, check: s => s.quizCorrect >= 3, prog: s => `${Math.min(3, s.quizCorrect)}/3` },
+  { id: "a7", icon: "🏡", title: "나만의 아뜰리에 사장님", desc: "마이카페 가구 2종 배치", reward: 280, check: s => s.atelierOwned.length >= 2, prog: s => `${Math.min(2, s.atelierOwned.length)}/2` },
+  { id: "a8", icon: "🥂", title: "살롱 미식 큐레이터", desc: "매장 별점 또는 메모 2회 기록", reward: 260, check: s => (Object.keys(s.userRatings).length + Object.keys(s.userNotes).length) >= 2, prog: s => `${Math.min(2, Object.keys(s.userRatings).length + Object.keys(s.userNotes).length)}/2` }
+];
+
 const BOSSES = [
   { id: "b1", name: "🔥 다크 로스트 드래곤", emoji: "🐉", maxHp: 600, rewardBeans: 380, rewardXp: 320, relic: "🐉 SSR 드래곤 브레스 에스프레소잔" },
   { id: "b2", name: "🍰 설탕폭풍 마카롱 골렘", emoji: "👾", maxHp: 900, rewardBeans: 520, rewardXp: 440, relic: "👑 SSR 로열 애프터눈티 티아라" },
@@ -971,6 +1430,16 @@ const state = {
   bossLog: "⚔️ 영웅과 동행 펫의 스킬로 보스를 격파하고 전설 유물을 획득하세요!",
   fieldDrops: [],
   fieldCollected: 0,
+  feverPct: 20,
+  feverUntil: 0,
+  fortuneDate: "",
+  fortuneIdx: -1,
+  quizIdx: 0,
+  quizStreak: 0,
+  quizCorrect: 0,
+  atelierOwned: ["f1"],
+  atelierLastHarvest: Date.now(),
+  claimedAch: [],
   skyMode: "auto",
   is3D: true,
   realTemp: 12,
@@ -1004,6 +1473,9 @@ function saveState() {
       relics: state.relics, servedCount: state.orderGame.servedCount,
       attendDays: state.attendDays, lastAttendDate: state.lastAttendDate,
       bossIdx: state.bossIdx, bossClears: state.bossClears, fieldCollected: state.fieldCollected,
+      feverPct: state.feverPct, fortuneDate: state.fortuneDate, fortuneIdx: state.fortuneIdx,
+      quizIdx: state.quizIdx, quizStreak: state.quizStreak, quizCorrect: state.quizCorrect,
+      atelierOwned: state.atelierOwned, atelierLastHarvest: state.atelierLastHarvest, claimedAch: state.claimedAch,
       quests: state.quests.map(q => ({ id: q.id, progress: q.progress, claimed: q.claimed }))
     }));
   } catch (e) {}
@@ -1033,6 +1505,15 @@ function loadState() {
     if (typeof d.bossIdx === "number") state.bossIdx = d.bossIdx % BOSSES.length;
     if (typeof d.bossClears === "number") state.bossClears = d.bossClears;
     if (typeof d.fieldCollected === "number") state.fieldCollected = d.fieldCollected;
+    if (typeof d.feverPct === "number") state.feverPct = d.feverPct;
+    if (d.fortuneDate) state.fortuneDate = d.fortuneDate;
+    if (typeof d.fortuneIdx === "number") state.fortuneIdx = d.fortuneIdx;
+    if (typeof d.quizIdx === "number") state.quizIdx = d.quizIdx;
+    if (typeof d.quizStreak === "number") state.quizStreak = d.quizStreak;
+    if (typeof d.quizCorrect === "number") state.quizCorrect = d.quizCorrect;
+    if (Array.isArray(d.atelierOwned) && d.atelierOwned.length) state.atelierOwned = d.atelierOwned;
+    if (typeof d.atelierLastHarvest === "number") state.atelierLastHarvest = d.atelierLastHarvest;
+    if (Array.isArray(d.claimedAch)) state.claimedAch = d.claimedAch;
     state.bossHp = BOSSES[state.bossIdx].maxHp;
     if (Array.isArray(d.quests)) {
       d.quests.forEach(sq => {
@@ -1092,6 +1573,67 @@ function spawnFloatPopup(txt) {
   setTimeout(() => el.remove(), 1400);
 }
 
+function burstCuteConfetti(count) {
+  const icons = ["💖", "✨", "⭐", "🌸", "☕", "🎀", "💛"];
+  const cx = window.innerWidth * 0.5, cy = window.innerHeight * 0.44;
+  for (let i = 0; i < (count || 14); i++) {
+    const el = document.createElement("div");
+    el.className = "cute-confetti";
+    el.textContent = icons[i % icons.length];
+    const ang = (Math.PI * 2 * i) / (count || 14) + Math.random() * 0.4;
+    const rad = 65 + Math.random() * 120;
+    el.style.left = cx + "px";
+    el.style.top = cy + "px";
+    el.style.setProperty("--dx", Math.round(Math.cos(ang) * rad) + "px");
+    el.style.setProperty("--dy", Math.round(Math.sin(ang) * rad - 30) + "px");
+    el.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 320) + "deg");
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+}
+
+function getTodayFortune() {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (state.fortuneDate === todayStr && state.fortuneIdx >= 0) {
+    return FORTUNES[state.fortuneIdx % FORTUNES.length];
+  }
+  return null;
+}
+
+function getAtelierRatePerMin() {
+  return ATELIER_ITEMS.filter(f => state.atelierOwned.includes(f.id)).reduce((s, f) => s + f.rate, 0);
+}
+
+function getPendingAtelierBeans() {
+  const mins = Math.max(0, (Date.now() - (state.atelierLastHarvest || Date.now())) / 60000);
+  const rate = getAtelierRatePerMin();
+  return Math.min(rate * 60, Math.floor(mins * rate) + (mins >= 0.15 ? Math.max(5, Math.floor(rate * 0.25)) : 0));
+}
+
+function addFever(amount) {
+  if (Date.now() < state.feverUntil) return;
+  state.feverPct = Math.min(100, (state.feverPct || 0) + amount);
+  if (state.feverPct >= 100) {
+    state.feverPct = 0;
+    state.feverUntil = Date.now() + 25000;
+    document.body.classList.add("fever-on");
+    playSfx("level");
+    burstCuteConfetti(18);
+    showPetBubble("🌈 핑크 피버 3배!! 💖");
+    toast("🌈 핑크 피버 타임 발동!! 25초간 원두·경험치 3배! ✨");
+  }
+}
+
+setInterval(() => {
+  const on = Date.now() < state.feverUntil;
+  document.body.classList.toggle("fever-on", on);
+  if (on) {
+    const sec = Math.max(1, Math.ceil((state.feverUntil - Date.now()) / 1000));
+    const el = document.getElementById("feverSec");
+    if (el) el.textContent = sec + "초";
+  }
+}, 500);
+
 function syncHud() {
   const ch = getChar();
   const pet = getPet();
@@ -1111,20 +1653,25 @@ function syncHud() {
   // Notification dots on tabs
   const todayStr = new Date().toISOString().slice(0, 10);
   const dotP = document.getElementById("dotPlay");
-  if (dotP) dotP.classList.toggle("show", state.lastAttendDate !== todayStr);
+  if (dotP) dotP.classList.toggle("show", state.lastAttendDate !== todayStr || state.fortuneDate !== todayStr);
   const dotQ = document.getElementById("dotQuest");
-  if (dotQ) dotQ.classList.toggle("show", state.quests.some(q => !q.claimed && q.progress >= q.goal));
+  const hasAch = ACHIEVEMENTS.some(a => a.check(state) && !state.claimedAch.includes(a.id));
+  if (dotQ) dotQ.classList.toggle("show", hasAch || state.quests.some(q => !q.claimed && q.progress >= q.goal));
 }
 
 function reward(beans, xp, showFloat) {
-  const mul = Date.now() < state.boostUntil ? 2 : 1;
+  const feverMul = Date.now() < state.feverUntil ? 3 : 1;
+  const boostMul = Date.now() < state.boostUntil ? 2 : 1;
+  const mul = Math.max(feverMul, boostMul);
   const ch = getChar();
   const gearBeanMul = 1 + (state.gear.dripper - 1) * 0.12;
   const pAff = state.petAffinity[state.petId] || 1;
   const petBeanMul = state.petId === "p1" ? (1.15 + (pAff - 1) * 0.03) : (1 + (pAff - 1) * 0.015);
   const petXpMul = state.petId === "p3" ? (1.20 + (pAff - 1) * 0.03) : (1 + (pAff - 1) * 0.015);
+  const fort = getTodayFortune();
+  const fortBeanMul = fort && fort.buffKey === "beans" ? 1.2 : 1.0;
   const passiveMul = ch.id === "h02" ? 1.25 : ch.id === "c04" ? 1.15 : 1.0;
-  const b = Math.round(beans * mul * passiveMul * gearBeanMul * petBeanMul);
+  const b = Math.round(beans * mul * passiveMul * gearBeanMul * petBeanMul * fortBeanMul);
   const x = Math.round(xp * mul * (ch.id === "h02" ? 1.25 : 1.0) * petXpMul);
   state.beans += b;
   state.xp += x;
@@ -1138,6 +1685,7 @@ function reward(beans, xp, showFloat) {
   saveState();
   if (leveled) {
     playSfx("level");
+    burstCuteConfetti(16);
     toast(`🎉 LEVEL UP! Lv.${state.lv} [${getRankTitle()}] 달성!`);
   } else {
     playSfx("coin");
@@ -1896,6 +2444,7 @@ function initMap() {
           if (q7) q7.progress = Math.min(q7.goal, q7.progress + 1);
           const bonus = state.petId === "p4" ? 35 : 0;
           reward(drop.beans + bonus, drop.xp, true);
+          addFever(25);
           showPetBubble(`🎁 +${drop.beans + bonus}🫘 발견!`);
           toast(`✨ 필드 보물 획득! (+${drop.beans + bonus}🫘)`);
           refreshFieldDropLayer();
@@ -2189,6 +2738,7 @@ function renderCharPickerHtml() {
       <button class="sub-m-btn ${state.charSubTab === "hero" ? "active" : ""}" data-do="csub" data-v="hero">⚔️ 영웅 (12종)</button>
       <button class="sub-m-btn ${state.charSubTab === "pet" ? "active" : ""}" data-do="csub" data-v="pet">🐾 동행 펫 (지도출격)</button>
       <button class="sub-m-btn ${state.charSubTab === "gear" ? "active" : ""}" data-do="csub" data-v="gear">🔨 장비 강화</button>
+      <button class="sub-m-btn ${state.charSubTab === "atelier" ? "active" : ""}" data-do="csub" data-v="atelier">🏡 마이카페</button>
     </div>
   `;
 
@@ -2203,6 +2753,49 @@ function renderCharPickerHtml() {
       </div>
     </div>
   `;
+
+  if (state.charSubTab === "atelier") {
+    const rate = getAtelierRatePerMin();
+    const pending = getPendingAtelierBeans();
+    const roomItems = ATELIER_ITEMS.map(f => {
+      const has = state.atelierOwned.includes(f.id);
+      return `<div class="at-furn ${has ? "" : "locked"}">${f.icon}<span>${has ? f.name.split(" ")[0] : "잠김"}</span></div>`;
+    }).join("");
+    const shopRows = ATELIER_ITEMS.map(f => {
+      const has = state.atelierOwned.includes(f.id);
+      return `
+        <div class="gear-row">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
+            <div style="width:44px;height:44px;border-radius:15px;background:#FFF3EB;border:1.5px solid #FAD5BC;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${f.icon}</div>
+            <div>
+              <div style="font-size:13px;font-weight:900;">${f.name}</div>
+              <div style="font-size:11px;color:var(--emerald);font-weight:800;">✨ ${f.desc}</div>
+            </div>
+          </div>
+          ${has
+            ? `<button class="act-btn light" disabled>배치완료 ✓</button>`
+            : `<button class="act-btn rose" data-do="buy-furn" data-fid="${f.id}">꾸미기 (${f.cost}🫘)</button>`
+          }
+        </div>
+      `;
+    }).join("");
+    return subBar + `
+      <div class="atelier-room">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:900;color:#6B442E;margin-bottom:6px;">
+          <span>🏡 ${cur.name.split(" ").slice(-1)[0]} & ${pet.icon}${pet.short}의 아뜰리에</span>
+          <span style="background:rgba(255,255,255,0.88);padding:2px 8px;border-radius:999px;color:#D97706;">분당 +${rate}🫘</span>
+        </div>
+        <div class="atelier-window">${getSky() === "night" ? "🌙✨" : "☀️☁️"}</div>
+        <div class="atelier-items">${roomItems}</div>
+      </div>
+      <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#FFFBEB);text-align:center;">
+        <h4 style="justify-content:center;">☕ 방치형 카페 수익 수확하기</h4>
+        <p>가구를 예쁘게 채울수록 <b>자동 원두 생산량</b>이 빨라집니다! (현재 쌓인 원두: <b style="color:#E11D48;">+${pending}🫘</b>)</p>
+        <button class="act-btn amber" style="width:100%;" data-do="harvest-atelier">🫘 쌓인 원두 수확하기 (+${pending}🫘)</button>
+      </div>
+      ${shopRows}
+    `;
+  }
 
   if (state.charSubTab === "gear") {
     const gears = [
@@ -2464,9 +3057,49 @@ function renderPlayArenaHtml() {
       <button class="sub-m-btn ${state.playSubTab === "raid" ? "active" : ""}" data-do="psub" data-v="raid">🐉 보스 레이드</button>
       <button class="sub-m-btn ${state.playSubTab === "attend" ? "active" : ""}" data-do="psub" data-v="attend">📅 출석·뽑기</button>
       <button class="sub-m-btn ${state.playSubTab === "barista" ? "active" : ""}" data-do="psub" data-v="barista">☕ 바리스타 3종</button>
+      <button class="sub-m-btn ${state.playSubTab === "fortune" ? "active" : ""}" data-do="psub" data-v="fortune">🔮 운세·퀴즈</button>
       <button class="sub-m-btn ${state.playSubTab === "rush" ? "active" : ""}" data-do="psub" data-v="rush">⚡ 10초 러시</button>
     </div>
   `;
+
+  if (state.playSubTab === "fortune") {
+    const fort = getTodayFortune();
+    const qObj = CAFE_QUIZZES[state.quizIdx % CAFE_QUIZZES.length];
+    const feverOn = Date.now() < state.feverUntil;
+    return subBar + `
+      <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#F5F0FF);">
+        <h4>🌈 핑크 피버 게이지 <span style="color:#E11D48;font-size:12px;">${feverOn ? "🔥 피버 3배 발동중!" : `${state.feverPct}%`}</span></h4>
+        <div style="height:10px;background:#F3E2D8;border-radius:999px;overflow:hidden;margin:6px 0;">
+          <div style="height:100%;width:${feverOn ? 100 : Math.max(6, state.feverPct)}%;background:linear-gradient(90deg,#FF7B9C,#FFD166,#A78BFA);transition:width 0.25s ease;"></div>
+        </div>
+        <p style="margin:0;font-size:11.5px;">체크인·보물수집·퀴즈 정답으로 100%를 채우면 <b>25초간 보상 3배 핑크 피버!</b></p>
+      </div>
+
+      <div class="fortune-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:14.5px;font-weight:900;color:#7C3AED;">🔮 오늘의 커피 타로 운세</span>
+          <span style="font-size:11px;font-weight:900;color:#DB2777;">${fort ? fort.stars : "무료 1회"}</span>
+        </div>
+        ${fort
+          ? `<div style="background:rgba(255,255,255,0.85);border-radius:16px;padding:11px;margin-bottom:8px;border:1.5px solid #F3D9FA;">
+               <div style="font-size:14px;font-weight:900;color:#5B21B6;">✨ ${fort.title}</div>
+               <div style="font-size:12px;color:#5C3D2E;margin:4px 0;line-height:1.45;">${fort.msg}</div>
+               <div style="font-size:11.5px;font-weight:900;color:#0F766E;">☕ 행운 음료: ${fort.drink} · 🚉 행운역: ${fort.station}역</div>
+               <div style="display:inline-block;margin-top:5px;background:#FEF3C7;color:#92400E;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;">🌟 적용 버프: ${fort.buffTxt}</div>
+             </div>
+             <button class="act-btn indigo" style="width:100%;" data-do="go-fortune-st" data-st="${fort.station}">🚀 오늘의 행운역(${fort.station}역)으로 이동!</button>`
+          : `<p style="margin:0 0 10px;font-size:12.5px;color:#6B4E3D;">오늘의 행운 음료와 숨겨진 <b>일일 버프(+20% 원두 / +25% 레이드 / SSR UP)</b>를 뽑아보세요!</p>
+             <button class="act-btn rose" style="width:100%;" data-do="draw-fortune">🔮 오늘의 커피 운세 뽑기 (+90🫘)</button>`
+        }
+      </div>
+
+      <div class="box-card">
+        <h4>🧠 카페·미식 큐티 퀴즈 <span style="color:var(--emerald);font-size:11.5px;">🔥${state.quizStreak}연속 · 총 ${state.quizCorrect}정답</span></h4>
+        <p style="font-size:13px;font-weight:900;color:var(--ink);margin-bottom:10px;">Q. ${qObj.q}</p>
+        ${qObj.opts.map((opt, idx) => `<button class="quiz-opt" data-do="ans-quiz" data-idx="${idx}">${["①","②","③","④"][idx]} ${opt}</button>`).join("")}
+      </div>
+    `;
+  }
 
   if (state.playSubTab === "raid") {
     const boss = BOSSES[state.bossIdx % BOSSES.length];
@@ -2599,11 +3232,44 @@ function renderQuestConquestHtml() {
   const subBar = `
     <div class="sub-menu-bar">
       <button class="sub-m-btn ${state.questSubTab === "conquest" ? "active" : ""}" data-do="qsub" data-v="conquest">🏰 정복·퀘스트</button>
+      <button class="sub-m-btn ${state.questSubTab === "ach" ? "active" : ""}" data-do="qsub" data-v="ach">🏅 업적</button>
       <button class="sub-m-btn ${state.questSubTab === "mastery" ? "active" : ""}" data-do="qsub" data-v="mastery">🏆 브랜드 도감</button>
       <button class="sub-m-btn ${state.questSubTab === "favs" ? "active" : ""}" data-do="qsub" data-v="favs">💛 찜한 핫플 (${state.favoriteIds.size})</button>
       <button class="sub-m-btn ${state.questSubTab === "relic" ? "active" : ""}" data-do="qsub" data-v="relic">💎 유물·공유</button>
     </div>
   `;
+
+  if (state.questSubTab === "ach") {
+    const claimedCnt = state.claimedAch.length;
+    const rows = ACHIEVEMENTS.map(a => {
+      const done = a.check(state);
+      const claimed = state.claimedAch.includes(a.id);
+      return `
+        <div class="trophy-row ${done && !claimed ? "ready" : ""}">
+          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
+            <div style="width:42px;height:42px;border-radius:14px;background:${done ? "#FFF1F5" : "#F6EFE8"};display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;">${a.icon}</div>
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:900;">${a.title} <span style="font-size:11px;color:#D97706;">+${a.reward}🫘</span></div>
+              <div style="font-size:11px;color:var(--sub);margin-top:2px;">${a.desc} (<b>${a.prog(state)}</b>)</div>
+            </div>
+          </div>
+          ${claimed
+            ? `<button class="act-btn light" style="padding:7px 9px;font-size:11px;" disabled>완료 ✓</button>`
+            : done
+              ? `<button class="act-btn rose" style="padding:7px 10px;font-size:11px;" data-do="claim-ach" data-aid="${a.id}">🎁 받기</button>`
+              : `<span style="font-size:11px;font-weight:900;color:var(--sub);padding:0 6px;">도전중</span>`
+          }
+        </div>
+      `;
+    }).join("");
+    return subBar + `
+      <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#FFFBEB);">
+        <h4>🏅 살롱 탐험가 업적 트로피 (${claimedCnt} / ${ACHIEVEMENTS.length})</h4>
+        <p style="margin:0;">체크인·레이드·펫·퀴즈·마이카페 목표를 달성하고 풍성한 원두 보상을 받으세요!</p>
+      </div>
+      ${rows}
+    `;
+  }
 
   if (state.questSubTab === "mastery") {
     const rows = Object.entries(BRANDS).map(([bk, info]) => {
@@ -2706,10 +3372,10 @@ function openTab(tab) {
   document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (tab === "map") { closeDrawer(); return; }
   if (tab === "book") { openDrawer("🥂 살롱 드 서울 · 시그니처 큐레이션", renderBookContent()); return; }
-  if (tab === "char") { openDrawer("⚔️ 영웅 · 동행 펫 · 장비 강화", renderCharPickerHtml()); return; }
+  if (tab === "char") { openDrawer("🎀 영웅 · 동행 펫 · 마이카페", renderCharPickerHtml()); return; }
   if (tab === "quest") { openDrawer("🏰 수도권 정복 · 도감 · 유물", renderQuestConquestHtml()); return; }
   if (tab === "play") {
-    openDrawer("🐉 보스 레이드 & 미니게임 아레나", renderPlayArenaHtml());
+    openDrawer("🎮 레이드 · 운세퀴즈 · 미니게임", renderPlayArenaHtml());
     if (state.playSubTab === "barista") setupArtCup();
   }
 }
@@ -2791,13 +3457,15 @@ function doCheckin(specificId) {
   });
   refreshCafeLayers();
   reward(first ? 70 + state.combo * 12 : 30, first ? 100 + state.combo * 15 : 45, true);
+  addFever(34);
   showPetBubble(`${getPet().icon} 체크인 완료! ✨`);
   toast(`🏅 [${target.n}] 체크인 완료! (🔥${state.combo}콤보)`);
 }
 
 function openGachaBox() {
   playSfx("gacha");
-  const luckBoost = (state.gear.tumbler - 1) * 0.04 + (state.petId === "p4" ? 0.08 : 0);
+  const fortSsr = (getTodayFortune() && getTodayFortune().buffKey === "ssr") ? 0.09 : 0;
+  const luckBoost = (state.gear.tumbler - 1) * 0.04 + (state.petId === "p4" ? 0.08 : 0) + fortSsr;
   const roll = Math.min(0.99, Math.random() + luckBoost);
   let prize;
   if (roll > 0.82) {
@@ -2939,6 +3607,7 @@ document.addEventListener("click", e => {
     state.beans -= 80;
     state.petAffinity[pet.id] = curAff + 1;
     playSfx("level"); syncHud(); saveState();
+    burstCuteConfetti(10);
     showPetBubble(`💕 맛있다! 친밀도 Lv.${curAff + 1}!`);
     toast(`🐾 ${pet.name} 친밀도 Lv.${curAff + 1} 달성! 패시브 보너스 강화!`);
     openTab("char");
@@ -3015,7 +3684,8 @@ document.addEventListener("click", e => {
     const pw = getHeroPower();
     const pet = getPet();
     const pAff = state.petAffinity[pet.id] || 1;
-    const petDmgMul = (state.petId === "p2" ? 1.2 : 1.0) + (pAff - 1) * 0.04;
+    const fortBossMul = (getTodayFortune() && getTodayFortune().buffKey === "boss") ? 1.25 : 1.0;
+    const petDmgMul = ((state.petId === "p2" ? 1.2 : 1.0) + (pAff - 1) * 0.04) * fortBossMul;
     let dmg = 0;
     if (sk === "basic") {
       dmg = Math.round((pw.atk * 0.88 + Math.random() * 25) * petDmgMul);
@@ -3063,6 +3733,8 @@ document.addEventListener("click", e => {
       const q5 = state.quests.find(q => q.targetType === "BOSS");
       if (q5) q5.progress = 1;
       reward(boss.rewardBeans, boss.rewardXp, true);
+      burstCuteConfetti(18);
+      addFever(45);
       showPetBubble(`🏆 보스 격파! 최고!`);
       toast(`🏆 ${boss.name} 격파! ${boss.relic} 획득!`);
       state.bossIdx = (state.bossIdx + 1) % BOSSES.length;
@@ -3072,6 +3744,73 @@ document.addEventListener("click", e => {
     syncHud(); saveState(); openTab("play");
     const av = document.getElementById("bossAvatar");
     if (av) { av.classList.add("hit"); setTimeout(() => av.classList.remove("hit"), 160); }
+  } else if (act === "buy-furn") {
+    const f = ATELIER_ITEMS.find(x => x.id === actEl.dataset.fid);
+    if (!f || state.atelierOwned.includes(f.id)) return;
+    if (state.beans < f.cost) { toast(`⚠️ 원두가 부족해요 (필요: ${f.cost}🫘)`); return; }
+    state.beans -= f.cost;
+    state.atelierOwned.push(f.id);
+    playSfx("level"); burstCuteConfetti(12);
+    syncHud(); saveState();
+    showPetBubble(`${f.icon} 카페가 예뻐졌어요!`);
+    toast(`🏡 [${f.name}] 배치 완료! 분당 생산량 +${f.rate}🫘!`);
+    openTab("char");
+  } else if (act === "harvest-atelier") {
+    const pending = getPendingAtelierBeans();
+    if (pending <= 0) { toast("☕ 아직 원두가 로스팅 중이에요! 조금만 기다려주세요"); return; }
+    state.atelierLastHarvest = Date.now();
+    reward(pending, Math.round(pending * 0.6), true);
+    burstCuteConfetti(10);
+    toast(`🏡 마이카페 수익 +${pending}🫘 수확 완료!`);
+    openTab("char");
+  } else if (act === "draw-fortune") {
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const seed = Number(todayStr.replace(/-/g, "")) + state.lv;
+    state.fortuneDate = todayStr;
+    state.fortuneIdx = seed % FORTUNES.length;
+    const f = getTodayFortune();
+    reward(90, 90, true);
+    burstCuteConfetti(14);
+    showPetBubble(`🔮 ${f.buffTxt}!`);
+    toast(`🔮 [${f.title}] 뽑기 완료! (+90🫘 · ${f.buffTxt})`);
+    openTab("play");
+  } else if (act === "go-fortune-st") {
+    const st = STATIONS.find(x => x.name === actEl.dataset.st);
+    if (st) {
+      movePlayerTo(st.lat, st.lng, 15.2, false);
+      closeDrawer();
+      showPetBubble(`🔮 행운역 ${st.name} 도착!`);
+      toast(`🚀 오늘의 행운역 [${st.name}역]으로 순간이동!`);
+    }
+  } else if (act === "ans-quiz") {
+    const idx = Number(actEl.dataset.idx);
+    const qObj = CAFE_QUIZZES[state.quizIdx % CAFE_QUIZZES.length];
+    if (idx === qObj.ans) {
+      state.quizStreak += 1;
+      state.quizCorrect += 1;
+      state.quizIdx = (state.quizIdx + 1) % CAFE_QUIZZES.length;
+      const gain = 70 + Math.min(80, state.quizStreak * 15);
+      addFever(25);
+      reward(gain, 85, true);
+      burstCuteConfetti(8);
+      toast(`🎉 정답! (${state.quizStreak}연속 정답 · +${gain}🫘)`);
+    } else {
+      state.quizStreak = 0;
+      playSfx("coin");
+      toast(`💡 아쉽지만 오답! 정답은 [${qObj.opts[qObj.ans]}]이에요`);
+      state.quizIdx = (state.quizIdx + 1) % CAFE_QUIZZES.length;
+      saveState();
+    }
+    openTab("play");
+  } else if (act === "claim-ach") {
+    const a = ACHIEVEMENTS.find(x => x.id === actEl.dataset.aid);
+    if (a && a.check(state) && !state.claimedAch.includes(a.id)) {
+      state.claimedAch.push(a.id);
+      reward(a.reward, 150, true);
+      burstCuteConfetti(16);
+      toast(`🏅 업적 [${a.title}] 보상 +${a.reward}🫘 수령!`);
+      openTab("quest");
+    }
   } else if (act === "f-mood") {
     state.moodFilter = actEl.dataset.v; refreshCafeLayers(); openTab("book");
   } else if (act === "f-age") {
