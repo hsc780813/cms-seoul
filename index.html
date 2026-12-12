@@ -2017,12 +2017,12 @@
      SMOOTH ZOOM & HIGH-DPI ANTI-PIXELATION POLISH
      ============================================================== */
   #map, #map canvas {
-    image-rendering: auto !important;
-    will-change: transform;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    transform: translateZ(0);
   }
   .focus-cafe-marker, .pet-map-marker, .hero-map-marker {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
   }
 
 </style>
@@ -2111,7 +2111,7 @@
     <button class="t-btn" data-tab="share"><span class="ic">💌</span><span>공유</span></button>
   </nav>
 
-  <div class="credit">hsc780813@gmail.com</div>
+  <div class="credit">hsc780813@gmail.com, All right reserved</div>
 
   <div class="drawer-bg" id="drawerBg">
     <div class="drawer-box" id="drawerBox">
@@ -3049,7 +3049,7 @@ function registerMapSprites() {
       }
 
       g.restore();
-      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 4 });
+      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 6 });
     });
   });
 
@@ -3098,7 +3098,7 @@ function registerMapSprites() {
     g.fillText(label, 28, h / 2 + 1);
 
     g.restore();
-    map.addImage(id, g.getImageData(0, 0, w * 2, h * 2), { pixelRatio: 4 });
+    map.addImage(id, g.getImageData(0, 0, w * 2, h * 2), { pixelRatio: 6 });
   });
 
   // 3. Field Treasure / Golden Bean Drop Sprite on 3D Map!
@@ -3413,7 +3413,7 @@ function initMap() {
         "icon-image": ["get", "iconId"],
         "icon-anchor": "bottom",
         "icon-offset": [0, -14],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.76, 13, 0.96, 16, 1.08],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.66, 13, 0.82, 16, 0.92],
         "icon-allow-overlap": ["step", ["zoom"], false, 13.5, true],
         "icon-ignore-placement": ["step", ["zoom"], false, 13.5, true]
       }
@@ -3466,7 +3466,7 @@ function initMap() {
       minzoom: 11.8,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.68, 14.0, 0.88, 16.5, 1.0],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 11.8, 0.56, 14.0, 0.72, 16.5, 0.82],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true
       }
