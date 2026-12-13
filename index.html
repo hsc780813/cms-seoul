@@ -4050,71 +4050,111 @@ function buildCafeGeoJSON() {
 
 // Register crisp 2x Canvas Brand Pin Sprites & Korean Station Labels directly into MapLibre WebGL!
 function registerMapSprites() {
-  // 1. High-DPI Brand Logo Teardrop Pin Sprites (normal + visited gold-check)
+  // 1. High-Contrast Anime Jewel Circular Store Medallions (Luminous Aura + Cel Outline + ✦ Sparkle!)
+  const drawAnimeSparkle = (ctx, sx, sy, rad, fill) => {
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.fillStyle = fill || "#FFFBEB";
+    ctx.beginPath();
+    ctx.moveTo(0, -rad);
+    ctx.quadraticCurveTo(rad * 0.16, -rad * 0.16, rad, 0);
+    ctx.quadraticCurveTo(rad * 0.16, rad * 0.16, 0, rad);
+    ctx.quadraticCurveTo(-rad * 0.16, rad * 0.16, -rad, 0);
+    ctx.quadraticCurveTo(-rad * 0.16, -rad * 0.16, 0, -rad);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
   Object.entries(BRANDS).forEach(([bname, info]) => {
     [false, true].forEach(isVisited => {
       const id = (isVisited ? "pin_v_" : "pin_") + bname;
       if (map.hasImage(id)) return;
-      const sz = 192;
+      const sz = 240;
       const c = document.createElement("canvas");
       c.width = sz; c.height = sz;
       const g = c.getContext("2d");
       g.save();
-      g.scale(2.4, 2.4);
+      g.scale(2.5, 2.5); // logical 96 x 96
 
-      const cx = 40, cy = 34, r = 24.5;
+      const cx = 48, cy = 48, r = 27.5;
+      const glowColor = isVisited ? "#10B981" : (info.bg === "#FFFFFF" ? "#00A3E0" : info.bg);
 
-      // Soft ground shadow
-      g.fillStyle = "rgba(35, 22, 14, 0.22)";
-      g.beginPath(); g.ellipse(cx, 73, 12.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+      // (a) Soft luminous radial aura behind circle so it pops off busy street maps
+      const aura = g.createRadialGradient(cx, cy, r * 0.72, cx, cy, r + 15);
+      aura.addColorStop(0, glowColor);
+      aura.addColorStop(0.55, "rgba(255, 255, 255, 0.45)");
+      aura.addColorStop(1, "rgba(255, 255, 255, 0)");
+      g.save();
+      g.globalAlpha = 0.58;
+      g.fillStyle = aura;
+      g.beginPath(); g.arc(cx, cy, r + 15, 0, Math.PI * 2); g.fill();
+      g.restore();
 
-      // Pin bottom pointer triangle
-      const outerStroke = isVisited ? "#10B981" : (info.ring || "#FFFFFF");
-      g.fillStyle = outerStroke;
-      g.beginPath();
-      g.moveTo(cx - 9.5, cy + 17);
-      g.lineTo(cx, 71);
-      g.lineTo(cx + 9.5, cy + 17);
-      g.closePath(); g.fill();
+      // (b) Crisp anime drop shadow lifting the circle off the map
+      g.fillStyle = "rgba(22, 14, 12, 0.34)";
+      g.beginPath(); g.arc(cx, cy + 4.8, r + 5.2, 0, Math.PI * 2); g.fill();
 
-      // Clean white outer rim + hair-thin border so pins look sleek and readable
-      g.fillStyle = "rgba(30, 20, 15, 0.16)";
-      g.beginPath(); g.arc(cx, cy, r + 4.2, 0, Math.PI * 2); g.fill();
-      g.fillStyle = outerStroke;
-      g.beginPath(); g.arc(cx, cy, r + 3.4, 0, Math.PI * 2); g.fill();
+      // (c) Anime cel-shaded dark ink outer ring (high contrast against white/beige roads!)
+      g.fillStyle = "#261A16";
+      g.beginPath(); g.arc(cx, cy, r + 6.2, 0, Math.PI * 2); g.fill();
 
-      // Brand primary circular fill
+      // (d) Bright pure-white thick outer rim
+      g.fillStyle = "#FFFFFF";
+      g.beginPath(); g.arc(cx, cy, r + 4.4, 0, Math.PI * 2); g.fill();
+
+      // (e) Inner golden / emerald jewel bezel ring
+      g.fillStyle = isVisited ? "#34D399" : "#FDE68A";
+      g.beginPath(); g.arc(cx, cy, r + 1.5, 0, Math.PI * 2); g.fill();
+
+      // (f) Vibrant brand primary circular fill
       g.fillStyle = info.bg;
       g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
 
-      // Subtle glossy sheen (kept gentle on white Blue Bottle)
+      // (g) Anime 3D jewel lighting (top-left glossy highlight + subtle bottom rim depth)
       if (info.bg !== "#FFFFFF") {
-        const hi = g.createRadialGradient(cx - 8, cy - 9, 2, cx, cy, r);
-        hi.addColorStop(0, "rgba(255,255,255,0.34)");
-        hi.addColorStop(0.55, "rgba(255,255,255,0.03)");
-        hi.addColorStop(1, "rgba(0,0,0,0.14)");
+        const hi = g.createRadialGradient(cx - 10, cy - 11, 2, cx, cy, r);
+        hi.addColorStop(0, "rgba(255,255,255,0.44)");
+        hi.addColorStop(0.48, "rgba(255,255,255,0.06)");
+        hi.addColorStop(1, "rgba(0,0,0,0.22)");
         g.fillStyle = hi;
         g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+
+        // Crisp anime specular bean glint on upper-left arc
+        g.save();
+        g.translate(cx - 11.5, cy - 13.5);
+        g.rotate(-0.62);
+        g.fillStyle = "rgba(255,255,255,0.48)";
+        g.beginPath(); g.ellipse(0, 0, 7.2, 3.1, 0, 0, Math.PI * 2); g.fill();
+        g.restore();
       } else {
-        g.strokeStyle = "#00A3E0"; g.lineWidth = 2.4;
-        g.beginPath(); g.arc(cx, cy, r - 1.2, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = "#00A3E0"; g.lineWidth = 3.0;
+        g.beginPath(); g.arc(cx, cy, r - 1.5, 0, Math.PI * 2); g.stroke();
       }
 
-      // Draw crisp custom brand logo emblem!
-      drawCanvasBrandLogo(g, bname, cx, cy);
+      // (h) Draw scaled-up, crisp custom brand logo emblem!
+      g.save();
+      g.translate(cx, cy);
+      g.scale(1.16, 1.16);
+      drawCanvasBrandLogo(g, bname, 0, 0);
+      g.restore();
 
-      // Visited emerald-gold badge
+      // (i) Signature Anime 4-Point Sparkle (✦) glinting at upper-right rim!
+      drawAnimeSparkle(g, cx + 22, cy - 22, 9.5, "#FDE047");
+      drawAnimeSparkle(g, cx + 22, cy - 22, 6.2, "#FFFFFF");
+
+      // (j) Visited emerald-gold badge at lower-right
       if (isVisited) {
         g.fillStyle = "#10B981";
-        g.beginPath(); g.arc(cx + 17.5, cy - 17.5, 9.2, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.2; g.stroke();
-        g.fillStyle = "#FFFFFF"; g.font = "900 11px sans-serif";
+        g.beginPath(); g.arc(cx + 20, cy + 20, 10.2, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.4; g.stroke();
+        g.fillStyle = "#FFFFFF"; g.font = "900 12px sans-serif";
         g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillText("✓", cx + 17.5, cy - 17);
+        g.fillText("✓", cx + 20, cy + 20.5);
       }
 
       g.restore();
-      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 5.0 });
+      map.addImage(id, g.getImageData(0, 0, sz, sz), { pixelRatio: 3.6 });
     });
   });
 
@@ -4260,6 +4300,7 @@ function refreshCafeLayers() {
   if (!map || !map.getSource("cafes-src")) return;
   const data = buildCafeGeoJSON();
   map.getSource("cafes-src").setData(data.points);
+  window.__sparkleTs = 0;
 
   syncFocusCafeMarker();
 }
@@ -5283,8 +5324,8 @@ function initMap() {
         }
       },
       layers: [
-        { id: "kr-base", type: "raster", source: "kr-osm", layout: { visibility: state.mapStyle === "esri" ? "none" : "visible" }, paint: { "raster-opacity": 0.96, "raster-resampling": "linear", "raster-fade-duration": 160 } },
-        { id: "kr-base-alt", type: "raster", source: "kr-esri", layout: { visibility: state.mapStyle === "esri" ? "visible" : "none" }, paint: { "raster-opacity": 0.96, "raster-resampling": "linear", "raster-fade-duration": 160 } }
+        { id: "kr-base", type: "raster", source: "kr-osm", layout: { visibility: state.mapStyle === "esri" ? "none" : "visible" }, paint: { "raster-opacity": 0.94, "raster-saturation": -0.22, "raster-contrast": -0.05, "raster-resampling": "linear", "raster-fade-duration": 160 } },
+        { id: "kr-base-alt", type: "raster", source: "kr-esri", layout: { visibility: state.mapStyle === "esri" ? "visible" : "none" }, paint: { "raster-opacity": 0.94, "raster-saturation": -0.20, "raster-contrast": -0.04, "raster-resampling": "linear", "raster-fade-duration": 160 } }
       ]
     }
   });
@@ -5332,70 +5373,94 @@ function initMap() {
     const initCafeData = buildCafeGeoJSON();
     map.addSource("cafes-src", { type: "geojson", data: initCafeData.points });
 
+    // Anime Breathing Luminous Aura under every circular store marker
+    map.addLayer({
+      id: "cafes-pulse-glow", type: "circle", source: "cafes-src",
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 9, 12.6, 15, 15.0, 24, 17.5, 31],
+        "circle-color": ["get", "c"],
+        "circle-opacity": 0.30,
+        "circle-blur": 0.65
+      }
+    });
+
+    // Anime Expanding Sonar / Radar Pulse Ring radiating from circular store markers!
+    map.addLayer({
+      id: "cafes-pulse-wave", type: "circle", source: "cafes-src",
+      minzoom: 11.4,
+      paint: {
+        "circle-radius": 18,
+        "circle-color": "rgba(255, 255, 255, 0)",
+        "circle-stroke-color": ["get", "c"],
+        "circle-stroke-width": 2.4,
+        "circle-stroke-opacity": 0.72
+      }
+    });
+
     map.addLayer({
       id: "cafes-focus-halo", type: "circle", source: "cafes-src",
       filter: ["==", ["get", "focused"], 1],
       paint: {
-        "circle-radius": 24,
-        "circle-color": "rgba(225, 29, 72, 0.25)",
+        "circle-radius": 32,
+        "circle-color": "rgba(225, 29, 72, 0.28)",
         "circle-stroke-color": "#E11D48",
-        "circle-stroke-width": 3.0
+        "circle-stroke-width": 3.5
       }
     });
 
-    // Stage 1 (Wide Zoom < 12.8): Clean, balanced color dots so subway lines & roads stay crystal clear
+    // Stage 1 (Wide Zoom < 12.8): Vivid high-contrast glowing circular beacons!
     map.addLayer({
       id: "cafes-circle", type: "circle", source: "cafes-src",
       maxzoom: 12.8,
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 2.8, 11.2, 3.8, 12.7, 4.6],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9.2, 4.4, 11.2, 5.8, 12.7, 7.4],
         "circle-color": ["get", "c"],
-        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.2, 0.90, 12.8, 0.0],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.2, 0.96, 12.8, 0.0],
         "circle-stroke-color": "#FFFFFF",
-        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.2, 0.95, 12.8, 0.0],
-        "circle-stroke-width": 1.3
+        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.2, 1.0, 12.8, 0.0],
+        "circle-stroke-width": 2.2
       }
     });
 
-    // Subtle helper dots under auto-spaced pins (scales with zoom & screen ratio)
+    // Bright bordered circles under auto-spaced pins so dense clusters remain clearly visible
     map.addLayer({
       id: "cafes-subdot", type: "circle", source: "cafes-src",
       minzoom: 12.6,
-      maxzoom: 16.8,
+      maxzoom: 17.4,
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.6, 2.4, 15.0, 3.0, 16.8, 3.4],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.6, 4.4, 15.0, 5.6, 17.4, 6.4],
         "circle-color": ["get", "c"],
-        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.72, 16.4, 0.55, 16.8, 0.0],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.92, 16.8, 0.78, 17.4, 0.0],
         "circle-stroke-color": "#FFFFFF",
-        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.85, 16.8, 0.0],
-        "circle-stroke-width": 1.1
+        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.98, 17.4, 0.0],
+        "circle-stroke-width": 2.0
       }
     });
 
-    // Stage 2 (District Zoom 12.6 ~ 14.4): Responsive auto-spaced Brand Pins (ZERO overlap!)
+    // Stage 2 (District Zoom 12.6 ~ 14.4): Prominent Anime Jewel Circular Pins
     map.addLayer({
       id: "cafes-pin", type: "symbol", source: "cafes-src",
       minzoom: 12.6,
       maxzoom: 14.4,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.44, 13.5, 0.52, 14.4, 0.60],
-        "icon-padding": 3,
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.56, 13.5, 0.66, 14.4, 0.76],
+        "icon-padding": 1,
         "icon-allow-overlap": false,
         "icon-ignore-placement": false
       }
     });
 
-    // Stage 3 (Street Zoom >= 14.4): Responsive Zoom-Scaled Brand Pins (NEVER overlap!)
+    // Stage 3 (Street Zoom >= 14.4): Prominent Zoom-Scaled Anime Jewel Circular Pins!
     map.addLayer({
       id: "cafes-pin-close", type: "symbol", source: "cafes-src",
       minzoom: 14.4,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14.4, 0.56, 15.5, 0.66, 16.8, 0.78, 18.2, 0.90],
-        "icon-padding": 3,
-        "icon-allow-overlap": false,
-        "icon-ignore-placement": false
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14.4, 0.68, 15.5, 0.80, 16.8, 0.92, 18.2, 1.04],
+        "icon-padding": 1,
+        "icon-allow-overlap": ["step", ["zoom"], false, 16.0, true],
+        "icon-ignore-placement": ["step", ["zoom"], false, 16.0, true]
       }
     });
 
@@ -5440,7 +5505,7 @@ function initMap() {
 
     // Unified mobile-friendly click handler: cafes -> field drops -> stations -> walk!
     map.on("click", e => {
-      const pad = 16;
+      const pad = 20;
       const bbox = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
 
       // 1) If user tapped directly on a visible brand pin or focused pin
@@ -5627,6 +5692,92 @@ function animateWeather(t) {
       wCtx.beginPath(); wCtx.ellipse(p.x, p.y, p.r * 1.3, p.r * 0.7, t * 0.002 + p.ph, 0, Math.PI * 2); wCtx.fill();
     }
   });
+
+  // Anime Twinkling Sparkles & GPU Concentric Radar Pulse for Circular Store Markers!
+  try {
+    if (map && map.loaded && map.loaded() && !document.hidden) {
+      const z = map.getZoom();
+      // 1) Update WebGL pulse ring & gentle floating bounce (~28fps throttled for silky performance)
+      if (!window.__cafePulseLast || (t - window.__cafePulseLast) >= 36) {
+        window.__cafePulseLast = t;
+        const cycle = (t % 1900) / 1900; // 0 -> 1 repeating anime radar wave
+        const easeOut = 1 - Math.pow(1 - cycle, 2.2);
+        const baseR = z < 12.6 ? 7 : (z < 14.4 ? 14 : (z < 16.0 ? 19 : 24));
+        const waveR = +(baseR + easeOut * (z < 13.0 ? 13 : 19)).toFixed(1);
+        const waveOp = +Math.max(0, (1 - cycle) * 0.88).toFixed(2);
+        const glowOp = +(0.24 + 0.16 * (0.5 + 0.5 * Math.sin(t * 0.0038))).toFixed(2);
+        const bobY = +(-1.8 + Math.sin(t * 0.0042) * 2.2).toFixed(2);
+
+        if (map.getLayer("cafes-pulse-wave")) {
+          map.setPaintProperty("cafes-pulse-wave", "circle-radius", waveR);
+          map.setPaintProperty("cafes-pulse-wave", "circle-stroke-opacity", waveOp);
+          map.setPaintProperty("cafes-pulse-wave", "circle-stroke-width", +(2.8 - easeOut * 1.4).toFixed(2));
+        }
+        if (map.getLayer("cafes-pulse-glow")) {
+          map.setPaintProperty("cafes-pulse-glow", "circle-opacity", glowOp);
+        }
+        if (map.getLayer("cafes-focus-halo")) {
+          map.setPaintProperty("cafes-focus-halo", "circle-radius", +(26 + easeOut * 18).toFixed(1));
+          map.setPaintProperty("cafes-focus-halo", "circle-stroke-opacity", +Math.max(0.15, 1 - cycle).toFixed(2));
+        }
+        if (z >= 12.6 && map.getLayer("cafes-pin")) {
+          map.setLayoutProperty("cafes-pin", "icon-offset", [0, bobY]);
+        }
+        if (z >= 14.4 && map.getLayer("cafes-pin-close")) {
+          map.setLayoutProperty("cafes-pin-close", "icon-offset", [0, bobY]);
+        }
+      }
+
+      // 2) Draw Anime 4-Point Twinkling Sparkles (✦) glinting around visible circular store badges!
+      if (z >= 13.0 && !document.getElementById("drawerBg")?.classList.contains("open")) {
+        if (!window.__sparkleCafes || !window.__sparkleTs || (t - window.__sparkleTs) > 450) {
+          window.__sparkleTs = t;
+          const b = map.getBounds();
+          const sw = b.getSouthWest(), ne = b.getNorthEast();
+          const inView = [];
+          for (let i = 0; i < CAFES.length; i++) {
+            const cf = CAFES[i];
+            if (cf.lat < sw.lat || cf.lat > ne.lat || cf.lng < sw.lng || cf.lng > ne.lng) continue;
+            if (!matchesFilter(cf)) continue;
+            inView.push(cf);
+            if (inView.length >= 22) break;
+          }
+          window.__sparkleCafes = inView;
+        }
+        const list = window.__sparkleCafes;
+        const rOff = z >= 15.5 ? 16 : 12;
+        for (let i = 0; i < list.length; i++) {
+          const cf = list[i];
+          const pt = map.project([cf.lng, cf.lat]);
+          if (pt.x < 10 || pt.x > W - 10 || pt.y < 60 || pt.y > H - 70) continue;
+          const phase = t * 0.0055 + i * 1.37;
+          const tw = Math.pow(Math.max(0, Math.sin(phase)), 3);
+          if (tw < 0.08) continue;
+          const sx = pt.x + Math.cos(i * 2.1) * rOff;
+          const sy = pt.y - rOff * 0.85 + Math.sin(phase * 0.5) * 3;
+          const sr = (3.5 + tw * 6.2);
+          wCtx.save();
+          wCtx.translate(sx, sy);
+          wCtx.globalAlpha = 0.45 + tw * 0.55;
+          wCtx.fillStyle = "#FEF08A";
+          wCtx.beginPath();
+          wCtx.moveTo(0, -sr);
+          wCtx.quadraticCurveTo(sr * 0.18, -sr * 0.18, sr, 0);
+          wCtx.quadraticCurveTo(sr * 0.18, sr * 0.18, 0, sr);
+          wCtx.quadraticCurveTo(-sr * 0.18, sr * 0.18, -sr, 0);
+          wCtx.quadraticCurveTo(-sr * 0.18, -sr * 0.18, 0, -sr);
+          wCtx.closePath();
+          wCtx.fill();
+          wCtx.fillStyle = "#FFFFFF";
+          wCtx.beginPath();
+          wCtx.arc(0, 0, sr * 0.28, 0, Math.PI * 2);
+          wCtx.fill();
+          wCtx.restore();
+        }
+      }
+    }
+  } catch (e) {}
+
   requestAnimationFrame(animateWeather);
 }
 requestAnimationFrame(animateWeather);
@@ -9109,23 +9260,23 @@ function getResponsivePinScale() {
 
 function syncResponsivePinSizes() {
   if (!map) return;
-  const k = getResponsivePinScale();
+  const k = Math.max(0.84, Math.min(1.12, getResponsivePinScale() * 1.12));
   try {
     if (map.getLayer("cafes-pin")) {
       map.setLayoutProperty("cafes-pin", "icon-size", [
         "interpolate", ["linear"], ["zoom"],
-        12.6, +(0.44 * k).toFixed(3),
-        13.5, +(0.52 * k).toFixed(3),
-        14.4, +(0.60 * k).toFixed(3)
+        12.6, +(0.54 * k).toFixed(3),
+        13.5, +(0.64 * k).toFixed(3),
+        14.4, +(0.74 * k).toFixed(3)
       ]);
     }
     if (map.getLayer("cafes-pin-close")) {
       map.setLayoutProperty("cafes-pin-close", "icon-size", [
         "interpolate", ["linear"], ["zoom"],
-        14.4, +(0.56 * k).toFixed(3),
-        15.5, +(0.66 * k).toFixed(3),
-        16.8, +(0.78 * k).toFixed(3),
-        18.2, +(0.90 * k).toFixed(3)
+        14.4, +(0.66 * k).toFixed(3),
+        15.5, +(0.78 * k).toFixed(3),
+        16.8, +(0.90 * k).toFixed(3),
+        18.2, +(1.02 * k).toFixed(3)
       ]);
     }
   } catch (e) {}
