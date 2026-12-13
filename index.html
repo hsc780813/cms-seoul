@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Cafe♡Metro" />
 <meta name="theme-color" content="#FFF6EC" />
 <title>Cafe♡Metro · 서울·경기 3D 카페지도</title>
 <link rel="manifest" href="manifest.json" />
@@ -2239,6 +2241,290 @@
   body.has-all-stores.has-spot-focus .toast-bar { top: calc(var(--hud-bottom) + 80px); }
   .hud-hidden .all-stores-pill { opacity: 0; pointer-events: none !important; }
 
+
+  /* ==============================================================
+     LUXURY COLLAPSIBLE TOP MENU & ADDRESS-BAR-FREE FULLSCREEN UI
+     ============================================================== */
+  html, body, #app {
+    height: var(--app-h, 100dvh);
+  }
+  .top-hud {
+    top: calc(var(--safe-top) + 8px) !important;
+    left: 10px !important;
+    right: 10px !important;
+    gap: 0 !important;
+    z-index: 36;
+  }
+  .hud-compact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    background: linear-gradient(135deg, rgba(255, 253, 250, 0.90), rgba(255, 245, 238, 0.86));
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1.5px solid rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+    padding: 4px 6px 4px 5px;
+    box-shadow: 0 10px 26px rgba(74, 52, 42, 0.14), 0 2px 0 rgba(244, 206, 182, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    pointer-events: auto;
+    min-height: 44px;
+  }
+  .hud-mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .hud-mini-profile .avatar-ring {
+    width: 34px !important;
+    height: 34px !important;
+    border-width: 2px;
+  }
+  .hud-mini-profile .hud-pet-badge {
+    width: 15px; height: 15px; font-size: 9px; right: -2px; bottom: -2px;
+  }
+  .hud-mini-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .hud-mini-name {
+    font-family: "Jua", "Gowun Dodum", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    color: #4A3228;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .hud-mini-beans {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #8A5A44;
+    background: rgba(255, 241, 226, 0.9);
+    border: 1px solid rgba(246, 206, 178, 0.85);
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 380px) {
+    .hud-mini-beans { display: none; }
+  }
+  .hud-quick-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .hud-ic-btn {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(246, 214, 192, 0.92);
+    background: rgba(255, 255, 255, 0.92);
+    color: #4A3B32;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-shadow: 0 2px 6px rgba(130, 88, 64, 0.10);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+  }
+  .hud-ic-btn:active { transform: scale(0.91); }
+  .hud-ic-btn.on {
+    background: linear-gradient(135deg, #2EC4B6, #1EA896);
+    border-color: #B2F5EA;
+    color: #FFF;
+  }
+  .hud-ic-btn.fs-on {
+    background: linear-gradient(135deg, #6366F1, #4F46E5);
+    border-color: #C7D2FE;
+    color: #FFF;
+  }
+  .hud-toggle-pill {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 214, 229, 0.95);
+    background: linear-gradient(135deg, #FF7EA5, #FF5885);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 4px 12px rgba(255, 88, 133, 0.30);
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+  .hud-toggle-pill:active { transform: scale(0.92); }
+  .hud-toggle-pill .chev {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .top-hud:not(.collapsed) .hud-toggle-pill {
+    background: linear-gradient(135deg, #4A3B32, #6B5244);
+    border-color: #E7D5C6;
+    box-shadow: 0 4px 10px rgba(74, 59, 50, 0.24);
+  }
+  .top-hud:not(.collapsed) .hud-toggle-pill .chev {
+    transform: rotate(180deg);
+  }
+
+  /* Luxury Frosted Expandable Panel */
+  .hud-expand-panel {
+    margin-top: 7px;
+    background: linear-gradient(180deg, rgba(255, 253, 250, 0.94), rgba(255, 247, 241, 0.92));
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    padding: 10px 10px 6px;
+    box-shadow: 0 16px 36px rgba(74, 52, 42, 0.17), inset 0 1px 0 #FFF;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    pointer-events: auto;
+    max-height: 360px;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transform-origin: top center;
+    transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.20s ease,
+                transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                padding 0.24s ease,
+                margin 0.24s ease,
+                border-color 0.2s ease;
+    overflow: visible;
+  }
+  .top-hud.collapsed .hud-expand-panel {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    border-color: transparent;
+    box-shadow: none;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hud-sub-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #7C5846;
+  }
+  .hud-sub-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .hud-tools-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 1px 0;
+  }
+  .hud-tools-row::-webkit-scrollbar { display: none; }
+  .hud-tools-row .rpg-pill {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 10.8px;
+    box-shadow: 0 2px 6px rgba(176, 128, 96, 0.10);
+    border-width: 1.5px;
+  }
+  .hud-tools-row .rpg-pill.line-on {
+    background: linear-gradient(135deg, #0F766E, #14B8A6);
+    border-color: #99F6E4;
+    color: #FFF;
+  }
+  .hud-fold-handle {
+    margin: 0 auto;
+    border: none;
+    background: rgba(242, 214, 196, 0.45);
+    color: #8A6554;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .hud-fold-handle:active { transform: scale(0.94); }
+
+  /* Address-Bar-Free Shortcut & In-App Browser Escape Floating Pill */
+  .shortcut-fs-bar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--safe-bottom) + 74px);
+    transform: translateX(-50%);
+    z-index: 72;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.94), rgba(88, 28, 135, 0.94));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(253, 230, 138, 0.85);
+    border-radius: 999px;
+    padding: 6px 10px 6px 13px;
+    box-shadow: 0 12px 28px rgba(30, 27, 75, 0.36);
+    max-width: 94vw;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .shortcut-fs-bar.show { display: flex; }
+  .shortcut-fs-bar .sfs-txt {
+    font-size: 11px;
+    font-weight: 900;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .shortcut-fs-bar .sfs-btn {
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FACC15, #F59E0B);
+    color: #3A2208;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 4px 9px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .shortcut-fs-bar .sfs-x {
+    border: none;
+    background: rgba(255,255,255,0.18);
+    color: #FFF;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hud-hidden .shortcut-fs-bar { opacity: 0; pointer-events: none !important; }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2251,42 +2537,66 @@
 
   <button class="restore-hud" id="showHudBtn">👁️ 메뉴 보기</button>
 
-  <div class="top-hud">
-    <div class="status-row">
-      <div class="rpg-profile" id="profileOpen" title="영웅 · 장비 · 동행 애완동물 관리">
+  <div class="top-hud collapsed" id="topHud">
+    <div class="hud-compact-bar">
+      <div class="hud-mini-profile" id="profileOpen" title="영웅 · 장비 · 동행 애완동물 관리">
         <div class="avatar-wrap">
           <div class="avatar-ring"><img id="hudCharImg" alt="캐릭터" /></div>
           <div class="hud-pet-badge" id="hudPetBadge" title="동행 펫">🐈‍⬛</div>
         </div>
-        <div class="p-info">
-          <div class="p-name"><span id="hudCharName">모카</span> <span class="lv-badge">Lv.<span id="hudLv">1</span></span></div>
-          <div class="bar-group">
-            <div class="xp-bar"><div class="xp-fill" id="hudXpFill"></div></div>
-            <span id="hudTitle">견습 바리스타</span>
-          </div>
-          <div class="p-stat">🫘<span id="hudBeans">350</span>·🏅<span id="hudStamps">1</span>·👟<span id="hudSteps">0</span>보</div>
+        <div class="hud-mini-meta">
+          <span class="hud-mini-name" id="hudCharName">모카</span>
+          <span class="lv-badge">Lv.<span id="hudLv">1</span></span>
+          <span class="hud-mini-beans">🫘<span id="hudBeans">350</span></span>
         </div>
       </div>
 
-      <div class="top-tools-dock">
+      <div class="hud-quick-actions">
+        <button class="hud-ic-btn" id="quickSearchBtn" title="역·매장 검색 펼치기" aria-label="검색">🔍</button>
+        <button class="hud-ic-btn" id="fullscreenBtn" title="상단 주소창 없이 전체화면 보기" aria-label="전체화면">⛶</button>
+        <button class="hud-ic-btn on" id="tiltToggleBtn" title="2D/3D 입체 전환">3D</button>
+        <button class="hud-toggle-pill" id="hudCollapseBtn" title="상단 메뉴 접기/펼치기" aria-expanded="false">
+          <span id="hudToggleTxt">메뉴</span><span class="chev">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-expand-panel" id="hudExpandPanel">
+      <div class="hud-sub-status">
+        <div class="hud-sub-left">
+          <div class="xp-bar"><div class="xp-fill" id="hudXpFill"></div></div>
+          <span id="hudTitle">견습 바리스타</span>
+        </div>
+        <div>🏅<span id="hudStamps">1</span> · 👟<span id="hudSteps">0</span>보</div>
+      </div>
+
+      <div class="hud-tools-row">
         <button class="rpg-pill settings-pill" id="topSettingsBtn" title="앱 설정 · 개인정보처리방침 · 권한 관리">⚙️ 설정</button>
-        <button class="rpg-pill tilt-btn on" id="tiltToggleBtn" title="2D/3D 입체 전환">🧊 3D</button>
         <button class="rpg-pill sky-pill" id="skyCycleBtn" title="날씨·낮/노을/밤 테마"><span id="skyIco">☀️</span><span id="skyTxt">12°C</span></button>
-        <button class="rpg-pill icon-only" id="sfxBtn" title="효과음">🔊</button>
-        <button class="rpg-pill icon-only" id="hideHudBtn" title="지도만 보기">👁️</button>
+        <button class="rpg-pill line-on" id="metroLineToggleBtn" title="지하철 노선선 표시 켜기/끄기">🚇 노선</button>
+        <button class="rpg-pill" id="sfxBtn" title="효과음">🔊</button>
+        <button class="rpg-pill" id="hideHudBtn" title="지도만 보기">👁️ 지도만</button>
       </div>
-    </div>
 
-    <div class="search-wrap">
-      <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="searchBoxInput" placeholder="역 · 카페 · 브런치 · 고급레스토랑 검색" />
-        <button class="x-btn" id="clearSearchBtn">✕</button>
+      <div class="search-wrap">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchBoxInput" placeholder="역 · 카페 · 브런치 · 고급레스토랑 검색" />
+          <button class="x-btn" id="clearSearchBtn">✕</button>
+        </div>
+        <div class="search-list" id="searchList"></div>
       </div>
-      <div class="search-list" id="searchList"></div>
-    </div>
 
-    <div class="brand-strip" id="brandStrip"></div>
+      <div class="brand-strip" id="brandStrip"></div>
+
+      <button class="hud-fold-handle" id="hudFoldHandle" type="button">▲ 메뉴 접기</button>
+    </div>
+  </div>
+
+  <div class="shortcut-fs-bar" id="shortcutFsBar">
+    <span class="sfs-txt" id="shortcutFsTxt">⛶ 주소창 없이 전체화면으로 보기</span>
+    <button class="sfs-btn" id="shortcutFsActBtn" type="button">전체화면</button>
+    <button class="sfs-x" id="shortcutFsCloseBtn" type="button" aria-label="닫기">✕</button>
   </div>
 
   <div class="all-stores-pill" id="allStoresPill">
@@ -3467,7 +3777,6 @@ function buildStation3DGeoJSON() {
 function buildCafeGeoJSON() {
   const visible = CAFES.filter(matchesFilter);
   const points = [];
-  const stems = [];
 
   for (const cf of visible) {
     const visited = state.visitedIds.has(cf.id) ? 1 : 0;
@@ -3483,22 +3792,9 @@ function buildCafeGeoJSON() {
       },
       geometry: { type: "Point", coordinates: [cf.lng, cf.lat] }
     });
-
-    // Stick connector line ONLY for cafes inside subway station (`cf.st === 1`)!
-    if (cf.st === 1) {
-      stems.push({
-        type: "Feature",
-        properties: { color: visited ? "#059669" : cf.c },
-        geometry: {
-          type: "LineString",
-          coordinates: [[cf.slng, cf.slat], [cf.lng, cf.lat]]
-        }
-      });
-    }
   }
   return {
-    points: { type: "FeatureCollection", features: points },
-    stems: { type: "FeatureCollection", features: stems }
+    points: { type: "FeatureCollection", features: points }
   };
 }
 
@@ -3666,7 +3962,7 @@ function refreshCafeLayers() {
   if (!map || !map.getSource("cafes-src")) return;
   const data = buildCafeGeoJSON();
   map.getSource("cafes-src").setData(data.points);
-  map.getSource("stems-src").setData(data.stems);
+
   syncFocusCafeMarker();
 }
 
@@ -3842,7 +4138,7 @@ async function fetchLiveNearbyCafes(lat, lng) {
 }
 
 
-const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label", "cafe-stems"];
+const SUBWAY_LAYER_IDS = ["stations-label"];
 const SEOUL_GYEONGGI_BOUNDS = { minLat: 36.88, maxLat: 38.28, minLng: 126.35, maxLng: 127.88 };
 const KAKAO_JS_KEY = "9b8a099ce28d2b9108ac54701abcfd0e";
 let kakaoPlaces = null;
@@ -4183,9 +4479,6 @@ function applySubwayVisibility() {
     } catch (e) {}
   });
   try {
-    if (map.getLayer("lines-main")) map.setPaintProperty("lines-main", "line-opacity", 0.94);
-    if (map.getLayer("lines-casing")) map.setPaintProperty("lines-casing", "line-opacity", 0.92);
-    if (map.getLayer("stations-3d")) map.setPaintProperty("stations-3d", "fill-extrusion-opacity", 0.48);
   } catch (e) {}
 }
 
@@ -4701,57 +4994,23 @@ function initMap() {
   map.on("load", () => {
     registerMapSprites();
 
-    // 1. Real-coordinate Seoul Metropolitan Subway Lines
-    map.addSource("lines-src", { type: "geojson", data: buildLineGeoJSON() });
+    // 1. Clean Station-to-Station Subway Lines (NO station-to-store stem lines!)
+    map.addSource("metro-lines-src", { type: "geojson", data: buildLineGeoJSON() });
     map.addLayer({
-      id: "lines-casing", type: "line", source: "lines-src",
+      id: "metro-lines-casing", type: "line", source: "metro-lines-src",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 15, 9], "line-opacity": 0.92 }
+      paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 3.6, 15, 7.2], "line-opacity": 0.85 }
     });
     map.addLayer({
-      id: "lines-main", type: "line", source: "lines-src",
+      id: "metro-lines-main", type: "line", source: "metro-lines-src",
       layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 15, 5.5], "line-opacity": 0.94 }
+      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.0, 15, 4.4], "line-opacity": 0.88 }
     });
 
-    // 2. True 3D Extruded Station Towers (visible in 3D view!)
-    map.addSource("stations-3d-src", { type: "geojson", data: buildStation3DGeoJSON() });
-    map.addLayer({
-      id: "stations-3d", type: "fill-extrusion", source: "stations-3d-src",
-      paint: {
-        "fill-extrusion-color": ["get", "color"],
-        "fill-extrusion-height": ["get", "height"],
-        "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.48
-      }
-    });
-
-    // 3. Station Nodes (station nameplates placed ABOVE cafe pins so station names stay 100% readable!)
     map.addSource("stations-src", { type: "geojson", data: buildStationGeoJSON() });
-    map.addLayer({
-      id: "stations-circle", type: "circle", source: "stations-src",
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 4.2, 13, 6.8, 16, 9.5],
-        "circle-color": "#FFFFFF",
-        "circle-stroke-color": ["get", "color"],
-        "circle-stroke-width": 2.8
-      }
-    });
 
-    // 4. In-Station Cafe Stem Lines (ONLY for cafes inside subway station `st === 1`!)
+    // Cafes Layer (ZERO station-to-store connector lines!)
     const initCafeData = buildCafeGeoJSON();
-    map.addSource("stems-src", { type: "geojson", data: initCafeData.stems });
-    map.addLayer({
-      id: "cafe-stems", type: "line", source: "stems-src",
-      minzoom: 12.6,
-      paint: {
-        "line-color": ["get", "color"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12.6, 1.4, 15.5, 2.4],
-        "line-opacity": 0.82
-      }
-    });
-
-    // 5. Cafes Layer: Sleek Naver-Map-Grade 3-Stage Zoom Hierarchy (Zero Overlap Clutter!)
     map.addSource("cafes-src", { type: "geojson", data: initCafeData.points });
 
     map.addLayer({
@@ -4884,7 +5143,7 @@ function initMap() {
       }
 
       // 2) If user tapped a station nameplate / circle directly (easy to tap even with dense stores!)
-      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label", "stations-circle"] });
+      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
       if (stDirect.length > 0 && map.getZoom() < 14.5) {
         const stName = stDirect[0].properties.name;
         const stObj = STATIONS.find(s => s.name === stName);
@@ -4936,7 +5195,7 @@ function initMap() {
         }
       }
 
-      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-circle", "stations-label"] });
+      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
       if (stHits.length > 0) {
         const st = STATIONS.find(s => s.name === stHits[0].properties.name);
         if (st) {
@@ -4994,8 +5253,9 @@ function initMap() {
 
 function syncTiltBtn() {
   const btn = document.getElementById("tiltToggleBtn");
+  if (!btn) return;
   btn.classList.toggle("on", state.is3D);
-  btn.textContent = state.is3D ? "🧊 3D" : "🗺️ 2D";
+  btn.textContent = state.is3D ? "3D" : "2D";
 }
 
 // Ambient Anime Weather Particle Layer (Cherry blossoms in day, Fireflies at night, Rain/Snow!)
@@ -6995,9 +7255,11 @@ function openGachaBox() {
 
 const APP_BASE_URL = "https://hsc780813.github.io/cms-seoul/";
 const APP_DOWNLOAD_URL = "https://hsc780813.github.io/cms-seoul/download.html";
+const APP_SHORTCUT_URL = "https://hsc780813.github.io/cms-seoul/?fullscreen=1";
 
 function getCurrentShareLink() {
-  return APP_DOWNLOAD_URL;
+  if (state.focusedCafeId) return `${APP_BASE_URL}?cafe=${state.focusedCafeId}&fullscreen=1`;
+  return APP_SHORTCUT_URL;
 }
 
 function awardDailyShareBonus(channelLabel) {
@@ -7025,7 +7287,7 @@ function buildFavoriteShareText() {
     ? `💛 [Cafe♡Metro · 살롱 드 서울·경기] 내가 찜한 추천 리스트 (${favs.length}곳)`
     : `📍 [Cafe♡Metro · 살롱 드 서울·경기] ${state.player.station}역 주변 추천 TOP 5`;
   const lines = list.map((c, i) => `${i + 1}. ${c.i} ${c.n} (${c.s}역 · ⭐${c.r} · ${c.m})`);
-  return `${header}\n${lines.join("\n")}\n\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  return `${header}\n${lines.join("\n")}\n\n📱 앱 설치(APK·아이폰): ${APP_DOWNLOAD_URL}\n🚀 바로가기(주소창 없는 전체보기): ${APP_SHORTCUT_URL}`;
 }
 
 async function generateAndShareCardPng() {
@@ -7235,10 +7497,10 @@ function renderShareCenterHtml() {
   const pAff = state.petAffinity[pet.id] || 1;
   const todayStr = new Date().toISOString().slice(0, 10);
   const bonusReady = state.lastShareDate !== todayStr;
-  const curLink = getCurrentShareLink();
+  const curShortcut = getCurrentShareLink();
   const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
-  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울·경기\n${ch.name} (Lv.${state.lv})와 함께 서울·경기 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}`);
-  const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 서울·경기 3D 카페·브런치·파인다이닝 지도`);
+  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울·경기\n${ch.name} (Lv.${state.lv})와 함께 서울·경기 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치(APK·아이폰): ${APP_DOWNLOAD_URL}\n🚀 바로가기(주소창 없는 전체보기): ${curShortcut}`);
+  const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 서울·경기 3D 카페 지도`);
 
   return `
     <div class="share-preview-card">
@@ -7248,26 +7510,39 @@ function renderShareCenterHtml() {
           <div style="font-size:11px;font-weight:900;color:#DB2777;">${bonusReady ? "🎁 오늘 첫 공유 시 +120🫘 & 피버 +35%!" : `✅ 오늘 공유 보너스 수령 · 누적 ${state.shareCount}회`}</div>
           <div style="font-size:15.5px;font-weight:900;margin:2px 0;">${ch.name} & ${pet.icon}${pet.short}(Lv.${pAff})</div>
           <div style="font-size:11.5px;font-weight:800;color:#0F766E;">Lv.${state.lv} ${getRankTitle()} · 🏅 ${state.visitedIds.size}곳 · 🧁 ${state.bossClears}승</div>
-          <div style="font-size:11px;color:var(--sub);margin-top:2px;">📍 현재 공유 위치: <b>${focusCf ? focusCf.n : `${state.player.station}역`}</b></div>
+          <div style="font-size:11px;color:var(--sub);margin-top:2px;">📍 공유 대상: <b>${focusCf ? focusCf.n : "서울·경기 전체 지도"}</b></div>
         </div>
       </div>
     </div>
 
+    <div class="box-card" style="background:linear-gradient(135deg,#EEF2FF,#FFF5F8);border-color:#C7D2FE;">
+      <h4>🚀 설치파일 + 주소창 없는 바로가기 함께 공유</h4>
+      <p style="margin-bottom:9px;">공유 시 <b>앱 설치 파일(갤럭시 APK·아이폰)</b>과 <b>상단 주소창 없는 전체화면 바로가기</b> 링크가 함께 전송됩니다.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+        <button class="act-btn rose" data-do="share-app">💬 설치+바로가기 공유</button>
+        <button class="act-btn indigo" data-do="install-pwa">📲 홈 바로가기 추가</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;">
+        <a class="act-btn" href="download.html" target="_blank" rel="noopener">📥 설치파일 페이지</a>
+        <button class="act-btn amber" data-do="toggle-fullscreen">⛶ 주소창 없이 전체보기</button>
+      </div>
+    </div>
+
     <div class="share-grid">
-      <button class="share-tile kakao-t" data-do="share-app">
-        <span class="s-ic">💬</span>
-        <span>텍스트 · 카톡 공유</span>
-        <span class="s-sub">친구·채팅방·앱 선택</span>
+      <button class="share-tile mint-t" data-do="copy-shortcut">
+        <span class="s-ic">🚀</span>
+        <span>바로가기 링크 복사</span>
+        <span class="s-sub">전체화면 웹앱 주소</span>
+      </button>
+      <button class="share-tile kakao-t" data-do="copy-deeplink">
+        <span class="s-ic">📥</span>
+        <span>설치파일 링크 복사</span>
+        <span class="s-sub">APK · iOS 설치페이지</span>
       </button>
       <button class="share-tile pink-t" data-do="share-card-png">
         <span class="s-ic">🖼️</span>
         <span>탐험 카드 저장</span>
         <span class="s-sub">예쁜 PNG 포토카드</span>
-      </button>
-      <button class="share-tile mint-t" data-do="copy-deeplink">
-        <span class="s-ic">📲</span>
-        <span>앱 설치 링크 복사</span>
-        <span class="s-sub">설치 페이지 주소 복사</span>
       </button>
       <button class="share-tile lav-t" data-do="share-favlist">
         <span class="s-ic">💛</span>
@@ -7287,14 +7562,15 @@ function renderShareCenterHtml() {
     </div>
 
     <div class="box-card">
-      <h4>📲 추가 공유 채널 & 링크 복사</h4>
+      <h4>📲 추가 공유 채널 & 링크 안내</h4>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
         <a class="act-btn light" href="sms:?body=${smsBody}" data-do="track-share-sms">📩 문자(SMS)</a>
-        <a class="act-btn indigo" href="https://twitter.com/intent/tweet?text=${twText}&url=${encodeURIComponent(APP_DOWNLOAD_URL)}" target="_blank" rel="noopener">🐦 X 공유</a>
-        <button class="act-btn amber" data-do="copy-url">🔗 설치 링크</button>
+        <a class="act-btn indigo" href="https://twitter.com/intent/tweet?text=${twText}&url=${encodeURIComponent(curShortcut)}" target="_blank" rel="noopener">🐦 X 공유</a>
+        <button class="act-btn amber" data-do="copy-both-links">📋 통합 복사</button>
       </div>
-      <div style="background:#FAF5EE;border:1.5px dashed #EBD5C2;border-radius:12px;padding:8px 10px;font-size:11px;color:#6B4E3D;word-break:break-all;">
-        📱 앱 설치 주소: <b>${APP_DOWNLOAD_URL}</b>
+      <div style="background:#FAF5EE;border:1.5px dashed #EBD5C2;border-radius:12px;padding:8px 10px;font-size:11px;color:#6B4E3D;word-break:break-all;line-height:1.55;">
+        📥 <b>앱 설치(APK·iOS):</b> ${APP_DOWNLOAD_URL}<br/>
+        🚀 <b>전체화면 바로가기:</b> ${curShortcut}
       </div>
     </div>
 
@@ -7512,8 +7788,8 @@ function openShareCenter(opts) {
   const o = opts || {};
   currentCafeDrawerId = null;
   pushNavState({ type: "share" }, o);
-  document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "quest"));
-  openDrawer("💌 Cafe♡Metro 공유 센터 · 카드 · 딥링크", renderShareCenterHtml(), o.preserveScroll);
+  document.querySelectorAll(".t-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "share"));
+  openDrawer("💌 Cafe♡Metro 공유 · 설치 · 바로가기", renderShareCenterHtml(), o.preserveScroll);
 }
 
 function initMemoryGame() {
@@ -7549,19 +7825,25 @@ syncAllStoresUI(); renderBrandStrip(); refreshCafeLayers();
   } catch (e) {}
 }
 
-function ensureInstallLink(raw) {
-  const s = String(raw || "").trim();
-  if (s.includes(APP_DOWNLOAD_URL)) return s;
-  return `${s}\n📱 앱 설치 링크: ${APP_DOWNLOAD_URL}`;
+function ensureInstallLink(raw, customShortcut) {
+  let s = String(raw || "").trim();
+  const scUrl = customShortcut || getCurrentShareLink();
+  if (!s.includes(APP_DOWNLOAD_URL)) {
+    s += `\n📱 앱 설치(APK·아이폰): ${APP_DOWNLOAD_URL}`;
+  }
+  if (!s.includes("?fullscreen=1") && !s.includes(APP_SHORTCUT_URL)) {
+    s += `\n🚀 바로가기(주소창 없는 전체보기): ${scUrl}`;
+  }
+  return s;
 }
 
-function shareMsg(txt, label) {
-  const link = getCurrentShareLink();
-  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
-  const msg = ensureInstallLink(baseMsg);
+function shareMsg(txt, label, customShortcut) {
+  const scUrl = customShortcut || getCurrentShareLink();
+  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n📱 앱 설치(APK·아이폰): ${APP_DOWNLOAD_URL}\n🚀 바로가기(주소창 없는 전체보기): ${scUrl}`;
+  const msg = ensureInstallLink(baseMsg, scUrl);
   // 1. Prioritize native OS "텍스트 공유" sheet (Direct Share: 나와의 채팅, 친구, 카톡, 퀵셰어, 크롬 등)
   if (navigator.share) {
-    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울·경기", text: msg, url: APP_DOWNLOAD_URL })
+    navigator.share({ title: "Cafe♡Metro · 서울·경기 (설치 & 바로가기)", text: msg, url: scUrl })
       .then(() => awardDailyShareBonus(label || "텍스트 공유"))
       .catch(err => {
         if (err && err.name === "AbortError") return;
@@ -8189,7 +8471,10 @@ document.addEventListener("click", e => {
     if (cf) toast(`N [${cf.n}] 네이버예약 페이지를 열었습니다`);
   } else if (act === "share-one") {
     const cf = CAFES.find(c => c.id === Number(actEl.dataset.cid));
-    if (cf) shareMsg(`☕ [${cf.n}] · ${cf.l} ${cf.s}역 (${cf.e})\n✨ ${cf.a} · 📸 ${cf.p}\nhttps://hsc780813.github.io/cms-seoul/download.html`);
+    if (cf) {
+      const deepUrl = `${APP_BASE_URL}?cafe=${cf.id}&fullscreen=1`;
+      shareMsg(`☕ [${cf.n}] · ${cf.l} ${cf.s}역 (${cf.e})\n✨ ${cf.a} · 📸 ${cf.p}`, "매장 공유", deepUrl);
+    }
   } else if (act === "drip-go") {
     startDrip();
   } else if (act === "drip-stop") {
@@ -8283,6 +8568,18 @@ document.addEventListener("click", e => {
   } else if (act === "copy-url") {
     navigator.clipboard?.writeText(APP_DOWNLOAD_URL);
     awardDailyShareBonus("앱 설치 링크 복사");
+  } else if (act === "copy-shortcut") {
+    navigator.clipboard?.writeText(getCurrentShareLink());
+    awardDailyShareBonus("전체화면 바로가기 링크 복사");
+  } else if (act === "copy-both-links") {
+    const bothTxt = `☕ Cafe♡Metro · 서울·경기\n📱 앱 설치(APK·아이폰): ${APP_DOWNLOAD_URL}\n🚀 바로가기(주소창 없는 전체보기): ${getCurrentShareLink()}`;
+    navigator.clipboard?.writeText(bothTxt);
+    awardDailyShareBonus("설치+바로가기 링크 복사");
+  } else if (act === "install-pwa") {
+    triggerHomeScreenShortcut();
+  } else if (act === "toggle-fullscreen") {
+    closeDrawer();
+    toggleFullscreenMode(true);
   }
 });
 
@@ -8527,6 +8824,256 @@ if (typeof ResizeObserver !== "undefined") {
 requestAnimationFrame(syncFloatingTopOffsets);
 setTimeout(syncFloatingTopOffsets, 350);
 if (window.visualViewport) { window.visualViewport.addEventListener("resize", () => { resizeWeather(); syncFloatingTopOffsets(); if (map) map.resize(); }); }
+
+
+// ============================================================================
+// LUXURY COLLAPSIBLE TOP HUD, METRO LINE TOGGLE & ADDRESS-BAR-FREE FULLSCREEN
+// ============================================================================
+let deferredInstallPrompt = null;
+let metroLinesVisible = true;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+function isStandaloneMode() {
+  return window.matchMedia?.("(display-mode: standalone)")?.matches ||
+         window.matchMedia?.("(display-mode: fullscreen)")?.matches ||
+         window.navigator.standalone === true ||
+         Boolean(window.AndroidBridge);
+}
+
+function isInAppBrowser() {
+  return /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+}
+
+function isFullscreenActive() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function syncFullscreenBtnUI() {
+  const btn = document.getElementById("fullscreenBtn");
+  const active = isFullscreenActive() || isStandaloneMode();
+  if (btn) {
+    btn.classList.toggle("fs-on", isFullscreenActive());
+    btn.textContent = isFullscreenActive() ? "🗗" : "⛶";
+    btn.title = isFullscreenActive() ? "전체화면 종료" : "상단 주소창 없이 전체화면 보기";
+  }
+  if (active) {
+    const bar = document.getElementById("shortcutFsBar");
+    if (bar && !isInAppBrowser()) bar.classList.remove("show");
+  }
+}
+
+async function toggleFullscreenMode(forceEnter) {
+  const el = document.documentElement;
+  const currentlyFs = isFullscreenActive();
+  if (!currentlyFs) {
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (req) {
+      try {
+        await req.call(el, { navigationUI: "hide" });
+        syncFullscreenBtnUI();
+        setTimeout(() => { syncFloatingTopOffsets(); if (map) map.resize(); }, 180);
+        toast("⛶ 상단 주소창 없는 전체화면으로 전환했습니다!");
+        return true;
+      } catch (e) {}
+    }
+    // iOS Safari or restricted in-app browser fallback
+    if (isInAppBrowser()) {
+      openInExternalBrowser();
+    } else {
+      toast("📲 브라우저 메뉴 → [홈 화면에 추가]하면 주소창 없이 전체화면으로 실행돼요!");
+    }
+    return false;
+  } else if (!forceEnter) {
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex) {
+      try { await ex.call(document); } catch (e) {}
+    }
+    syncFullscreenBtnUI();
+    setTimeout(() => { syncFloatingTopOffsets(); if (map) map.resize(); }, 180);
+    return false;
+  }
+  return true;
+}
+
+function openInExternalBrowser() {
+  const targetUrl = getCurrentShareLink();
+  const ua = navigator.userAgent || "";
+  if (/KAKAOTALK/i.test(ua)) {
+    location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
+    return;
+  }
+  if (/Android/i.test(ua)) {
+    const noProto = targetUrl.replace(/^https?:\/\//i, "");
+    location.href = `intent://${noProto}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
+    return;
+  }
+  window.open(targetUrl, "_blank", "noopener");
+  toast("📲 Safari 하단 공유(⬆️) → [홈 화면에 추가]로 주소창 없이 사용하세요!");
+}
+
+async function triggerHomeScreenShortcut() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (res && res.outcome === "accepted") {
+        toast("🎉 홈 화면 바로가기가 추가되었습니다! 이제 주소창 없이 실행돼요");
+        return;
+      }
+    } catch (e) {}
+  }
+  if (isInAppBrowser()) {
+    toast("🚀 외부 브라우저로 이동해 홈 화면 바로가기를 추가합니다");
+    setTimeout(openInExternalBrowser, 400);
+    return;
+  }
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  if (isIOS) {
+    openDrawer("📲 아이폰 주소창 없는 바로가기 추가", `
+      <div class="box-card">
+        <h4>🍎 3초 만에 홈 화면 바로가기 만들기</h4>
+        <p style="line-height:1.65;">
+          1. 하단 <b>공유 버튼(⬆️)</b>을 누르세요.<br/>
+          2. 아래로 내려 <b>[홈 화면에 추가]</b>를 선택하세요.<br/>
+          3. <b>[추가]</b>를 누르면 주소창 없는 전체화면 앱 아이콘이 생성됩니다!
+        </p>
+        <a class="act-btn indigo" style="width:100%;" href="download.html" target="_blank" rel="noopener">📥 아이폰 원터치 프로파일로 설치하기</a>
+      </div>
+    `);
+  } else {
+    openDrawer("📲 홈 화면 바로가기 · 전체화면 안내", `
+      <div class="box-card">
+        <h4>🤖 주소창 없이 꽉 찬 화면으로 바로가기</h4>
+        <p style="line-height:1.65;">
+          1. 브라우저 우측 상단 <b>메뉴(⋮)</b> 또는 하단 메뉴를 누르세요.<br/>
+          2. <b>[홈 화면에 추가]</b> 또는 <b>[앱 설치]</b>를 선택하세요.<br/>
+          3. 홈 화면 아이콘으로 실행하면 <b>상단 주소창 없이 전체화면</b>으로 열립니다!
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <button class="act-btn rose" data-do="toggle-fullscreen">⛶ 지금 전체화면</button>
+          <a class="act-btn" href="download.html" target="_blank" rel="noopener">📥 APK 설치파일</a>
+        </div>
+      </div>
+    `);
+  }
+}
+
+function setTopHudExpanded(expand) {
+  const hud = document.getElementById("topHud");
+  const btn = document.getElementById("hudCollapseBtn");
+  const txt = document.getElementById("hudToggleTxt");
+  if (!hud) return;
+  hud.classList.toggle("collapsed", !expand);
+  if (btn) btn.setAttribute("aria-expanded", String(Boolean(expand)));
+  if (txt) txt.textContent = expand ? "접기" : "메뉴";
+  setTimeout(syncFloatingTopOffsets, 60);
+  setTimeout(syncFloatingTopOffsets, 290);
+}
+
+function toggleMetroLinesVisibility() {
+  metroLinesVisible = !metroLinesVisible;
+  const vis = metroLinesVisible ? "visible" : "none";
+  if (map) {
+    ["metro-lines-casing", "metro-lines-main"].forEach(id => {
+      try { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis); } catch (e) {}
+    });
+  }
+  const btn = document.getElementById("metroLineToggleBtn");
+  if (btn) {
+    btn.classList.toggle("line-on", metroLinesVisible);
+    btn.textContent = metroLinesVisible ? "🚇 노선" : "🚇 숨김";
+  }
+  toast(metroLinesVisible ? "🚇 지하철 노선 표시 켜짐" : "🗺️ 지하철 노선 숨김 (지도만 깔끔하게)");
+}
+
+function syncAppViewportHeight() {
+  const h = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+  if (h > 200) {
+    document.documentElement.style.setProperty("--app-h", `${Math.round(h)}px`);
+  }
+}
+
+function initShortcutFullscreenBar() {
+  const bar = document.getElementById("shortcutFsBar");
+  const txt = document.getElementById("shortcutFsTxt");
+  const actBtn = document.getElementById("shortcutFsActBtn");
+  const closeBtn = document.getElementById("shortcutFsCloseBtn");
+  if (!bar || !actBtn || !closeBtn) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const wantFs = params.get("fullscreen") === "1" || params.get("fs") === "1";
+
+  closeBtn.addEventListener("click", () => bar.classList.remove("show"));
+
+  if (isInAppBrowser()) {
+    txt.textContent = "🚀 인앱브라우저 주소창 숨기기";
+    actBtn.textContent = "외부 전체보기";
+    actBtn.onclick = openInExternalBrowser;
+    bar.classList.add("show");
+  } else if (wantFs && !isStandaloneMode() && !isFullscreenActive()) {
+    txt.textContent = "⛶ 주소창 없이 전체화면으로 보기";
+    actBtn.textContent = "전체화면";
+    actBtn.onclick = () => toggleFullscreenMode(true);
+    bar.classList.add("show");
+    // Enter fullscreen on very first tap if user came via ?fullscreen=1 shortcut
+    const autoFsOnce = (ev) => {
+      if (ev.target && ev.target.closest("#shortcutFsCloseBtn")) {
+        document.removeEventListener("pointerdown", autoFsOnce, true);
+        return;
+      }
+      document.removeEventListener("pointerdown", autoFsOnce, true);
+      if (!isFullscreenActive() && !isStandaloneMode()) {
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { req.call(el, { navigationUI: "hide" }).catch(() => {}); }
+      }
+    };
+    document.addEventListener("pointerdown", autoFsOnce, true);
+  }
+}
+
+document.getElementById("hudCollapseBtn")?.addEventListener("click", () => {
+  const hud = document.getElementById("topHud");
+  setTopHudExpanded(hud ? hud.classList.contains("collapsed") : false);
+});
+document.getElementById("hudFoldHandle")?.addEventListener("click", () => setTopHudExpanded(false));
+document.getElementById("quickSearchBtn")?.addEventListener("click", () => {
+  setTopHudExpanded(true);
+  setTimeout(() => {
+    const inp = document.getElementById("searchBoxInput");
+    if (inp) inp.focus();
+  }, 160);
+});
+document.getElementById("fullscreenBtn")?.addEventListener("click", () => toggleFullscreenMode(false));
+document.getElementById("metroLineToggleBtn")?.addEventListener("click", toggleMetroLinesVisibility);
+
+document.addEventListener("fullscreenchange", syncFullscreenBtnUI);
+document.addEventListener("webkitfullscreenchange", syncFullscreenBtnUI);
+
+// Auto-fold expanded top menu when dragging map so full view stays clean
+const _attachMapAutoFold = setInterval(() => {
+  if (typeof map !== "undefined" && map) {
+    clearInterval(_attachMapAutoFold);
+    map.on("dragstart", () => {
+      const hud = document.getElementById("topHud");
+      if (hud && !hud.classList.contains("collapsed")) setTopHudExpanded(false);
+    });
+  }
+}, 250);
+
+syncAppViewportHeight();
+syncFullscreenBtnUI();
+initShortcutFullscreenBar();
+window.addEventListener("resize", syncAppViewportHeight);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", syncAppViewportHeight);
+}
+
 </script>
 </body>
 </html>

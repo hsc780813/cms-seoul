@@ -285,6 +285,27 @@
       </div>
     </section>
 
+    <!-- Instant Fullscreen Web Shortcut (No Address Bar!) -->
+    <section class="card" style="background:linear-gradient(135deg,#EEF2FF 0%,#FFF5F8 100%);border-color:#C7D2FE;">
+      <div class="card-head">
+        <h2 class="card-ttl">🚀 설치 없이 바로가기</h2>
+        <span class="badge" style="background:#E0E7FF;color:#3730A3;">주소창 없는 전체보기</span>
+      </div>
+      <p class="card-desc">
+        APK를 설치하지 않아도 <b>상단 주소창 없는 전체화면 웹앱</b>으로 즉시 실행하거나 홈 화면에 바로가기 아이콘을 추가할 수 있습니다.
+      </p>
+      <a class="btn" style="background:linear-gradient(135deg,#6366F1,#EC4899);color:#FFF;box-shadow:0 7px 18px rgba(99,102,241,0.34);" href="index.html?fullscreen=1">
+        ⛶ 주소창 없이 전체화면으로 바로 열기
+      </a>
+      <button class="btn btn-copy" id="addShortcutBtn" type="button" style="background:#FFFFFF;border-color:#C7D2FE;color:#3730A3;">
+        📲 홈 화면에 바로가기 아이콘 추가
+      </button>
+      <div class="guide-box">
+        • <b>바로 실행:</b> 위 버튼을 누르고 화면을 터치하면 상단 주소창이 숨겨진 전체화면으로 전환됩니다.<br/>
+        • <b>홈 바로가기:</b> 홈 화면에 추가하면 앱처럼 주소창 없이 바로 실행됩니다.
+      </div>
+    </section>
+
     <!-- Android APK Install -->
     <section class="card">
       <div class="card-head">
@@ -363,8 +384,15 @@
 
   <script>
     const DOWNLOAD_URL = "https://hsc780813.github.io/cms-seoul/download.html";
-    const SHARE_TITLE = "☕ Cafe♡Metro · 서울·경기 앱 다운로드 📱";
-    const SHARE_TEXT = "☕ Cafe♡Metro · 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n안드로이드 & 아이폰 10초 설치!\n📱 앱 설치: " + DOWNLOAD_URL;
+    const SHORTCUT_URL = "https://hsc780813.github.io/cms-seoul/?fullscreen=1";
+    const SHARE_TITLE = "☕ Cafe♡Metro · 서울·경기 앱 설치 & 바로가기 📱";
+    const SHARE_TEXT = "☕ Cafe♡Metro · 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n📱 앱 설치(APK·아이폰): " + DOWNLOAD_URL + "\n🚀 바로가기(주소창 없는 전체보기): " + SHORTCUT_URL;
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
 
     let toastTimer = null;
     function showToast(msg) {
@@ -412,7 +440,21 @@
     });
 
     document.getElementById("copyInstallBtn").addEventListener("click", () => {
-      copyText(DOWNLOAD_URL, "🔗 앱 설치 주소가 복사되었습니다!");
+      copyText(SHARE_TEXT, "🔗 앱 설치 + 전체화면 바로가기 주소가 함께 복사되었습니다!");
+    });
+
+    document.getElementById("addShortcutBtn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          showToast("🎉 홈 화면 바로가기가 추가되었습니다!");
+          return;
+        }
+      }
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+      showToast(isIOS ? "🍎 하단 공유(⬆️) → [홈 화면에 추가]를 눌러주세요!" : "📱 브라우저 메뉴(⋮) → [홈 화면에 추가]를 눌러주세요!");
     });
   </script>
 </body>
