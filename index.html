@@ -2734,7 +2734,7 @@ const state = {
   permConsentMotion: false,
   settingsSubTab: "general",
   searchQuery: "",
-  brandFilter: "전체",
+  brandFilter: "스타벅스",
   moodFilter: "전체",
   ageFilter: "전체",
   stationCatFilter: "전체",
@@ -4779,44 +4779,45 @@ function initMap() {
       }
     });
 
-    // Subtle helper dots under mid-zoom auto-spaced pins so no neighboring store ever feels missing
+    // Subtle helper dots under auto-spaced pins (scales with zoom & screen ratio)
     map.addLayer({
       id: "cafes-subdot", type: "circle", source: "cafes-src",
       minzoom: 12.6,
-      maxzoom: 15.3,
+      maxzoom: 16.8,
       paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.6, 3.2, 14.8, 3.8],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.6, 2.4, 15.0, 3.0, 16.8, 3.4],
         "circle-color": ["get", "c"],
-        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.80, 15.0, 0.72, 15.3, 0.0],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.72, 16.4, 0.55, 16.8, 0.0],
         "circle-stroke-color": "#FFFFFF",
-        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.90, 15.3, 0.0],
-        "circle-stroke-width": 1.2
+        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 12.6, 0.85, 16.8, 0.0],
+        "circle-stroke-width": 1.1
       }
     });
 
-    // Stage 2 (District Zoom 12.6 ~ 14.2): Neatly auto-spaced Brand Pins
+    // Stage 2 (District Zoom 12.6 ~ 14.4): Responsive auto-spaced Brand Pins (ZERO overlap!)
     map.addLayer({
       id: "cafes-pin", type: "symbol", source: "cafes-src",
       minzoom: 12.6,
-      maxzoom: 14.2,
+      maxzoom: 14.4,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.62, 13.8, 0.76, 14.2, 0.84],
-        "icon-padding": 2,
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.44, 13.5, 0.52, 14.4, 0.60],
+        "icon-padding": 3,
         "icon-allow-overlap": false,
         "icon-ignore-placement": false
       }
     });
 
-    // Stage 3 (Neighborhood/Street Zoom >= 14.2): Every single store pin shown crisply with ZERO hiding!
+    // Stage 3 (Street Zoom >= 14.4): Responsive Zoom-Scaled Brand Pins (NEVER overlap!)
     map.addLayer({
       id: "cafes-pin-close", type: "symbol", source: "cafes-src",
-      minzoom: 14.2,
+      minzoom: 14.4,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 15.2, 0.88, 16.5, 0.96, 18.0, 1.04],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14.4, 0.56, 15.5, 0.66, 16.8, 0.78, 18.2, 0.90],
+        "icon-padding": 3,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false
       }
     });
 
@@ -4974,6 +4975,7 @@ function initMap() {
 
     applySubwayVisibility();
     syncAllStoresUI();
+    syncResponsivePinSizes();
     setTimeout(() => fetchAllStoresInViewport(true), 450);
 
     map.on("moveend", () => {
@@ -8480,7 +8482,43 @@ syncSpotPill();
 initMap();
 loadWeather();
 setInterval(syncSky, 60000);
-window.addEventListener("resize", syncFloatingTopOffsets);
+function getResponsivePinScale() {
+  const minSide = Math.min(window.innerWidth || 390, window.innerHeight || 844);
+  const aspect = (window.innerWidth || 390) / Math.max(1, window.innerHeight || 844);
+  // Smaller/narrower portrait phones get sleeker pins so dense streets stay uncluttered
+  let s = minSide / 430;
+  if (aspect < 0.62) s *= 0.92;
+  return Math.max(0.68, Math.min(1.06, s));
+}
+
+function syncResponsivePinSizes() {
+  if (!map) return;
+  const k = getResponsivePinScale();
+  try {
+    if (map.getLayer("cafes-pin")) {
+      map.setLayoutProperty("cafes-pin", "icon-size", [
+        "interpolate", ["linear"], ["zoom"],
+        12.6, +(0.44 * k).toFixed(3),
+        13.5, +(0.52 * k).toFixed(3),
+        14.4, +(0.60 * k).toFixed(3)
+      ]);
+    }
+    if (map.getLayer("cafes-pin-close")) {
+      map.setLayoutProperty("cafes-pin-close", "icon-size", [
+        "interpolate", ["linear"], ["zoom"],
+        14.4, +(0.56 * k).toFixed(3),
+        15.5, +(0.66 * k).toFixed(3),
+        16.8, +(0.78 * k).toFixed(3),
+        18.2, +(0.90 * k).toFixed(3)
+      ]);
+    }
+  } catch (e) {}
+}
+
+window.addEventListener("resize", () => {
+  syncFloatingTopOffsets();
+  syncResponsivePinSizes();
+});
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncFloatingTopOffsets); }
 if (typeof ResizeObserver !== "undefined") {
   const hudEl = document.querySelector(".top-hud");
