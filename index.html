@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#FFF6EC" />
-<title>Cafe♡Metro · 지브리·3D픽사 MMORPG 카페지도</title>
+<title>Cafe♡Metro · 서울·경기 3D 카페지도</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2625,7 +2625,7 @@ const RANKS = [
   { lv: 1, title: "견습 바리스타" },
   { lv: 3, title: "아로마 견습기사" },
   { lv: 5, title: "수도권 카페 탐험가" },
-  { lv: 8, title: "살롱 드 서울 앰배서더" },
+  { lv: 8, title: "살롱 드 서울·경기 앰배서더" },
   { lv: 12, title: "골든 미슐랭 로드" },
   { lv: 16, title: "전설의 커피 아크메이지" }
 ];
@@ -2635,7 +2635,7 @@ const WALK_TITLES = [
   { steps: 500, title: "살랑살랑 산책러" },
   { steps: 1500, title: "아로마 워킹 메이트" },
   { steps: 3000, title: "카페거리 스텝 마스터" },
-  { steps: 5000, title: "서울 5천보 레인저" },
+  { steps: 5000, title: "서울·경기 5천보 레인저" },
   { steps: 10000, title: "만보의 전설 로드워커" }
 ];
 
@@ -6137,7 +6137,7 @@ function openTab(tab, opts) {
   currentCafeDrawerId = null;
   const subVal = tab === "book" ? state.bookSubTab : tab === "char" ? state.charSubTab : tab === "play" ? state.playSubTab : state.questSubTab;
   pushNavState({ type: "tab", tab, sub: subVal }, o);
-  if (tab === "book") { openDrawer("🥂 살롱 드 서울 · 시그니처 큐레이션", renderBookContent(), o.preserveScroll); return; }
+  if (tab === "book") { openDrawer("🥂 살롱 드 서울·경기 · 시그니처 큐레이션", renderBookContent(), o.preserveScroll); return; }
   if (tab === "char") { openDrawer("🎀 영웅 · 동행 펫 · 마이카페", renderCharPickerHtml(), o.preserveScroll); return; }
   if (tab === "quest") { openDrawer("🏰 도감 · 노선탐험 · 공유센터", renderQuestConquestHtml(), o.preserveScroll); return; }
   if (tab === "play") {
@@ -6401,10 +6401,7 @@ const APP_BASE_URL = "https://hsc780813.github.io/cms-seoul/";
 const APP_DOWNLOAD_URL = "https://hsc780813.github.io/cms-seoul/download.html";
 
 function getCurrentShareLink() {
-  if (state.focusedCafeId !== null) {
-    return `${APP_BASE_URL}?cafe=${state.focusedCafeId}`;
-  }
-  return `${APP_BASE_URL}?st=${encodeURIComponent(state.player.station || "인덕원")}`;
+  return APP_DOWNLOAD_URL;
 }
 
 function awardDailyShareBonus(channelLabel) {
@@ -6429,8 +6426,8 @@ function buildFavoriteShareText() {
     .map(c => ({ c, d: haversineMeters(state.player.lat, state.player.lng, c.lat, c.lng) }))
     .sort((a, b) => a.d - b.d).slice(0, 5).map(x => x.c);
   const header = favs.length
-    ? `💛 [Cafe♡Metro · 살롱 드 서울] 내가 찜한 추천 리스트 (${favs.length}곳)`
-    : `📍 [Cafe♡Metro · 살롱 드 서울] ${state.player.station}역 주변 추천 TOP 5`;
+    ? `💛 [Cafe♡Metro · 살롱 드 서울·경기] 내가 찜한 추천 리스트 (${favs.length}곳)`
+    : `📍 [Cafe♡Metro · 살롱 드 서울·경기] ${state.player.station}역 주변 추천 TOP 5`;
   const lines = list.map((c, i) => `${i + 1}. ${c.i} ${c.n} (${c.s}역 · ⭐${c.r} · ${c.m})`);
   return `${header}\n${lines.join("\n")}\n\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
 }
@@ -6461,7 +6458,7 @@ async function generateAndShareCardPng() {
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "bold 26px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("☕ Cafe♡Metro · 살롱 드 서울", W / 2, 93);
+    ctx.fillText("☕ Cafe♡Metro · 살롱 드 서울·경기", W / 2, 93);
 
     // Hero portrait circle
     const ch = getChar();
@@ -6644,8 +6641,8 @@ function renderShareCenterHtml() {
   const bonusReady = state.lastShareDate !== todayStr;
   const curLink = getCurrentShareLink();
   const focusCf = state.focusedCafeId ? CAFES.find(c => c.id === state.focusedCafeId) : null;
-  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울\n${ch.name} (Lv.${state.lv})와 함께 수도권 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}`);
-  const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 수도권 3D 카페·브런치·파인다이닝 지도`);
+  const smsBody = encodeURIComponent(`☕ Cafe♡Metro · 살롱 드 서울·경기\n${ch.name} (Lv.${state.lv})와 함께 서울·경기 카페·브런치·고급레스토랑 탐험해요!\n📱 앱 설치: ${APP_DOWNLOAD_URL}`);
+  const twText = encodeURIComponent(`☕ Cafe♡Metro Lv.${state.lv} ${getRankTitle()} · 스탬프 ${state.visitedIds.size}곳 달성! 🥂 서울·경기 3D 카페·브런치·파인다이닝 지도`);
 
   return `
     <div class="share-preview-card">
@@ -6672,9 +6669,9 @@ function renderShareCenterHtml() {
         <span class="s-sub">예쁜 PNG 포토카드</span>
       </button>
       <button class="share-tile mint-t" data-do="copy-deeplink">
-        <span class="s-ic">📍</span>
-        <span>현재 위치 링크</span>
-        <span class="s-sub">앱 설치 주소 복사</span>
+        <span class="s-ic">📲</span>
+        <span>앱 설치 링크 복사</span>
+        <span class="s-sub">설치 페이지 주소 복사</span>
       </button>
       <button class="share-tile lav-t" data-do="share-favlist">
         <span class="s-ic">💛</span>
@@ -6937,11 +6934,11 @@ function ensureInstallLink(raw) {
 
 function shareMsg(txt, label) {
   const link = getCurrentShareLink();
-  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
+  const baseMsg = txt || `☕ Cafe♡Metro · 살롱 드 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n${getChar().name} & ${getPet().icon}${getPet().short} (Lv.${state.lv} ${getRankTitle()}) · 스탬프 ${state.visitedIds.size}곳\n📱 앱 설치: ${APP_DOWNLOAD_URL}`;
   const msg = ensureInstallLink(baseMsg);
   // 1. Prioritize native OS "텍스트 공유" sheet (Direct Share: 나와의 채팅, 친구, 카톡, 퀵셰어, 크롬 등)
   if (navigator.share) {
-    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울", text: msg, url: APP_DOWNLOAD_URL })
+    navigator.share({ title: "Cafe♡Metro · 살롱 드 서울·경기", text: msg, url: APP_DOWNLOAD_URL })
       .then(() => awardDailyShareBonus(label || "텍스트 공유"))
       .catch(err => {
         if (err && err.name === "AbortError") return;
