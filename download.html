@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>☕ Cafe♡Metro · 서울·경기 앱 다운로드 📱</title>
+  <script>
+    window.__deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      window.__deferredPrompt = e;
+    });
+    (function() {
+      var ua = navigator.userAgent || "";
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var isOtherInApp = /NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
+      if (!isKakao && !isOtherInApp) return;
+      try {
+        var targetUrl = location.href;
+        if (isKakao && !sessionStorage.getItem("cm_dl_kt_escaped")) {
+          sessionStorage.setItem("cm_dl_kt_escaped", "1");
+          location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
+        } else if (isOtherInApp && /Android/i.test(ua) && !sessionStorage.getItem("cm_dl_inapp_escaped")) {
+          sessionStorage.setItem("cm_dl_inapp_escaped", "1");
+          var noProto = targetUrl.replace(/^https?:\/\//i, "");
+          location.href = "intent://" + noProto + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
+        }
+      } catch (err) {}
+    })();
+  </script>
+
   <meta name="description" content="안드로이드(갤럭시 APK) & 아이폰(iOS 전체화면 앱) 10초 설치 · 서울·경기 카페·브런치·파인다이닝 3D 지도" />
   <meta name="theme-color" content="#FFF6EC" />
 
@@ -269,10 +294,69 @@
       box-shadow: 0 8px 22px rgba(0,0,0,0.25);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    .inapp-alert {
+      display: none;
+      background: linear-gradient(135deg, #312E81, #7E22CE, #BE185D);
+      color: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 22px;
+      padding: 15px 14px;
+      box-shadow: 0 12px 28px rgba(126, 34, 206, 0.28);
+    }
+    .inapp-alert.show { display: block; }
+    .inapp-alert h2 {
+      margin: 0 0 6px;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 17px;
+      color: #FEF08A;
+    }
+    .inapp-alert p {
+      margin: 0 0 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.95);
+    }
+    .inapp-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    .btn-mini-white {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.16);
+      color: #FFFFFF;
+      border-radius: 13px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- KakaoTalk / In-App Browser Escape Card (auto-shown only in in-app browser) -->
+    <section class="inapp-alert" id="dlInappAlert">
+      <h2>⚠️ 카톡 기본브라우저로 열렸어요!</h2>
+      <p>
+        카톡 안에서는 <b>주소창 없는 전체화면·홈 바로가기·APK 설치</b>가 차단됩니다.<br/>
+        아래 버튼을 눌러 <b>크롬·삼성인터넷·사파리</b>로 열어주세요!
+      </p>
+      <button class="btn btn-kakao" id="dlOpenExternalBtn" type="button">
+        🚀 기본 브라우저로 바로 열기 (전체화면·바로가기)
+      </button>
+      <div class="inapp-btn-row" id="dlAndroidBtns">
+        <button class="btn-mini-white" id="dlOpenChromeBtn" type="button">🌐 크롬으로 열기</button>
+        <button class="btn-mini-white" id="dlOpenSamsungBtn" type="button">🌌 삼성인터넷</button>
+      </div>
+    </section>
+
     <!-- Hero -->
     <section class="hero">
       <img class="app-icon" src="icon-512.png" alt="Cafe♡Metro 아이콘" onerror="this.onerror=null;this.src='apple-touch-icon.png';" />
@@ -294,7 +378,7 @@
       <p class="card-desc">
         APK를 설치하지 않아도 <b>상단 주소창 없는 전체화면 웹앱</b>으로 즉시 실행하거나 홈 화면에 바로가기 아이콘을 추가할 수 있습니다.
       </p>
-      <a class="btn" style="background:linear-gradient(135deg,#6366F1,#EC4899);color:#FFF;box-shadow:0 7px 18px rgba(99,102,241,0.34);" href="index.html?fullscreen=1">
+      <a class="btn" id="openFullscreenDirectBtn" style="background:linear-gradient(135deg,#6366F1,#EC4899);color:#FFF;box-shadow:0 7px 18px rgba(99,102,241,0.34);" href="index.html?fullscreen=1">
         ⛶ 주소창 없이 전체화면으로 바로 열기
       </a>
       <button class="btn btn-copy" id="addShortcutBtn" type="button" style="background:#FFFFFF;border-color:#C7D2FE;color:#3730A3;">
@@ -388,10 +472,53 @@
     const SHARE_TITLE = "☕ Cafe♡Metro · 서울·경기 앱 설치 & 바로가기 📱";
     const SHARE_TEXT = "☕ Cafe♡Metro · 서울·경기 (3D 카페·브런치·파인다이닝 지도)\n📱 앱 설치(APK·아이폰): " + DOWNLOAD_URL + "\n🚀 바로가기(주소창 없는 전체보기): " + SHORTCUT_URL;
 
-    let deferredPrompt = null;
+    let deferredPrompt = window.__deferredPrompt || null;
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
+      window.__deferredPrompt = e;
+    });
+
+    function isInApp() {
+      return /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+    }
+
+    function openExternal(targetUrl, pkg) {
+      const ua = navigator.userAgent || "";
+      const url = targetUrl || location.href;
+      if (pkg && /Android/i.test(ua)) {
+        const noProto = url.replace(/^https?:\/\//i, "");
+        location.href = "intent://" + noProto + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+        return;
+      }
+      if (/KAKAOTALK/i.test(ua)) {
+        location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+        return;
+      }
+      if (/Android/i.test(ua)) {
+        const noProto = url.replace(/^https?:\/\//i, "");
+        location.href = "intent://" + noProto + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    if (isInApp()) {
+      const alertBox = document.getElementById("dlInappAlert");
+      if (alertBox) alertBox.classList.add("show");
+      const andBtns = document.getElementById("dlAndroidBtns");
+      if (andBtns && !/Android/i.test(navigator.userAgent || "")) andBtns.style.display = "none";
+    }
+
+    document.getElementById("dlOpenExternalBtn")?.addEventListener("click", () => openExternal(SHORTCUT_URL));
+    document.getElementById("dlOpenChromeBtn")?.addEventListener("click", () => openExternal(SHORTCUT_URL, "com.android.chrome"));
+    document.getElementById("dlOpenSamsungBtn")?.addEventListener("click", () => openExternal(SHORTCUT_URL, "com.sec.android.app.sbrowser"));
+
+    document.getElementById("openFullscreenDirectBtn")?.addEventListener("click", (e) => {
+      if (isInApp()) {
+        e.preventDefault();
+        openExternal(SHORTCUT_URL);
+      }
     });
 
     let toastTimer = null;
@@ -400,7 +527,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function copyText(txt, okMsg) {
@@ -429,13 +556,13 @@
         navigator.share({
           title: SHARE_TITLE,
           text: SHARE_TEXT,
-          url: DOWNLOAD_URL
+          url: SHORTCUT_URL
         }).catch(err => {
           if (err && err.name === "AbortError") return;
-          copyText(SHARE_TEXT, "💌 설치 공유 메시지가 복사되었습니다! 카톡에 붙여넣기 하세요");
+          copyText(SHARE_TEXT, "💌 설치+바로가기 공유 메시지가 복사되었습니다! 카톡에 붙여넣기 하세요");
         });
       } else {
-        copyText(SHARE_TEXT, "💌 설치 공유 메시지가 복사되었습니다! 카톡에 붙여넣기 하세요");
+        copyText(SHARE_TEXT, "💌 설치+바로가기 공유 메시지가 복사되었습니다! 카톡에 붙여넣기 하세요");
       }
     });
 
@@ -444,17 +571,30 @@
     });
 
     document.getElementById("addShortcutBtn").addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
+      if (isInApp()) {
+        showToast("🚀 외부 브라우저로 이동해 홈 바로가기를 추가합니다!");
+        setTimeout(() => openExternal(SHORTCUT_URL), 250);
+        return;
+      }
+      const pObj = deferredPrompt || window.__deferredPrompt;
+      if (pObj) {
+        pObj.prompt();
+        const choice = await pObj.userChoice;
         deferredPrompt = null;
+        window.__deferredPrompt = null;
         if (choice && choice.outcome === "accepted") {
           showToast("🎉 홈 화면 바로가기가 추가되었습니다!");
           return;
         }
       }
-      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-      showToast(isIOS ? "🍎 하단 공유(⬆️) → [홈 화면에 추가]를 눌러주세요!" : "📱 브라우저 메뉴(⋮) → [홈 화면에 추가]를 눌러주세요!");
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        showToast("🍎 Safari 하단 공유(⬆️) → [홈 화면에 추가]를 눌러주세요!");
+      } else if (/SamsungBrowser/i.test(ua)) {
+        showToast("🌌 삼성 인터넷 하단 ☰ → [현재 페이지 추가] → [홈 화면]!");
+      } else {
+        showToast("🌐 크롬 우측 상단 ⋮ → [홈 화면에 추가] → [설치/추가]!");
+      }
     });
   </script>
 </body>

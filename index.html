@@ -9,6 +9,34 @@
 <meta name="apple-mobile-web-app-title" content="Cafe♡Metro" />
 <meta name="theme-color" content="#FFF6EC" />
 <title>Cafe♡Metro · 서울·경기 3D 카페지도</title>
+<script>
+  window.__deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e) {
+    e.preventDefault();
+    window.__deferredInstallPrompt = e;
+  });
+  (function() {
+    var ua = navigator.userAgent || "";
+    var isKakao = /KAKAOTALK/i.test(ua);
+    var isOtherInApp = /NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    if (!isKakao && !isOtherInApp) return;
+    try {
+      var u = new URL(location.href);
+      if (!u.searchParams.has("fullscreen")) u.searchParams.set("fullscreen", "1");
+      var targetUrl = u.toString();
+      window.__escapeTargetUrl = targetUrl;
+      if (isKakao && !sessionStorage.getItem("cm_kt_escaped")) {
+        sessionStorage.setItem("cm_kt_escaped", "1");
+        location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
+      } else if (isOtherInApp && /Android/i.test(ua) && !sessionStorage.getItem("cm_inapp_escaped")) {
+        sessionStorage.setItem("cm_inapp_escaped", "1");
+        var noProto = targetUrl.replace(/^https?:\/\//i, "");
+        location.href = "intent://" + noProto + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
+      }
+    } catch (err) {}
+  })();
+</script>
+
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2525,6 +2553,98 @@
   }
   .hud-hidden .shortcut-fs-bar { opacity: 0; pointer-events: none !important; }
 
+
+  /* ==============================================================
+     KAKAOTALK / IN-APP BROWSER AUTO-ESCAPE MODAL & SHORTCUT BAR
+     ============================================================== */
+  .inapp-escape-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    background: rgba(24, 18, 32, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .inapp-escape-bg.open { display: flex; }
+  .inapp-escape-card {
+    width: 100%;
+    max-width: 380px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F2 100%);
+    border: 2.5px solid #FFACC4;
+    border-radius: 26px;
+    padding: 20px 17px 16px;
+    box-shadow: 0 22px 50px rgba(24, 14, 28, 0.42);
+    text-align: center;
+  }
+  .inapp-escape-card h3 {
+    margin: 0 0 8px;
+    font-family: "Jua", "Gowun Dodum", sans-serif;
+    font-size: 18.5px;
+    color: #3D2620;
+    line-height: 1.3;
+  }
+  .inapp-escape-card p {
+    margin: 0 0 13px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #6B5349;
+    font-weight: 700;
+  }
+  .inapp-escape-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .inapp-btn-main {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 13px 12px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #6366F1, #EC4899);
+    box-shadow: 0 7px 18px rgba(99, 102, 241, 0.36);
+    cursor: pointer;
+  }
+  .inapp-btn-main:active { transform: scale(0.97); }
+  .inapp-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .inapp-btn-sub {
+    border: 1.5px solid #E9D8CE;
+    border-radius: 13px;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #4A372E;
+    background: #FFFFFF;
+    cursor: pointer;
+  }
+  .inapp-btn-sub:active { transform: scale(0.96); }
+  .inapp-btn-skip {
+    margin-top: 2px;
+    border: none;
+    background: transparent;
+    color: #8C756A;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: underline;
+    padding: 6px;
+    cursor: pointer;
+  }
+  .shortcut-fs-bar .sfs-btn.alt {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2594,9 +2714,30 @@
   </div>
 
   <div class="shortcut-fs-bar" id="shortcutFsBar">
-    <span class="sfs-txt" id="shortcutFsTxt">⛶ 주소창 없이 전체화면으로 보기</span>
+    <span class="sfs-txt" id="shortcutFsTxt">⛶ 주소창 숨기기</span>
     <button class="sfs-btn" id="shortcutFsActBtn" type="button">전체화면</button>
+    <button class="sfs-btn alt" id="shortcutHomeBtn" type="button">📲 바로가기</button>
     <button class="sfs-x" id="shortcutFsCloseBtn" type="button" aria-label="닫기">✕</button>
+  </div>
+
+  <!-- KakaoTalk / In-App Browser Escape Overlay -->
+  <div class="inapp-escape-bg" id="inappEscapeBg" role="dialog" aria-modal="true">
+    <div class="inapp-escape-card">
+      <div style="font-size:34px;margin-bottom:4px;">🚀</div>
+      <h3>외부 브라우저로 열어야<br/>전체화면 · 홈 바로가기가 돼요!</h3>
+      <p>
+        현재 <b>카톡·인앱 기본 브라우저</b>에서는 상단 주소창 숨기기와 홈 화면 바로가기 추가가 차단됩니다.<br/>
+        아래 버튼을 눌러 <b>크롬·삼성인터넷·사파리</b>로 바로 열어주세요.
+      </p>
+      <div class="inapp-escape-actions">
+        <button class="inapp-btn-main" id="inappOpenDefaultBtn" type="button">🚀 기본 브라우저로 바로 열기</button>
+        <div class="inapp-btn-row" id="inappAndroidRow">
+          <button class="inapp-btn-sub" id="inappOpenChromeBtn" type="button">🌐 크롬으로 열기</button>
+          <button class="inapp-btn-sub" id="inappOpenSamsungBtn" type="button">🌌 삼성인터넷</button>
+        </div>
+        <button class="inapp-btn-skip" id="inappDismissBtn" type="button">카톡 안에서 그대로 보기</button>
+      </div>
+    </div>
   </div>
 
   <div class="all-stores-pill" id="allStoresPill">
@@ -8827,14 +8968,20 @@ if (window.visualViewport) { window.visualViewport.addEventListener("resize", ()
 
 
 // ============================================================================
-// LUXURY COLLAPSIBLE TOP HUD, METRO LINE TOGGLE & ADDRESS-BAR-FREE FULLSCREEN
+// LUXURY COLLAPSIBLE TOP HUD, KAKAOTALK ESCAPE & ADDRESS-BAR-FREE FULLSCREEN
 // ============================================================================
-let deferredInstallPrompt = null;
+let deferredInstallPrompt = window.__deferredInstallPrompt || null;
 let metroLinesVisible = true;
+
+// Silently register service worker if present so Chrome/Samsung Internet can offer 1-tap PWA install
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
 
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
   deferredInstallPrompt = e;
+  window.__deferredInstallPrompt = e;
 });
 
 function isStandaloneMode() {
@@ -8852,6 +8999,38 @@ function isFullscreenActive() {
   return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
 }
 
+function buildExternalEscapeUrl() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("fullscreen", "1");
+    if (state && state.focusedCafeId) u.searchParams.set("cafe", String(state.focusedCafeId));
+    return u.toString();
+  } catch (e) {
+    return getCurrentShareLink();
+  }
+}
+
+function openInExternalBrowser(preferredPkg) {
+  const targetUrl = buildExternalEscapeUrl();
+  const ua = navigator.userAgent || "";
+  if (preferredPkg && /Android/i.test(ua)) {
+    const noProto = targetUrl.replace(/^https?:\/\//i, "");
+    location.href = `intent://${noProto}#Intent;scheme=https;package=${preferredPkg};S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
+    return;
+  }
+  if (/KAKAOTALK/i.test(ua)) {
+    location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
+    return;
+  }
+  if (/Android/i.test(ua)) {
+    const noProto = targetUrl.replace(/^https?:\/\//i, "");
+    location.href = `intent://${noProto}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
+    return;
+  }
+  window.open(targetUrl, "_blank", "noopener");
+  toast("📲 Safari 하단 공유(⬆️) → [홈 화면에 추가]로 주소창 없이 사용하세요!");
+}
+
 function syncFullscreenBtnUI() {
   const btn = document.getElementById("fullscreenBtn");
   const active = isFullscreenActive() || isStandaloneMode();
@@ -8867,6 +9046,12 @@ function syncFullscreenBtnUI() {
 }
 
 async function toggleFullscreenMode(forceEnter) {
+  if (isInAppBrowser()) {
+    const modal = document.getElementById("inappEscapeBg");
+    if (modal) modal.classList.add("open");
+    openInExternalBrowser();
+    return false;
+  }
   const el = document.documentElement;
   const currentlyFs = isFullscreenActive();
   if (!currentlyFs) {
@@ -8880,12 +9065,7 @@ async function toggleFullscreenMode(forceEnter) {
         return true;
       } catch (e) {}
     }
-    // iOS Safari or restricted in-app browser fallback
-    if (isInAppBrowser()) {
-      openInExternalBrowser();
-    } else {
-      toast("📲 브라우저 메뉴 → [홈 화면에 추가]하면 주소창 없이 전체화면으로 실행돼요!");
-    }
+    triggerHomeScreenShortcut();
     return false;
   } else if (!forceEnter) {
     const ex = document.exitFullscreen || document.webkitExitFullscreen;
@@ -8899,28 +9079,14 @@ async function toggleFullscreenMode(forceEnter) {
   return true;
 }
 
-function openInExternalBrowser() {
-  const targetUrl = getCurrentShareLink();
-  const ua = navigator.userAgent || "";
-  if (/KAKAOTALK/i.test(ua)) {
-    location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
-    return;
-  }
-  if (/Android/i.test(ua)) {
-    const noProto = targetUrl.replace(/^https?:\/\//i, "");
-    location.href = `intent://${noProto}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
-    return;
-  }
-  window.open(targetUrl, "_blank", "noopener");
-  toast("📲 Safari 하단 공유(⬆️) → [홈 화면에 추가]로 주소창 없이 사용하세요!");
-}
-
 async function triggerHomeScreenShortcut() {
-  if (deferredInstallPrompt) {
+  const promptObj = deferredInstallPrompt || window.__deferredInstallPrompt;
+  if (promptObj) {
     try {
-      deferredInstallPrompt.prompt();
-      const res = await deferredInstallPrompt.userChoice;
+      promptObj.prompt();
+      const res = await promptObj.userChoice;
       deferredInstallPrompt = null;
+      window.__deferredInstallPrompt = null;
       if (res && res.outcome === "accepted") {
         toast("🎉 홈 화면 바로가기가 추가되었습니다! 이제 주소창 없이 실행돼요");
         return;
@@ -8928,35 +9094,54 @@ async function triggerHomeScreenShortcut() {
     } catch (e) {}
   }
   if (isInAppBrowser()) {
-    toast("🚀 외부 브라우저로 이동해 홈 화면 바로가기를 추가합니다");
-    setTimeout(openInExternalBrowser, 400);
+    const modal = document.getElementById("inappEscapeBg");
+    if (modal) modal.classList.add("open");
+    toast("🚀 카톡 기본브라우저를 벗어나 외부 브라우저로 전환합니다");
+    setTimeout(() => openInExternalBrowser(), 250);
     return;
   }
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isSamsung = /SamsungBrowser/i.test(ua);
   if (isIOS) {
     openDrawer("📲 아이폰 주소창 없는 바로가기 추가", `
       <div class="box-card">
-        <h4>🍎 3초 만에 홈 화면 바로가기 만들기</h4>
-        <p style="line-height:1.65;">
-          1. 하단 <b>공유 버튼(⬆️)</b>을 누르세요.<br/>
+        <h4>🍎 Safari에서 3초 만에 홈 바로가기 만들기</h4>
+        <p style="line-height:1.68;">
+          1. Safari 하단 <b>공유 버튼(⬆️)</b>을 누르세요.<br/>
           2. 아래로 내려 <b>[홈 화면에 추가]</b>를 선택하세요.<br/>
-          3. <b>[추가]</b>를 누르면 주소창 없는 전체화면 앱 아이콘이 생성됩니다!
+          3. 우측 상단 <b>[추가]</b>를 누르면 <b>상단 주소창 없는 전체화면 앱</b>으로 실행됩니다!
         </p>
-        <a class="act-btn indigo" style="width:100%;" href="download.html" target="_blank" rel="noopener">📥 아이폰 원터치 프로파일로 설치하기</a>
+        <a class="act-btn indigo" style="width:100%;" href="download.html" target="_blank" rel="noopener">📥 아이폰 원터치 프로파일 설치 페이지</a>
+      </div>
+    `);
+  } else if (isSamsung) {
+    openDrawer("📲 삼성 인터넷 홈 바로가기 추가", `
+      <div class="box-card">
+        <h4>🌌 갤럭시 삼성 인터넷 · 주소창 없는 바로가기</h4>
+        <p style="line-height:1.68;">
+          1. 화면 우측 하단 <b>메뉴(☰)</b>를 누르세요.<br/>
+          2. <b>[현재 페이지 추가]</b> → <b>[홈 화면]</b>을 선택하세요.<br/>
+          3. 홈 화면 아이콘으로 열면 <b>상단 주소창 없이 전체화면</b>으로 실행됩니다!
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <button class="act-btn rose" data-do="toggle-fullscreen">⛶ 지금 전체화면</button>
+          <a class="act-btn" href="download.html" target="_blank" rel="noopener">📥 APK 앱 설치</a>
+        </div>
       </div>
     `);
   } else {
-    openDrawer("📲 홈 화면 바로가기 · 전체화면 안내", `
+    openDrawer("📲 크롬 · 안드로이드 홈 바로가기 추가", `
       <div class="box-card">
-        <h4>🤖 주소창 없이 꽉 찬 화면으로 바로가기</h4>
-        <p style="line-height:1.65;">
-          1. 브라우저 우측 상단 <b>메뉴(⋮)</b> 또는 하단 메뉴를 누르세요.<br/>
-          2. <b>[홈 화면에 추가]</b> 또는 <b>[앱 설치]</b>를 선택하세요.<br/>
+        <h4>🌐 크롬에서 주소창 없는 홈 바로가기 만들기</h4>
+        <p style="line-height:1.68;">
+          1. 크롬 우측 상단 <b>점 3개 메뉴(⋮)</b>를 누르세요.<br/>
+          2. <b>[홈 화면에 추가]</b>(또는 <b>[앱 설치]</b>) → <b>[설치 / 추가]</b>를 누르세요.<br/>
           3. 홈 화면 아이콘으로 실행하면 <b>상단 주소창 없이 전체화면</b>으로 열립니다!
         </p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
           <button class="act-btn rose" data-do="toggle-fullscreen">⛶ 지금 전체화면</button>
-          <a class="act-btn" href="download.html" target="_blank" rel="noopener">📥 APK 설치파일</a>
+          <a class="act-btn" href="download.html" target="_blank" rel="noopener">📥 APK 앱 설치</a>
         </div>
       </div>
     `);
@@ -9002,38 +9187,58 @@ function initShortcutFullscreenBar() {
   const bar = document.getElementById("shortcutFsBar");
   const txt = document.getElementById("shortcutFsTxt");
   const actBtn = document.getElementById("shortcutFsActBtn");
+  const homeBtn = document.getElementById("shortcutHomeBtn");
   const closeBtn = document.getElementById("shortcutFsCloseBtn");
+  const modal = document.getElementById("inappEscapeBg");
+  const androidRow = document.getElementById("inappAndroidRow");
+
+  if (androidRow && !/Android/i.test(navigator.userAgent || "")) {
+    androidRow.style.display = "none";
+  }
+  document.getElementById("inappOpenDefaultBtn")?.addEventListener("click", () => openInExternalBrowser());
+  document.getElementById("inappOpenChromeBtn")?.addEventListener("click", () => openInExternalBrowser("com.android.chrome"));
+  document.getElementById("inappOpenSamsungBtn")?.addEventListener("click", () => openInExternalBrowser("com.sec.android.app.sbrowser"));
+  document.getElementById("inappDismissBtn")?.addEventListener("click", () => {
+    if (modal) modal.classList.remove("open");
+  });
+
   if (!bar || !actBtn || !closeBtn) return;
 
   const params = new URLSearchParams(window.location.search);
   const wantFs = params.get("fullscreen") === "1" || params.get("fs") === "1";
 
   closeBtn.addEventListener("click", () => bar.classList.remove("show"));
+  if (homeBtn) homeBtn.addEventListener("click", triggerHomeScreenShortcut);
 
   if (isInAppBrowser()) {
-    txt.textContent = "🚀 인앱브라우저 주소창 숨기기";
-    actBtn.textContent = "외부 전체보기";
-    actBtn.onclick = openInExternalBrowser;
+    // Show prominent escape modal + persistent bottom escape pill
+    if (modal) modal.classList.add("open");
+    txt.textContent = "🚀 카톡 탈출 → 전체화면";
+    actBtn.textContent = "외부브라우저";
+    actBtn.onclick = () => openInExternalBrowser();
+    if (homeBtn) homeBtn.style.display = "none";
     bar.classList.add("show");
-  } else if (wantFs && !isStandaloneMode() && !isFullscreenActive()) {
-    txt.textContent = "⛶ 주소창 없이 전체화면으로 보기";
-    actBtn.textContent = "전체화면";
-    actBtn.onclick = () => toggleFullscreenMode(true);
-    bar.classList.add("show");
-    // Enter fullscreen on very first tap if user came via ?fullscreen=1 shortcut
-    const autoFsOnce = (ev) => {
-      if (ev.target && ev.target.closest("#shortcutFsCloseBtn")) {
+  } else if (!isStandaloneMode() && !isFullscreenActive()) {
+    if (wantFs) {
+      txt.textContent = "⛶ 주소창 없는 전체화면";
+      actBtn.textContent = "전체화면";
+      actBtn.onclick = () => toggleFullscreenMode(true);
+      bar.classList.add("show");
+      // Automatically hide address bar on very first user tap when entering via ?fullscreen=1
+      const autoFsOnce = (ev) => {
+        if (ev.target && ev.target.closest("#shortcutFsCloseBtn, #shortcutHomeBtn")) {
+          document.removeEventListener("pointerdown", autoFsOnce, true);
+          return;
+        }
         document.removeEventListener("pointerdown", autoFsOnce, true);
-        return;
-      }
-      document.removeEventListener("pointerdown", autoFsOnce, true);
-      if (!isFullscreenActive() && !isStandaloneMode()) {
-        const el = document.documentElement;
-        const req = el.requestFullscreen || el.webkitRequestFullscreen;
-        if (req) { req.call(el, { navigationUI: "hide" }).catch(() => {}); }
-      }
-    };
-    document.addEventListener("pointerdown", autoFsOnce, true);
+        if (!isFullscreenActive() && !isStandaloneMode()) {
+          const el = document.documentElement;
+          const req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) { req.call(el, { navigationUI: "hide" }).catch(() => {}); }
+        }
+      };
+      document.addEventListener("pointerdown", autoFsOnce, true);
+    }
   }
 }
 
