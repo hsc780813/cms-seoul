@@ -4666,10 +4666,10 @@ function initMap() {
   try {
   map = new maplibregl.Map({
     container: "map",
-    center: [state.player.lng, state.player.lat],
-    zoom: 14.5,
-    pitch: 52,
-    bearing: -10,
+    center: [126.98, 37.50],
+    zoom: 10.6,
+    pitch: 42,
+    bearing: 0,
     maxPitch: 68,
     minZoom: 9.2,
     maxZoom: 18.5,
@@ -4976,7 +4976,7 @@ function initMap() {
     applySubwayVisibility();
     syncAllStoresUI();
     syncResponsivePinSizes();
-    setTimeout(() => fetchAllStoresInViewport(true), 450);
+    setTimeout(() => fetchAllStoresInViewport(false), 450);
 
     map.on("moveend", () => {
       clearTimeout(autoScanTimer);
