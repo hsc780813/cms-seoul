@@ -3829,7 +3829,7 @@ async function fetchLiveNearbyCafes(lat, lng) {
 }
 
 
-const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label",];
+const SUBWAY_LAYER_IDS = ["stations-label"];
 const SEOUL_GYEONGGI_BOUNDS = { minLat: 36.88, maxLat: 38.28, minLng: 126.35, maxLng: 127.88 };
 const KAKAO_JS_KEY = "9b8a099ce28d2b9108ac54701abcfd0e";
 let kakaoPlaces = null;
@@ -4170,9 +4170,6 @@ function applySubwayVisibility() {
     } catch (e) {}
   });
   try {
-    if (map.getLayer("lines-main")) map.setPaintProperty("lines-main", "line-opacity", 0.94);
-    if (map.getLayer("lines-casing")) map.setPaintProperty("lines-casing", "line-opacity", 0.92);
-    if (map.getLayer("stations-3d")) map.setPaintProperty("stations-3d", "fill-extrusion-opacity", 0.48);
   } catch (e) {}
 }
 
@@ -4688,42 +4685,7 @@ function initMap() {
   map.on("load", () => {
     registerMapSprites();
 
-    // 1. Real-coordinate Seoul Metropolitan Subway Lines
-    map.addSource("lines-src", { type: "geojson", data: buildLineGeoJSON() });
-    map.addLayer({
-      id: "lines-casing", type: "line", source: "lines-src",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": "#FFFFFF", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 15, 9], "line-opacity": 0.92 }
-    });
-    map.addLayer({
-      id: "lines-main", type: "line", source: "lines-src",
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.5, 15, 5.5], "line-opacity": 0.94 }
-    });
-
-    // 2. True 3D Extruded Station Towers (visible in 3D view!)
-    map.addSource("stations-3d-src", { type: "geojson", data: buildStation3DGeoJSON() });
-    map.addLayer({
-      id: "stations-3d", type: "fill-extrusion", source: "stations-3d-src",
-      paint: {
-        "fill-extrusion-color": ["get", "color"],
-        "fill-extrusion-height": ["get", "height"],
-        "fill-extrusion-base": 0,
-        "fill-extrusion-opacity": 0.48
-      }
-    });
-
-    // 3. Station Nodes (station nameplates placed ABOVE cafe pins so station names stay 100% readable!)
     map.addSource("stations-src", { type: "geojson", data: buildStationGeoJSON() });
-    map.addLayer({
-      id: "stations-circle", type: "circle", source: "stations-src",
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 4.2, 13, 6.8, 16, 9.5],
-        "circle-color": "#FFFFFF",
-        "circle-stroke-color": ["get", "color"],
-        "circle-stroke-width": 2.8
-      }
-    });
 
     // 4. In-Station Cafe Stem Lines (ONLY for cafes inside subway station `st === 1`!)
     const initCafeData = buildCafeGeoJSON();
@@ -4861,7 +4823,7 @@ function initMap() {
       }
 
       // 2) If user tapped a station nameplate / circle directly (easy to tap even with dense stores!)
-      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label", "stations-circle"] });
+      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
       if (stDirect.length > 0 && map.getZoom() < 14.5) {
         const stName = stDirect[0].properties.name;
         const stObj = STATIONS.find(s => s.name === stName);
@@ -4913,7 +4875,7 @@ function initMap() {
         }
       }
 
-      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-circle", "stations-label"] });
+      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
       if (stHits.length > 0) {
         const st = STATIONS.find(s => s.name === stHits[0].properties.name);
         if (st) {
