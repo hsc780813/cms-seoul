@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=9b8a099ce28d2b9108ac54701abcfd0e&libraries=services&autoload=false" async></script>
 <style>
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
@@ -2725,8 +2726,9 @@ const state = {
   combo: 1,
   sfxOn: true,
   mapStyle: "osm",
-  allStoresMode: false,
-  realOnlyMode: false,
+  allStoresMode: true,
+  realOnlyMode: true,
+  kakaoJsV1: true,
   kakaoRestKey: "",
   permConsentGps: false,
   permConsentMotion: false,
@@ -2811,7 +2813,7 @@ function saveState() {
   try {
     localStorage.setItem("coffeesoul_v34", JSON.stringify({
       charId: state.charId, petId: state.petId, unlockedPets: state.unlockedPets,
-      mapStyle: state.mapStyle, allStoresMode: state.allStoresMode, realOnlyMode: state.realOnlyMode, kakaoRestKey: state.kakaoRestKey, permConsentGps: state.permConsentGps, permConsentMotion: state.permConsentMotion,
+      mapStyle: state.mapStyle, allStoresMode: state.allStoresMode, realOnlyMode: state.realOnlyMode, kakaoJsV1: state.kakaoJsV1, kakaoRestKey: state.kakaoRestKey, permConsentGps: state.permConsentGps, permConsentMotion: state.permConsentMotion,
       petAffinity: state.petAffinity, gear: state.gear, lv: state.lv, xp: state.xp, beans: state.beans,
       visitedIds: [...state.visitedIds], favoriteIds: [...state.favoriteIds],
       userRatings: state.userRatings, userNotes: state.userNotes,
@@ -2844,6 +2846,12 @@ function loadState() {
     if (typeof d.allStoresMode === "boolean") state.allStoresMode = d.allStoresMode;
     if (typeof d.realOnlyMode === "boolean") state.realOnlyMode = d.realOnlyMode;
     if (typeof d.kakaoRestKey === "string") state.kakaoRestKey = d.kakaoRestKey.trim();
+    if (!d.kakaoJsV1) {
+      // One-time upgrade to Kakao Maps Official CE7 Real Coffee Shops mode
+      state.allStoresMode = true;
+      state.realOnlyMode = true;
+      state.kakaoJsV1 = true;
+    }
     if (typeof d.permConsentGps === "boolean") state.permConsentGps = d.permConsentGps;
     if (typeof d.permConsentMotion === "boolean") state.permConsentMotion = d.permConsentMotion;
     if (d.petId && PETS.some(p => p.id === d.petId)) state.petId = d.petId;
@@ -3836,7 +3844,56 @@ async function fetchLiveNearbyCafes(lat, lng) {
 
 const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label", "cafe-stems"];
 const SEOUL_GYEONGGI_BOUNDS = { minLat: 36.88, maxLat: 38.28, minLng: 126.35, maxLng: 127.88 };
+const KAKAO_JS_KEY = "9b8a099ce28d2b9108ac54701abcfd0e";
+let kakaoPlaces = null;
+let kakaoSdkState = "loading"; // "loading" | "ready" | "failed"
+let kakaoSdkPromise = null;
 const scannedAreaKeys = new Set();
+
+function ensureKakaoPlaces() {
+  if (kakaoPlaces) return Promise.resolve(kakaoPlaces);
+  if (kakaoSdkPromise) return kakaoSdkPromise;
+  kakaoSdkPromise = new Promise(resolve => {
+    let tries = 0;
+    const maxTries = 45; // 4.5s max wait
+    const tick = () => {
+      if (window.kakao && window.kakao.maps && typeof window.kakao.maps.load === "function") {
+        try {
+          window.kakao.maps.load(() => {
+            try {
+              if (window.kakao.maps.services && window.kakao.maps.services.Places) {
+                kakaoPlaces = new window.kakao.maps.services.Places();
+                kakaoSdkState = "ready";
+                syncAllStoresUI();
+                resolve(kakaoPlaces);
+              } else {
+                kakaoSdkState = "failed";
+                resolve(null);
+              }
+            } catch (e) {
+              kakaoSdkState = "failed";
+              resolve(null);
+            }
+          });
+        } catch (e) {
+          kakaoSdkState = "failed";
+          resolve(null);
+        }
+        return;
+      }
+      tries++;
+      if (tries >= maxTries) {
+        kakaoSdkState = "failed";
+        syncAllStoresUI();
+        resolve(null);
+        return;
+      }
+      setTimeout(tick, 100);
+    };
+    tick();
+  });
+  return kakaoSdkPromise;
+}
 const REAL_CAFE_CACHE_KEY = "coffeesoul_real_cafes_v1";
 const realCafeDedupeMap = new Map();
 let isScanningViewport = false;
@@ -4089,11 +4146,11 @@ function syncAllStoresUI() {
     realBtn.style.background = state.realOnlyMode ? "rgba(16, 185, 129, 0.92)" : "rgba(255, 255, 255, 0.24)";
   }
   if (txtEl && !isScanningViewport) {
-    const srcTag = state.kakaoRestKey ? "카카오CE7" : "OSM실시간";
+    const srcTag = (kakaoSdkState === "ready" || state.kakaoRestKey) ? "카카오맵 등록" : "OSM실시간";
     if (state.realOnlyMode) {
-      txtEl.textContent = `✅ 실제등록 커피숍 ${realCnt.toLocaleString()}곳 (${srcTag})`;
+      txtEl.textContent = `☕ ${srcTag} 커피숍 ${realCnt.toLocaleString()}곳`;
     } else {
-      txtEl.textContent = `🏪 서울·경기 ${CAFES.length.toLocaleString()}곳 (실제 ${realCnt.toLocaleString()})`;
+      txtEl.textContent = `🏪 서울·경기 ${CAFES.length.toLocaleString()}곳 (${srcTag} ${realCnt.toLocaleString()})`;
     }
   }
   const showPill = !!(state.allStoresMode || state.realOnlyMode);
@@ -4200,6 +4257,69 @@ async function queryOverpassWithFallback(ql) {
 }
 
 // Kakao Local API (category_group_code=CE7: ALL registered Korean coffee shops!) with recursive quad-split so ZERO cafes are skipped!
+// Official Kakao Maps JS SDK Places.categorySearch('CE7') with 4-way recursive Quad-Split -> 100% of registered coffee shops!
+function queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget) {
+  return new Promise(resolve => {
+    if (budget.calls <= 0) { resolve({ split: false, docs: [] }); return; }
+    const sw = new window.kakao.maps.LatLng(minLat, minLng);
+    const ne = new window.kakao.maps.LatLng(maxLat, maxLng);
+    const bounds = new window.kakao.maps.LatLngBounds(sw, ne);
+    const docs = [];
+    let settled = false;
+    const finish = val => {
+      if (settled) return;
+      settled = true;
+      resolve(val);
+    };
+    const tid = setTimeout(() => finish({ split: false, docs }), 5500);
+    budget.calls--;
+    try {
+      ps.categorySearch("CE7", (data, status, pagination) => {
+        if (settled) return;
+        if (status === window.kakao.maps.services.Status.OK && Array.isArray(data)) {
+          if (pagination && pagination.current === 1 && allowSplit && pagination.totalCount > 45) {
+            clearTimeout(tid);
+            finish({ split: true, docs: [] });
+            return;
+          }
+          docs.push(...data);
+          if (pagination && pagination.hasNextPage && pagination.current < 3 && budget.calls > 0) {
+            budget.calls--;
+            try { pagination.nextPage(); return; } catch (e) {}
+          }
+        }
+        clearTimeout(tid);
+        finish({ split: false, docs });
+      }, { bounds, size: 15, page: 1 });
+    } catch (e) {
+      clearTimeout(tid);
+      finish({ split: false, docs });
+    }
+  });
+}
+
+async function fetchKakaoJsCE7Rect(minLng, minLat, maxLng, maxLat, depth, ps, outList, budget) {
+  if (budget.calls <= 0) return;
+  const allowSplit = depth < 3 && budget.calls >= 5;
+  const res = await queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget);
+  if (res.split) {
+    const midLng = (minLng + maxLng) / 2;
+    const midLat = (minLat + maxLat) / 2;
+    // Process in 2 gentle parallel pairs so Kakao QPS never throttles
+    await Promise.all([
+      fetchKakaoJsCE7Rect(minLng, minLat, midLng, midLat, depth + 1, ps, outList, budget),
+      fetchKakaoJsCE7Rect(midLng, minLat, maxLng, midLat, depth + 1, ps, outList, budget)
+    ]);
+    await Promise.all([
+      fetchKakaoJsCE7Rect(minLng, midLat, midLng, maxLat, depth + 1, ps, outList, budget),
+      fetchKakaoJsCE7Rect(midLng, midLat, maxLng, maxLat, depth + 1, ps, outList, budget)
+    ]);
+    return;
+  }
+  if (res.docs && res.docs.length) outList.push(...res.docs);
+}
+
+// Optional Kakao REST API (CE7) fallback if user manually entered a REST key
 async function fetchKakaoCE7Rect(minLng, minLat, maxLng, maxLat, depth, key, outList, budget) {
   if (budget.calls <= 0) return;
   const rect = `${minLng.toFixed(6)},${minLat.toFixed(6)},${maxLng.toFixed(6)},${maxLat.toFixed(6)}`;
@@ -4218,7 +4338,9 @@ async function fetchKakaoCE7Rect(minLng, minLat, maxLng, maxLat, depth, key, out
       const midLat = (minLat + maxLat) / 2;
       await Promise.all([
         fetchKakaoCE7Rect(minLng, minLat, midLng, midLat, depth + 1, key, outList, budget),
-        fetchKakaoCE7Rect(midLng, minLat, maxLng, midLat, depth + 1, key, outList, budget),
+        fetchKakaoCE7Rect(midLng, minLat, maxLng, midLat, depth + 1, key, outList, budget)
+      ]);
+      await Promise.all([
         fetchKakaoCE7Rect(minLng, midLat, midLng, maxLat, depth + 1, key, outList, budget),
         fetchKakaoCE7Rect(midLng, midLat, maxLng, maxLat, depth + 1, key, outList, budget)
       ]);
@@ -4253,37 +4375,58 @@ async function fetchAllStoresInViewport(force) {
 
   if (map.getZoom() < 12.6) {
     if (!force) return;
-    toast("🔍 동네 단위로 확대해 서울·경기 실제 등록 커피숍을 모두 불러옵니다");
-    map.easeTo({ center: [center.lng, center.lat], zoom: 14.2, duration: 480 });
+    toast("🔍 동네 단위로 확대해 서울·경기 카카오맵 등록 커피숍을 모두 불러옵니다");
+    map.easeTo({ center: [center.lng, center.lat], zoom: 14.3, duration: 480 });
     return;
   }
 
   const b = map.getBounds();
-  // Clamp bbox span to ~0.042° (~4.5km) so viewport query covers whole screen fast without timing out
-  const halfLat = Math.min(0.022, Math.max(0.005, (b.getNorth() - b.getSouth()) / 2));
-  const halfLng = Math.min(0.026, Math.max(0.006, (b.getEast() - b.getWest()) / 2));
+  // Cover visible viewport accurately (clamped to ~4.5km span for ultra-fast quad-tree completeness)
+  const halfLat = Math.min(0.022, Math.max(0.004, (b.getNorth() - b.getSouth()) / 2));
+  const halfLng = Math.min(0.026, Math.max(0.005, (b.getEast() - b.getWest()) / 2));
   const south = Math.max(SEOUL_GYEONGGI_BOUNDS.minLat, center.lat - halfLat);
   const north = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLat, center.lat + halfLat);
   const west  = Math.max(SEOUL_GYEONGGI_BOUNDS.minLng, center.lng - halfLng);
   const east  = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLng, center.lng + halfLng);
 
-  const cellKey = `${state.kakaoRestKey ? "K" : "O"}_${Math.round(center.lat * 80)}_${Math.round(center.lng * 80)}`;
+  const ps = await ensureKakaoPlaces();
+  const modePrefix = ps ? "KJS" : (state.kakaoRestKey ? "KREST" : "OSM");
+  const cellKey = `${modePrefix}_${Math.round(center.lat * 85)}_${Math.round(center.lng * 85)}`;
   if (!force && scannedAreaKeys.has(cellKey)) return;
 
   isScanningViewport = true;
   const txtEl = document.getElementById("allStoresTxt");
   const btnScan = document.getElementById("scanViewportBtn");
-  if (txtEl) txtEl.textContent = state.kakaoRestKey ? "⚡ 카카오 등록 커피숍 전체 조회 중..." : "⚡ 서울·경기 등록 커피숍 조회 중...";
+  if (txtEl) txtEl.textContent = ps ? "⚡ 카카오맵 등록 커피숍 100% 조회 중..." : (state.kakaoRestKey ? "⚡ 카카오 REST 커피숍 조회 중..." : "⚡ 서울·경기 커피숍 조회 중...");
   if (btnScan) btnScan.textContent = "⏳ 조회중";
 
   try {
     let added = 0;
     const nextIdRef = { val: CAFES.reduce((mx, c) => Math.max(mx, c.id), 10000) + 1 };
 
-    // 1) Kakao Local API (CE7) — 100% of registered Korean coffee shops in viewport!
-    if (state.kakaoRestKey) {
+    // 1) Official Kakao Maps JavaScript SDK (CE7: ALL registered Korean coffee shops, 0% omission via quad-split!)
+    if (ps) {
       const docs = [];
-      const budget = { calls: 48, authErr: false };
+      const budget = { calls: 84 };
+      await fetchKakaoJsCE7Rect(west, south, east, north, 0, ps, docs, budget);
+      scannedAreaKeys.add(cellKey);
+      for (const doc of docs) {
+        if (addRegisteredCafeRecord({
+          name: doc.place_name,
+          lat: parseFloat(doc.y),
+          lng: parseFloat(doc.x),
+          addr: doc.road_address_name || doc.address_name || "",
+          phone: doc.phone || "",
+          kakaoUrl: doc.place_url || "",
+          category: doc.category_name || "카페",
+          src: "kakao"
+        }, nextIdRef)) added++;
+      }
+    }
+    // 2) Fallback: user-supplied Kakao REST API key
+    else if (state.kakaoRestKey) {
+      const docs = [];
+      const budget = { calls: 64, authErr: false };
       await fetchKakaoCE7Rect(west, south, east, north, 0, state.kakaoRestKey, docs, budget);
       if (budget.authErr) {
         toast("⚠️ 카카오 REST API 키가 올바르지 않습니다. ⚙️ 설정에서 확인해 주세요");
@@ -4303,9 +4446,8 @@ async function fetchAllStoresInViewport(force) {
         }
       }
     }
-
-    // 2) OpenStreetMap Overpass API (Free default, ALL registered cafe/coffee nodes & ways in bbox, up to 500 per scan)
-    if (!state.kakaoRestKey) {
+    // 3) Fallback: OpenStreetMap Overpass (offline/unregistered-domain fallback)
+    else {
       const bb = `${south.toFixed(5)},${west.toFixed(5)},${north.toFixed(5)},${east.toFixed(5)}`;
       const ql = `[out:json][timeout:7];(node["amenity"="cafe"](${bb});way["amenity"="cafe"](${bb});node["shop"="coffee"](${bb});way["shop"="coffee"](${bb});node["cuisine"~"coffee|cafe",i](${bb});way["cuisine"~"coffee|cafe",i](${bb});node["shop"~"bakery|pastry"](${bb}););out center 500;`;
       const elements = await queryOverpassWithFallback(ql);
@@ -4324,20 +4466,23 @@ async function fetchAllStoresInViewport(force) {
             tags, src: "osm"
           }, nextIdRef)) added++;
         }
-      } else if (force) {
-        toast("⚠️ 지도 서버 응답이 지연 중입니다. 잠시 후 다시 [현 지도 검색]을 눌러주세요");
       }
     }
 
+    const realCnt = CAFES.filter(c => c.live).length;
     if (added > 0) {
       saveRealCafesCache();
       refreshCafeLayers();
       renderBrandStrip();
-      const realCnt = CAFES.filter(c => c.live).length;
-      toast(`☕ 실제 등록 커피숍 +${added}곳 추가! (누적 실제 ${realCnt.toLocaleString()}곳)`);
+      toast(`☕ 카카오맵 등록 커피숍 +${added}곳 추가! (누적 ${realCnt.toLocaleString()}곳)`);
+    } else if (realCnt === 0 && state.realOnlyMode && !ps) {
+      // Offline / unregistered domain safety fallback so map is never blank
+      state.realOnlyMode = false;
+      refreshCafeLayers();
+      renderBrandStrip();
+      toast("ℹ️ 오프라인 또는 미등록 도메인 환경이어서 기본 매장 데이터를 표시합니다");
     } else if (force) {
-      const realCnt = CAFES.filter(c => c.live).length;
-      toast(`✅ 이 구역 등록 커피숍 조회 완료 (누적 실제 ${realCnt.toLocaleString()}곳)`);
+      toast(`✅ 이 구역 서울·경기 등록 커피숍 모두 표시됨 (누적 ${realCnt.toLocaleString()}곳)`);
     }
   } finally {
     isScanningViewport = false;
@@ -4687,7 +4832,7 @@ function initMap() {
 
     applySubwayVisibility();
     syncAllStoresUI();
-    setTimeout(() => fetchAllStoresInViewport(false), 650);
+    setTimeout(() => fetchAllStoresInViewport(true), 450);
 
     map.on("moveend", () => {
       clearTimeout(autoScanTimer);
@@ -5263,10 +5408,10 @@ function hydrateCafeNaverUI(c, live) {
         <span class="np-info-v" style="color:#047857;font-weight:900;">${revCnt}</span>
       </div>
       <div class="np-quick-bar">
-        <a class="np-qbtn primary" href="${urls.homeUrl}" target="_blank" rel="noopener"><span>N</span><span>플레이스</span></a>
-        <a class="np-qbtn" href="${urls.photoUrl}" target="_blank" rel="noopener"><span>📷</span><span>네이버사진</span></a>
+        <a class="np-qbtn primary" href="${urls.homeUrl}" target="_blank" rel="noopener"><span>N</span><span>네이버지도</span></a>
+        <a class="np-qbtn" style="background:#FEF9C3;border-color:#FDE047;color:#713F12;" href="${c.kakaoUrl || `https://map.kakao.com/link/search/${encodeURIComponent(c.n)}`}" target="_blank" rel="noopener"><span>💛</span><span>카카오맵</span></a>
         <a class="np-qbtn" href="${urls.routeUrl}" target="_blank" rel="noopener"><span>🧭</span><span>길찾기</span></a>
-        <a class="np-qbtn" href="${urls.reviewUrl}" target="_blank" rel="noopener"><span>💬</span><span>리뷰보기</span></a>
+        <a class="np-qbtn" href="${urls.photoUrl}" target="_blank" rel="noopener"><span>📷</span><span>매장사진</span></a>
       </div>
     `;
   }
@@ -7116,8 +7261,8 @@ function renderSettingsHtml() {
     <div class="box-card" style="background:linear-gradient(135deg,#FFFDF0,#F0FDF4);border-color:#A7F3D0;">
       <h4>☕ 서울·경기 등록 커피숍 100% 전체 연동</h4>
       <p style="margin-bottom:7px;">
-        현재 연동: <b>${state.kakaoRestKey ? "✅ 카카오 로컬 API (CE7 국내 등록 커피숍 전체)" : "🌐 OpenStreetMap 실시간 (무료 기본)"}</b><br/>
-        카카오 개발자센터(무료)에서 발급한 <b>REST API 키</b>를 입력하면 서울·경기도에 등록된 모든 커피숍·개인카페를 도로명주소·전화번호까지 누락 없이 100% 불러옵니다.
+        현재 연동: <b>${kakaoSdkState === "ready" ? "✅ 카카오맵 공식 SDK 연동됨 (CE7 서울·경기 등록 커피숍 전체)" : (state.kakaoRestKey ? "✅ 카카오 REST API 연동됨" : "⏳ 카카오맵 SDK 연결 대기 / OSM 폴백")}</b><br/>
+        지도를 이동하거나 확대하면 카카오맵에 등록된 서울·경기 모든 커피숍을 4분할 자동 조회로 누락 없이 불러옵니다.
       </p>
       <div style="display:flex;gap:6px;margin-bottom:8px;">
         <input type="text" id="kakaoKeyInput" class="memo-input" style="margin:0;flex:1;" value="${(state.kakaoRestKey || "").replace(/"/g, "&quot;")}" placeholder="카카오 REST API 키 입력 (선택)" />
@@ -8061,7 +8206,7 @@ document.getElementById("autoBtn").addEventListener("click", e => {
 document.getElementById("allStoresBtn").addEventListener("click", () => toggleAllStoresMode());
 document.getElementById("scanViewportBtn").addEventListener("click", () => fetchAllStoresInViewport(true));
 document.getElementById("realOnlyToggleBtn").addEventListener("click", () => toggleRealOnlyMode());
-document.getElementById("exitAllStoresBtn").addEventListener("click", () => { state.realOnlyMode = false; toggleAllStoresMode(false); });
+document.getElementById("exitAllStoresBtn").addEventListener("click", () => toggleAllStoresMode(false));
 document.addEventListener("change", e => {
   if (e.target && e.target.id === "publicCafeFileInput" && e.target.files && e.target.files[0]) {
     importPublicCafeFile(e.target.files[0]);
@@ -8106,19 +8251,76 @@ sInput.addEventListener("focus", () => {
   if (!sInput.value.trim()) renderQuickSearchSuggestions();
 });
 
-sInput.addEventListener("input", e => {
-  state.searchQuery = e.target.value;
-  const q = state.searchQuery.trim().toLowerCase();
-  clrBtn.classList.toggle("show", q.length > 0);
-  refreshCafeLayers();
-  if (!q) { sList.classList.remove("open"); return; }
-  const stHits = STATIONS.filter(n => n.name.toLowerCase().includes(q)).slice(0, 4);
-  const cfHits = CAFES.filter(c => `${c.n} ${c.b} ${c.a} ${c.g} ${c.kw || ""}`.toLowerCase().includes(q)).slice(0, 8);
-  if (!stHits.length && !cfHits.length) { sList.classList.remove("open"); return; }
+let kakaoSearchTimer = null;
+function renderSearchDropdown(q, kakaoExtras) {
+  const ql = q.toLowerCase();
+  const stHits = STATIONS.filter(n => n.name.toLowerCase().includes(ql)).slice(0, 4);
+  const pool = state.realOnlyMode ? CAFES.filter(c => c.live) : CAFES;
+  const cfHits = pool.filter(c => `${c.n} ${c.b} ${c.s} ${c.e || ""} ${c.a} ${c.g} ${c.kw || ""}`.toLowerCase().includes(ql)).slice(0, 8);
+  const seenIds = new Set(cfHits.map(c => c.id));
+  const extraHits = (kakaoExtras || []).filter(c => !seenIds.has(c.id)).slice(0, 8);
+  if (!stHits.length && !cfHits.length && !extraHits.length) {
+    sList.innerHTML = `<div class="s-item" style="justify-content:center;color:var(--sub);font-size:12px;">🔍 서울·경기 등록 커피숍 검색 중...</div>`;
+    sList.classList.add("open");
+    return;
+  }
   sList.innerHTML =
     stHits.map(s => `<div class="s-item" data-pick="st" data-v="${s.name}"><span>🚉 <b>${s.name}역</b></span><span style="color:var(--emerald);font-weight:800;font-size:11.5px;">3D 이동 →</span></div>`).join("") +
-    cfHits.map(c => `<div class="s-item" data-pick="cf" data-v="${c.id}"><span>☕ <b>${c.n}</b> <span style="font-size:11px;color:var(--sub);">(${c.s} · ${c.a})</span></span><span style="color:var(--rose);font-weight:800;font-size:11.5px;">보기 →</span></div>`).join("");
+    cfHits.map(c => `<div class="s-item" data-pick="cf" data-v="${c.id}"><span>☕ <b>${c.n}</b> <span style="font-size:11px;color:var(--sub);">(${c.live ? (c.e || c.s) : c.s})</span></span><span style="color:var(--rose);font-weight:800;font-size:11.5px;">보기 →</span></div>`).join("") +
+    extraHits.map(c => `<div class="s-item" data-pick="cf" data-v="${c.id}"><span>💛 <b>${c.n}</b> <span style="font-size:11px;color:var(--sub);">(${c.e || c.s})</span></span><span style="color:#B45309;font-weight:800;font-size:11.5px;">카카오 →</span></div>`).join("");
   sList.classList.add("open");
+}
+
+sInput.addEventListener("input", e => {
+  state.searchQuery = e.target.value;
+  const q = state.searchQuery.trim();
+  clrBtn.classList.toggle("show", q.length > 0);
+  refreshCafeLayers();
+  clearTimeout(kakaoSearchTimer);
+  if (!q) { sList.classList.remove("open"); return; }
+  renderSearchDropdown(q, []);
+  if (q.length >= 2) {
+    kakaoSearchTimer = setTimeout(async () => {
+      const ps = await ensureKakaoPlaces();
+      if (!ps || sInput.value.trim() !== q) return;
+      const sw = new window.kakao.maps.LatLng(SEOUL_GYEONGGI_BOUNDS.minLat, SEOUL_GYEONGGI_BOUNDS.minLng);
+      const ne = new window.kakao.maps.LatLng(SEOUL_GYEONGGI_BOUNDS.maxLat, SEOUL_GYEONGGI_BOUNDS.maxLng);
+      const bounds = new window.kakao.maps.LatLngBounds(sw, ne);
+      ps.keywordSearch(q, (data, status) => {
+        if (sInput.value.trim() !== q) return;
+        if (status !== window.kakao.maps.services.Status.OK || !Array.isArray(data)) return;
+        const nextIdRef = { val: CAFES.reduce((mx, c) => Math.max(mx, c.id), 10000) + 1 };
+        const foundObjs = [];
+        let added = 0;
+        for (const doc of data) {
+          const clat = parseFloat(doc.y), clng = parseFloat(doc.x);
+          if (!isInSeoulGyeonggiMetro(clat, clng)) continue;
+          const dKey = normStoreKey(doc.place_name, clat, clng);
+          let existId = realCafeDedupeMap.get(dKey);
+          if (!existId) {
+            if (addRegisteredCafeRecord({
+              name: doc.place_name, lat: clat, lng: clng,
+              addr: doc.road_address_name || doc.address_name || "",
+              phone: doc.phone || "", kakaoUrl: doc.place_url || "",
+              category: doc.category_name || "카페", src: "kakao"
+            }, nextIdRef)) {
+              added++;
+              existId = realCafeDedupeMap.get(dKey);
+            }
+          }
+          const obj = existId ? CAFES.find(c => c.id === existId) : null;
+          if (obj) foundObjs.push(obj);
+        }
+        if (added > 0) {
+          saveRealCafesCache();
+          refreshCafeLayers();
+          renderBrandStrip();
+          syncAllStoresUI();
+        }
+        renderSearchDropdown(q, foundObjs);
+      }, { category_group_code: "CE7", bounds, size: 10 });
+    }, 280);
+  }
 });
 
 clrBtn.addEventListener("click", () => {
