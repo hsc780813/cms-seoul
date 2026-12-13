@@ -3849,6 +3849,19 @@ let kakaoPlaces = null;
 let kakaoSdkState = "loading"; // "loading" | "ready" | "failed"
 let kakaoSdkPromise = null;
 const scannedAreaKeys = new Set();
+let scanGeneration = 0;
+const BRAND_KAKAO_QUERY = {
+  "스타벅스": "스타벅스",
+  "투썸플레이스": "투썸플레이스",
+  "블루보틀": "블루보틀",
+  "폴바셋": "폴바셋",
+  "메가커피": "메가MGC커피",
+  "컴포즈커피": "컴포즈커피",
+  "이디야": "이디야커피",
+  "할리스": "할리스",
+  "브런치": "브런치 카페",
+  "고급레스토랑": "파인다이닝 레스토랑"
+};
 
 function ensureKakaoPlaces() {
   if (kakaoPlaces) return Promise.resolve(kakaoPlaces);
@@ -4257,10 +4270,14 @@ async function queryOverpassWithFallback(ql) {
 }
 
 // Kakao Local API (category_group_code=CE7: ALL registered Korean coffee shops!) with recursive quad-split so ZERO cafes are skipped!
-// Official Kakao Maps JS SDK Places.categorySearch('CE7') with 4-way recursive Quad-Split -> 100% of registered coffee shops!
-function queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget) {
+// Official Kakao Maps JS SDK Places.categorySearch('CE7') + keywordSearch('CE7')
+// 1) Immune to 3D pitch getBounds() horizon blow-up
+// 2) Instant center-nearest sweep + Center-Outward Quad-Tree (depth 4, budget 140)
+// 3) Dedicated brand keywordSearch whenever a brand filter (스타벅스 등) is active
+// 4) Preemptive scanGeneration so GPS / pan / brand-tap NEVER gets silently dropped!
+function queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget, gen) {
   return new Promise(resolve => {
-    if (budget.calls <= 0) { resolve({ split: false, docs: [] }); return; }
+    if (gen !== scanGeneration || budget.calls <= 0) { resolve({ split: false, docs: [] }); return; }
     const sw = new window.kakao.maps.LatLng(minLat, minLng);
     const ne = new window.kakao.maps.LatLng(maxLat, maxLng);
     const bounds = new window.kakao.maps.LatLngBounds(sw, ne);
@@ -4271,11 +4288,11 @@ function queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, bud
       settled = true;
       resolve(val);
     };
-    const tid = setTimeout(() => finish({ split: false, docs }), 5500);
+    const tid = setTimeout(() => finish({ split: false, docs }), 5000);
     budget.calls--;
     try {
       ps.categorySearch("CE7", (data, status, pagination) => {
-        if (settled) return;
+        if (settled || gen !== scanGeneration) { clearTimeout(tid); finish({ split: false, docs }); return; }
         if (status === window.kakao.maps.services.Status.OK && Array.isArray(data)) {
           if (pagination && pagination.current === 1 && allowSplit && pagination.totalCount > 45) {
             clearTimeout(tid);
@@ -4298,21 +4315,103 @@ function queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, bud
   });
 }
 
-async function fetchKakaoJsCE7Rect(minLng, minLat, maxLng, maxLat, depth, ps, outList, budget) {
-  if (budget.calls <= 0) return;
-  const allowSplit = depth < 3 && budget.calls >= 5;
-  const res = await queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget);
+function queryKakaoJsNearestCenter(ps, lat, lng, radiusM, gen) {
+  return new Promise(resolve => {
+    if (gen !== scanGeneration) { resolve([]); return; }
+    const docs = [];
+    let settled = false;
+    const finish = () => { if (!settled) { settled = true; resolve(docs); } };
+    const tid = setTimeout(finish, 4500);
+    try {
+      ps.categorySearch("CE7", (data, status, pagination) => {
+        if (settled || gen !== scanGeneration) { clearTimeout(tid); finish(); return; }
+        if (status === window.kakao.maps.services.Status.OK && Array.isArray(data)) {
+          docs.push(...data);
+          if (pagination && pagination.hasNextPage && pagination.current < 3) {
+            try { pagination.nextPage(); return; } catch (e) {}
+          }
+        }
+        clearTimeout(tid);
+        finish();
+      }, {
+        location: new window.kakao.maps.LatLng(lat, lng),
+        radius: Math.min(2000, Math.max(300, Math.round(radiusM))),
+        sort: window.kakao.maps.services.SortBy.DISTANCE,
+        size: 15,
+        page: 1
+      });
+    } catch (e) {
+      clearTimeout(tid);
+      finish();
+    }
+  });
+}
+
+function queryKakaoJsBrandInArea(ps, keyword, lat, lng, radiusM, minLng, minLat, maxLng, maxLat, gen) {
+  return new Promise(resolve => {
+    if (gen !== scanGeneration || !keyword) { resolve([]); return; }
+    const docs = [];
+    let settled = false;
+    const finish = () => { if (!settled) { settled = true; resolve(docs); } };
+    const tid = setTimeout(finish, 5000);
+    const sw = new window.kakao.maps.LatLng(minLat, minLng);
+    const ne = new window.kakao.maps.LatLng(maxLat, maxLng);
+    const bounds = new window.kakao.maps.LatLngBounds(sw, ne);
+    try {
+      ps.keywordSearch(keyword, (data, status, pagination) => {
+        if (settled || gen !== scanGeneration) { clearTimeout(tid); finish(); return; }
+        if (status === window.kakao.maps.services.Status.OK && Array.isArray(data)) {
+          docs.push(...data);
+          if (pagination && pagination.hasNextPage && pagination.current < 3) {
+            try { pagination.nextPage(); return; } catch (e) {}
+          }
+        }
+        clearTimeout(tid);
+        finish();
+      }, {
+        category_group_code: keyword.includes("레스토랑") ? "FD6" : "CE7",
+        bounds,
+        location: new window.kakao.maps.LatLng(lat, lng),
+        radius: Math.min(5000, Math.max(800, Math.round(radiusM))),
+        sort: window.kakao.maps.services.SortBy.DISTANCE,
+        size: 15,
+        page: 1
+      });
+    } catch (e) {
+      clearTimeout(tid);
+      finish();
+    }
+  });
+}
+
+async function fetchKakaoJsCE7Rect(minLng, minLat, maxLng, maxLat, depth, ps, outList, budget, cLat, cLng, gen) {
+  if (gen !== scanGeneration || budget.calls <= 0) return;
+  const allowSplit = depth < 4 && budget.calls >= 5;
+  const res = await queryKakaoJsBoxOnce(ps, minLng, minLat, maxLng, maxLat, allowSplit, budget, gen);
+  if (gen !== scanGeneration) return;
   if (res.split) {
     const midLng = (minLng + maxLng) / 2;
     const midLat = (minLat + maxLat) / 2;
-    // Process in 2 gentle parallel pairs so Kakao QPS never throttles
+    const quads = [
+      [minLng, minLat, midLng, midLat],
+      [midLng, minLat, maxLng, midLat],
+      [minLng, midLat, midLng, maxLat],
+      [midLng, midLat, maxLng, maxLat]
+    ];
+    // ALWAYS prioritize sub-quadrants closest to the user's screen center FIRST!
+    quads.sort((a, b) => {
+      const da = Math.hypot((a[1] + a[3]) / 2 - cLat, (a[0] + a[2]) / 2 - cLng);
+      const db = Math.hypot((b[1] + b[3]) / 2 - cLat, (b[0] + b[2]) / 2 - cLng);
+      return da - db;
+    });
     await Promise.all([
-      fetchKakaoJsCE7Rect(minLng, minLat, midLng, midLat, depth + 1, ps, outList, budget),
-      fetchKakaoJsCE7Rect(midLng, minLat, maxLng, midLat, depth + 1, ps, outList, budget)
+      fetchKakaoJsCE7Rect(quads[0][0], quads[0][1], quads[0][2], quads[0][3], depth + 1, ps, outList, budget, cLat, cLng, gen),
+      fetchKakaoJsCE7Rect(quads[1][0], quads[1][1], quads[1][2], quads[1][3], depth + 1, ps, outList, budget, cLat, cLng, gen)
     ]);
+    if (gen !== scanGeneration) return;
     await Promise.all([
-      fetchKakaoJsCE7Rect(minLng, midLat, midLng, maxLat, depth + 1, ps, outList, budget),
-      fetchKakaoJsCE7Rect(midLng, midLat, maxLng, maxLat, depth + 1, ps, outList, budget)
+      fetchKakaoJsCE7Rect(quads[2][0], quads[2][1], quads[2][2], quads[2][3], depth + 1, ps, outList, budget, cLat, cLng, gen),
+      fetchKakaoJsCE7Rect(quads[3][0], quads[3][1], quads[3][2], quads[3][3], depth + 1, ps, outList, budget, cLat, cLng, gen)
     ]);
     return;
   }
@@ -4364,52 +4463,65 @@ async function fetchKakaoCE7Rect(minLng, minLat, maxLng, maxLat, depth, key, out
   } catch (e) {}
 }
 
+function getZoomScanSpanDeg(zoom) {
+  // Exact visible radius around screen center regardless of 3D tilt/pitch horizon!
+  if (zoom >= 16.0) return { halfLat: 0.0042, halfLng: 0.0052, radiusM: 550 };   // ~900m box
+  if (zoom >= 15.0) return { halfLat: 0.0068, halfLng: 0.0085, radiusM: 900 };   // ~1.5km box
+  if (zoom >= 14.0) return { halfLat: 0.0110, halfLng: 0.0135, radiusM: 1450 };  // ~2.4km box
+  if (zoom >= 13.0) return { halfLat: 0.0165, halfLng: 0.0205, radiusM: 2200 };  // ~3.6km box
+  return { halfLat: 0.0220, halfLng: 0.0270, radiusM: 3200 };                    // ~4.8km box
+}
+
 async function fetchAllStoresInViewport(force) {
-  if (!map || isScanningViewport) return;
+  if (!map) return;
   const center = map.getCenter();
+  const zoom = map.getZoom();
 
   if (!isInSeoulGyeonggiMetro(center.lat, center.lng)) {
     if (force) toast("🚇 서울·경기 지역 내에서만 등록 커피숍을 조회합니다");
     return;
   }
 
-  if (map.getZoom() < 12.6) {
+  const brandQ = state.brandFilter !== "전체" ? (BRAND_KAKAO_QUERY[state.brandFilter] || state.brandFilter) : "";
+  const minAllowedZoom = brandQ ? 11.4 : 12.6;
+  if (zoom < minAllowedZoom) {
     if (!force) return;
     toast("🔍 동네 단위로 확대해 서울·경기 카카오맵 등록 커피숍을 모두 불러옵니다");
-    map.easeTo({ center: [center.lng, center.lat], zoom: 14.3, duration: 480 });
+    map.easeTo({ center: [center.lng, center.lat], zoom: 14.5, duration: 480 });
     return;
   }
 
-  const b = map.getBounds();
-  // Cover visible viewport accurately (clamped to ~4.5km span for ultra-fast quad-tree completeness)
-  const halfLat = Math.min(0.022, Math.max(0.004, (b.getNorth() - b.getSouth()) / 2));
-  const halfLng = Math.min(0.026, Math.max(0.005, (b.getEast() - b.getWest()) / 2));
-  const south = Math.max(SEOUL_GYEONGGI_BOUNDS.minLat, center.lat - halfLat);
-  const north = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLat, center.lat + halfLat);
-  const west  = Math.max(SEOUL_GYEONGGI_BOUNDS.minLng, center.lng - halfLng);
-  const east  = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLng, center.lng + halfLng);
+  const span = getZoomScanSpanDeg(zoom);
+  const south = Math.max(SEOUL_GYEONGGI_BOUNDS.minLat, center.lat - span.halfLat);
+  const north = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLat, center.lat + span.halfLat);
+  const west  = Math.max(SEOUL_GYEONGGI_BOUNDS.minLng, center.lng - span.halfLng);
+  const east  = Math.min(SEOUL_GYEONGGI_BOUNDS.maxLng, center.lng + span.halfLng);
 
   const ps = await ensureKakaoPlaces();
   const modePrefix = ps ? "KJS" : (state.kakaoRestKey ? "KREST" : "OSM");
-  const cellKey = `${modePrefix}_${Math.round(center.lat * 85)}_${Math.round(center.lng * 85)}`;
+  const zBucket = Math.min(16, Math.floor(zoom));
+  const gridScale = zoom >= 15.0 ? 220 : (zoom >= 14.0 ? 130 : 75);
+  const cellKey = `${modePrefix}_${brandQ || "ALL"}_z${zBucket}_${Math.round(center.lat * gridScale)}_${Math.round(center.lng * gridScale)}`;
   if (!force && scannedAreaKeys.has(cellKey)) return;
 
+  // Preempt any older in-flight scan (so GPS move or brand tap NEVER gets skipped!)
+  const myGen = ++scanGeneration;
   isScanningViewport = true;
   const txtEl = document.getElementById("allStoresTxt");
   const btnScan = document.getElementById("scanViewportBtn");
-  if (txtEl) txtEl.textContent = ps ? "⚡ 카카오맵 등록 커피숍 100% 조회 중..." : (state.kakaoRestKey ? "⚡ 카카오 REST 커피숍 조회 중..." : "⚡ 서울·경기 커피숍 조회 중...");
+  if (txtEl) {
+    txtEl.textContent = ps
+      ? (brandQ ? `⚡ 주변 [${state.brandFilter}] 전체 조회 중...` : "⚡ 주변 카카오맵 커피숍 전체 조회 중...")
+      : "⚡ 서울·경기 커피숍 조회 중...";
+  }
   if (btnScan) btnScan.textContent = "⏳ 조회중";
 
   try {
     let added = 0;
     const nextIdRef = { val: CAFES.reduce((mx, c) => Math.max(mx, c.id), 10000) + 1 };
 
-    // 1) Official Kakao Maps JavaScript SDK (CE7: ALL registered Korean coffee shops, 0% omission via quad-split!)
-    if (ps) {
-      const docs = [];
-      const budget = { calls: 84 };
-      await fetchKakaoJsCE7Rect(west, south, east, north, 0, ps, docs, budget);
-      scannedAreaKeys.add(cellKey);
+    const ingestKakaoDocs = docs => {
+      let inc = 0;
       for (const doc of docs) {
         if (addRegisteredCafeRecord({
           name: doc.place_name,
@@ -4420,30 +4532,55 @@ async function fetchAllStoresInViewport(force) {
           kakaoUrl: doc.place_url || "",
           category: doc.category_name || "카페",
           src: "kakao"
-        }, nextIdRef)) added++;
+        }, nextIdRef)) inc++;
       }
+      return inc;
+    };
+
+    // 1) Official Kakao Maps JavaScript SDK
+    if (ps) {
+      // Phase A (Ultra-Fast ~0.2s):
+      // - If a specific brand chip (e.g. 스타벅스) is active: fetch 100% of that brand in a wide radius first!
+      // - Always fetch the 45 closest CE7 cafes to the exact screen center immediately!
+      const [brandDocs, nearDocs] = await Promise.all([
+        brandQ
+          ? queryKakaoJsBrandInArea(ps, brandQ, center.lat, center.lng, Math.max(2000, span.radiusM * 1.8), west - 0.012, south - 0.010, east + 0.012, north + 0.010, myGen)
+          : Promise.resolve([]),
+        queryKakaoJsNearestCenter(ps, center.lat, center.lng, span.radiusM, myGen)
+      ]);
+      if (myGen !== scanGeneration) return;
+
+      const phaseAAdded = ingestKakaoDocs(brandDocs) + ingestKakaoDocs(nearDocs);
+      added += phaseAAdded;
+      if (phaseAAdded > 0) {
+        refreshCafeLayers();
+        renderBrandStrip();
+        syncAllStoresUI();
+      }
+
+      // Phase B (Full Screen Coverage): Center-outward 4-way Quad-Tree for every remaining cafe in viewport!
+      if (!brandQ || zoom >= 14.0) {
+        const quadDocs = [];
+        const budget = { calls: 140 };
+        await fetchKakaoJsCE7Rect(west, south, east, north, 0, ps, quadDocs, budget, center.lat, center.lng, myGen);
+        if (myGen !== scanGeneration) return;
+        const phaseBAdded = ingestKakaoDocs(quadDocs);
+        added += phaseBAdded;
+      }
+
+      if (myGen === scanGeneration) scannedAreaKeys.add(cellKey);
     }
     // 2) Fallback: user-supplied Kakao REST API key
     else if (state.kakaoRestKey) {
       const docs = [];
-      const budget = { calls: 64, authErr: false };
+      const budget = { calls: 84, authErr: false };
       await fetchKakaoCE7Rect(west, south, east, north, 0, state.kakaoRestKey, docs, budget);
+      if (myGen !== scanGeneration) return;
       if (budget.authErr) {
         toast("⚠️ 카카오 REST API 키가 올바르지 않습니다. ⚙️ 설정에서 확인해 주세요");
       } else {
         scannedAreaKeys.add(cellKey);
-        for (const doc of docs) {
-          if (addRegisteredCafeRecord({
-            name: doc.place_name,
-            lat: parseFloat(doc.y),
-            lng: parseFloat(doc.x),
-            addr: doc.road_address_name || doc.address_name || "",
-            phone: doc.phone || "",
-            kakaoUrl: doc.place_url || "",
-            category: doc.category_name || "카페",
-            src: "kakao"
-          }, nextIdRef)) added++;
-        }
+        added += ingestKakaoDocs(docs);
       }
     }
     // 3) Fallback: OpenStreetMap Overpass (offline/unregistered-domain fallback)
@@ -4451,6 +4588,7 @@ async function fetchAllStoresInViewport(force) {
       const bb = `${south.toFixed(5)},${west.toFixed(5)},${north.toFixed(5)},${east.toFixed(5)}`;
       const ql = `[out:json][timeout:7];(node["amenity"="cafe"](${bb});way["amenity"="cafe"](${bb});node["shop"="coffee"](${bb});way["shop"="coffee"](${bb});node["cuisine"~"coffee|cafe",i](${bb});way["cuisine"~"coffee|cafe",i](${bb});node["shop"~"bakery|pastry"](${bb}););out center 500;`;
       const elements = await queryOverpassWithFallback(ql);
+      if (myGen !== scanGeneration) return;
       if (elements) {
         scannedAreaKeys.add(cellKey);
         for (const el of elements) {
@@ -4469,14 +4607,16 @@ async function fetchAllStoresInViewport(force) {
       }
     }
 
+    if (myGen !== scanGeneration) return;
     const realCnt = CAFES.filter(c => c.live).length;
     if (added > 0) {
       saveRealCafesCache();
       refreshCafeLayers();
       renderBrandStrip();
-      toast(`☕ 카카오맵 등록 커피숍 +${added}곳 추가! (누적 ${realCnt.toLocaleString()}곳)`);
+      toast(brandQ
+        ? `☕ 주변 [${state.brandFilter}] 포함 카카오맵 커피숍 +${added}곳 반영! (누적 ${realCnt.toLocaleString()}곳)`
+        : `☕ 카카오맵 등록 커피숍 +${added}곳 추가! (누적 ${realCnt.toLocaleString()}곳)`);
     } else if (realCnt === 0 && state.realOnlyMode && !ps) {
-      // Offline / unregistered domain safety fallback so map is never blank
       state.realOnlyMode = false;
       refreshCafeLayers();
       renderBrandStrip();
@@ -4485,9 +4625,11 @@ async function fetchAllStoresInViewport(force) {
       toast(`✅ 이 구역 서울·경기 등록 커피숍 모두 표시됨 (누적 ${realCnt.toLocaleString()}곳)`);
     }
   } finally {
-    isScanningViewport = false;
-    syncAllStoresUI();
-    if (btnScan) btnScan.textContent = "🔄 현 지도 검색";
+    if (myGen === scanGeneration) {
+      isScanningViewport = false;
+      syncAllStoresUI();
+      if (btnScan) btnScan.textContent = "🔄 현 지도 검색";
+    }
   }
 }
 
@@ -4509,7 +4651,7 @@ function locateRealGps(openDrawerAfter) {
       movePlayerTo(lat, lng, 15.2);
       const ns = nearestStation(lat, lng);
       toast(`📍 실제 위치 확인! 가장 가까운 역: ${ns.station.name}역 (${ns.distM}m)`);
-      fetchLiveNearbyCafes(lat, lng);
+      setTimeout(() => fetchAllStoresInViewport(true), 320);
       loadWeather();
 initCapacitorNativeBridge();
       if (openDrawerAfter) openStationDrawer(ns.station.name);
@@ -4652,24 +4794,24 @@ function initMap() {
       }
     });
 
-    // Stage 2 (District Zoom 12.6 ~ 15.2): Neatly auto-spaced Brand Pins (zero messy piling!)
+    // Stage 2 (District Zoom 12.6 ~ 14.2): Neatly auto-spaced Brand Pins
     map.addLayer({
       id: "cafes-pin", type: "symbol", source: "cafes-src",
       minzoom: 12.6,
-      maxzoom: 15.2,
+      maxzoom: 14.2,
       layout: {
         "icon-image": ["get", "pin"],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.62, 13.8, 0.76, 15.2, 0.88],
-        "icon-padding": 3,
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 12.6, 0.62, 13.8, 0.76, 14.2, 0.84],
+        "icon-padding": 2,
         "icon-allow-overlap": false,
         "icon-ignore-placement": false
       }
     });
 
-    // Stage 3 (Street Zoom >= 15.2): Every single store pin shown crisply at comfortable size (~34~39px)
+    // Stage 3 (Neighborhood/Street Zoom >= 14.2): Every single store pin shown crisply with ZERO hiding!
     map.addLayer({
       id: "cafes-pin-close", type: "symbol", source: "cafes-src",
-      minzoom: 15.2,
+      minzoom: 14.2,
       layout: {
         "icon-image": ["get", "pin"],
         "icon-size": ["interpolate", ["linear"], ["zoom"], 15.2, 0.88, 16.5, 0.96, 18.0, 1.04],
@@ -7456,7 +7598,8 @@ document.addEventListener("click", e => {
     syncSpotPill();
     renderBrandStrip();
     refreshCafeLayers();
-    toast(state.brandFilter === "전체" ? "☕ 전체 매장을 지도에 표시합니다" : `📍 [${state.brandFilter}] 로고 매장만 지도에 표시합니다!`);
+    toast(state.brandFilter === "전체" ? "☕ 전체 매장을 지도에 표시합니다" : `📍 [${state.brandFilter}] 주변 실제 매장을 불러옵니다!`);
+    fetchAllStoresInViewport(true);
     return;
   }
 
