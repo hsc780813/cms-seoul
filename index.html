@@ -2124,11 +2124,61 @@
   }
 
   .side-btns {
-    width: 84px !important;
+    width: 86px !important;
     gap: 5px !important;
     right: 10px !important;
-    bottom: calc(var(--safe-bottom) + 66px) !important;
+    bottom: calc(var(--safe-bottom) + 78px) !important;
   }
+  .top-tools-dock .rpg-pill.settings-pill {
+    background: linear-gradient(135deg, #FFF0F5, #FFE4EC);
+    color: #9D174D;
+    padding: 0 9px;
+    border: 1px solid #FFC2D4;
+    box-shadow: 0 2px 6px rgba(219, 39, 119, 0.16);
+  }
+  /* Prominent Permission Disclosure Modal (Play Store Compliance) */
+  .perm-modal-bg {
+    position: fixed; inset: 0; z-index: 280;
+    background: rgba(30, 22, 18, 0.56);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .perm-modal-bg.open { display: flex; }
+  .perm-modal-box {
+    width: 100%; max-width: 390px;
+    background: #FFFDF9; border: 2.5px solid #FFBDCE;
+    border-radius: 26px; padding: 18px 16px;
+    box-shadow: 0 18px 44px rgba(42, 24, 18, 0.34);
+    animation: drawerBodyFade 0.2s ease-out;
+  }
+  .perm-modal-box h3 {
+    margin: 0 0 8px; font-family: "Jua", sans-serif;
+    font-size: 17px; color: #54382A;
+  }
+  .perm-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    background: #FFF7F0; border: 1.5px solid #F6E0CE;
+    border-radius: 14px; padding: 9px 10px; margin-bottom: 8px;
+    font-size: 12px; line-height: 1.42; color: #5C4438;
+  }
+  .perm-item b { color: #9D174D; }
+  .set-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 16px; margin-bottom: 8px;
+    background: #FFF; border: 1.5px solid #F5E6D8;
+  }
+  .set-row .sr-t { font-size: 13px; font-weight: 900; color: var(--ink); }
+  .set-row .sr-s { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.35; }
+  .legal-box {
+    background: #FFFDFB; border: 1.5px solid #F2DFD0;
+    border-radius: 18px; padding: 13px; font-size: 12px;
+    line-height: 1.58; color: #543F34; margin-bottom: 10px;
+  }
+  .legal-box h5 {
+    margin: 10px 0 4px; font-size: 13px; font-weight: 900; color: #0F766E;
+  }
+  .legal-box h5:first-child { margin-top: 0; }
   .side-btns .zoom-row {
     padding: 2.5px;
     gap: 3px;
@@ -2173,12 +2223,12 @@
             <div class="xp-bar"><div class="xp-fill" id="hudXpFill"></div></div>
             <span id="hudTitle">견습 바리스타</span>
           </div>
-          <div class="p-stat">🫘<span id="hudBeans">350</span> · 🏅<span id="hudStamps">1</span> · 👟<span id="hudSteps">0</span>보</div>
+          <div class="p-stat">🫘<span id="hudBeans">350</span>·🏅<span id="hudStamps">1</span>·👟<span id="hudSteps">0</span>보</div>
         </div>
       </div>
 
       <div class="top-tools-dock">
-        <button class="rpg-pill share-pill" id="topShareBtn" title="공유 센터 열기 (카톡·링크·카드 저장)">💌 공유</button>
+        <button class="rpg-pill settings-pill" id="topSettingsBtn" title="앱 설정 · 개인정보처리방침 · 권한 관리">⚙️ 설정</button>
         <button class="rpg-pill tilt-btn on" id="tiltToggleBtn" title="2D/3D 입체 전환">🧊 3D</button>
         <button class="rpg-pill sky-pill" id="skyCycleBtn" title="날씨·낮/노을/밤 테마"><span id="skyIco">☀️</span><span id="skyTxt">12°C</span></button>
         <button class="rpg-pill icon-only" id="sfxBtn" title="효과음">🔊</button>
@@ -2267,6 +2317,31 @@
     <div class="lb-foot">
       <span id="lbCounter">1 / 3</span>
       <a id="lbNaverLink" href="#" target="_blank" rel="noopener" class="act-btn naver" style="padding:7px 12px;font-size:11.5px;">N 네이버 사진 더보기</a>
+    </div>
+  </div>
+
+  <!-- Prominent Permission Disclosure Modal (Play Store Policy) -->
+  <div class="perm-modal-bg" id="permModalBg" role="dialog" aria-modal="true" aria-labelledby="permModalTitle">
+    <div class="perm-modal-box">
+      <h3 id="permModalTitle">🔐 위치 · 활동 권한 안내</h3>
+      <p style="margin:0 0 10px;font-size:12px;color:#7A6254;line-height:1.45;">
+        <b>Cafe♡Metro</b>는 아래 기능을 제공하기 위해서만 기기 권한을 사용하며, <b>모든 위치·걸음 데이터는 외부 서버로 수집·전송되지 않고 기기 내에서만 처리</b>됩니다.
+      </p>
+      <div class="perm-item">
+        <span style="font-size:18px;">📡</span>
+        <div><b>위치 정보 (선택)</b><br/>내 주변 수도권 지하철역·카페 검색 및 매장 체크인 거리 계산에 사용됩니다.</div>
+      </div>
+      <div class="perm-item">
+        <span style="font-size:18px;">👟</span>
+        <div><b>신체 활동 · 동작 센서 (선택)</b><br/>실시간 만보기 걸음 수 측정과 산책 리워드 계산에 사용됩니다.</div>
+      </div>
+      <div style="font-size:11px;color:#8A7568;margin-bottom:11px;">
+        권한을 허용하지 않아도 수도권 161개 역·1,738개 매장 검색, 도감, 미니게임은 모두 이용 가능합니다.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:7px;">
+        <button class="act-btn light" id="permCancelBtn">나중에</button>
+        <button class="act-btn rose" id="permAgreeBtn">동의하고 계속</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2581,7 +2656,7 @@ const ACHIEVEMENTS = [
 
 const BOSSES = [
   { id: "b1", name: "🍓 딸기크림 케이크 요정", emoji: "🧁", maxHp: 600, rewardBeans: 380, rewardXp: 320, relic: "🍓 SSR 베리벨벳 애프터눈티 세트" },
-  { id: "b2", name: "🎀 핑크마카롱 디저트 공주", emoji: " macarons".strip() and "🍨", maxHp: 900, rewardBeans: 520, rewardXp: 440, relic: "👑 SSR 로열 애프터눈티 티아라" },
+  { id: "b2", name: "🎀 핑크마카롱 디저트 공주", emoji: "🍨", maxHp: 900, rewardBeans: 520, rewardXp: 440, relic: "👑 SSR 로열 애프터눈티 티아라" },
   { id: "b3", name: "✨ 별빛바닐라 슈크림 요정", emoji: "🧚‍♀️", maxHp: 1300, rewardBeans: 750, rewardXp: 600, relic: "🌟 SSR 크리스탈 샴페인 디캔터" }
 ];
 
@@ -2601,6 +2676,10 @@ const state = {
   relics: ["✨ 초심자의 황금 드리퍼"],
   combo: 1,
   sfxOn: true,
+  mapStyle: "voyager",
+  permConsentGps: false,
+  permConsentMotion: false,
+  settingsSubTab: "general",
   searchQuery: "",
   brandFilter: "전체",
   moodFilter: "전체",
@@ -2681,6 +2760,7 @@ function saveState() {
   try {
     localStorage.setItem("coffeesoul_v34", JSON.stringify({
       charId: state.charId, petId: state.petId, unlockedPets: state.unlockedPets,
+      mapStyle: state.mapStyle, permConsentGps: state.permConsentGps, permConsentMotion: state.permConsentMotion,
       petAffinity: state.petAffinity, gear: state.gear, lv: state.lv, xp: state.xp, beans: state.beans,
       visitedIds: [...state.visitedIds], favoriteIds: [...state.favoriteIds],
       userRatings: state.userRatings, userNotes: state.userNotes,
@@ -2709,6 +2789,9 @@ function loadState() {
     if (!raw) return;
     const d = JSON.parse(raw);
     if (d.charId && CHARACTERS.some(c => c.id === d.charId)) state.charId = d.charId;
+    if (d.mapStyle === "voyager" || d.mapStyle === "osm") state.mapStyle = d.mapStyle;
+    if (typeof d.permConsentGps === "boolean") state.permConsentGps = d.permConsentGps;
+    if (typeof d.permConsentMotion === "boolean") state.permConsentMotion = d.permConsentMotion;
     if (d.petId && PETS.some(p => p.id === d.petId)) state.petId = d.petId;
     if (Array.isArray(d.unlockedPets)) state.unlockedPets = d.unlockedPets;
     if (d.petAffinity) state.petAffinity = Object.assign({ p1: 1, p2: 1, p3: 1, p4: 1, p5: 1 }, d.petAffinity);
@@ -3116,25 +3199,36 @@ function getSky() {
   return "day";
 }
 
+function applyMapStyleLayer() {
+  if (!map) return;
+  try {
+    if (map.getLayer("kr-base")) map.setLayoutProperty("kr-base", "visibility", state.mapStyle === "osm" ? "none" : "visible");
+    if (map.getLayer("kr-base-osm")) map.setLayoutProperty("kr-base-osm", "visibility", state.mapStyle === "osm" ? "visible" : "none");
+  } catch (e) {}
+}
+
 function applyMapRasterTheme() {
-  if (!map || !map.getLayer("kr-base")) return;
+  if (!map) return;
   const sky = getSky();
-  if (sky === "night") {
-    map.setPaintProperty("kr-base", "raster-brightness-max", 0.44);
-    map.setPaintProperty("kr-base", "raster-brightness-min", 0.05);
-    map.setPaintProperty("kr-base", "raster-contrast", 0.25);
-    map.setPaintProperty("kr-base", "raster-saturation", -0.35);
-  } else if (sky === "sunset") {
-    map.setPaintProperty("kr-base", "raster-brightness-max", 0.88);
-    map.setPaintProperty("kr-base", "raster-brightness-min", 0.06);
-    map.setPaintProperty("kr-base", "raster-contrast", 0.08);
-    map.setPaintProperty("kr-base", "raster-saturation", 0.18);
-  } else {
-    map.setPaintProperty("kr-base", "raster-brightness-max", 1.0);
-    map.setPaintProperty("kr-base", "raster-brightness-min", 0.0);
-    map.setPaintProperty("kr-base", "raster-contrast", 0.02);
-    map.setPaintProperty("kr-base", "raster-saturation", 0.06);
-  }
+  ["kr-base", "kr-base-osm"].forEach(lid => {
+    if (!map.getLayer(lid)) return;
+    if (sky === "night") {
+      map.setPaintProperty(lid, "raster-brightness-max", 0.44);
+      map.setPaintProperty(lid, "raster-brightness-min", 0.05);
+      map.setPaintProperty(lid, "raster-contrast", 0.25);
+      map.setPaintProperty(lid, "raster-saturation", -0.35);
+    } else if (sky === "sunset") {
+      map.setPaintProperty(lid, "raster-brightness-max", 0.88);
+      map.setPaintProperty(lid, "raster-brightness-min", 0.06);
+      map.setPaintProperty(lid, "raster-contrast", 0.08);
+      map.setPaintProperty(lid, "raster-saturation", 0.18);
+    } else {
+      map.setPaintProperty(lid, "raster-brightness-max", 1.0);
+      map.setPaintProperty(lid, "raster-brightness-min", 0.0);
+      map.setPaintProperty(lid, "raster-contrast", 0.02);
+      map.setPaintProperty(lid, "raster-saturation", 0.06);
+    }
+  });
 }
 
 function syncSky() {
@@ -3692,6 +3786,7 @@ function locateRealGps(openDrawerAfter) {
       toast(`📍 실제 위치 확인! 가장 가까운 역: ${ns.station.name}역 (${ns.distM}m)`);
       fetchLiveNearbyCafes(lat, lng);
       loadWeather();
+initCapacitorNativeBridge();
       if (openDrawerAfter) openStationDrawer(ns.station.name);
     },
     () => toast("⚠️ 스마트폰 위치 권한(GPS)을 허용한 뒤 다시 눌러주세요"),
@@ -3715,15 +3810,26 @@ function initMap() {
     style: {
       version: 8,
       sources: {
+        "kr-voyager": {
+          type: "raster",
+          tiles: [
+            "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+            "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+            "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
+          ],
+          tileSize: 256,
+          attribution: "© OpenStreetMap contributors · © CARTO"
+        },
         "kr-osm": {
           type: "raster",
           tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
           tileSize: 256,
-          attribution: "© OpenStreetMap · Naver-Style 3D View"
+          attribution: "© OpenStreetMap contributors"
         }
       },
       layers: [
-        { id: "kr-base", type: "raster", source: "kr-osm", paint: { "raster-opacity": 0.96, "raster-resampling": "linear", "raster-fade-duration": 180 } }
+        { id: "kr-base", type: "raster", source: "kr-voyager", layout: { visibility: state.mapStyle === "osm" ? "none" : "visible" }, paint: { "raster-opacity": 0.98, "raster-resampling": "linear", "raster-fade-duration": 160 } },
+        { id: "kr-base-osm", type: "raster", source: "kr-osm", layout: { visibility: state.mapStyle === "osm" ? "visible" : "none" }, paint: { "raster-opacity": 0.96, "raster-resampling": "linear", "raster-fade-duration": 160 } }
       ]
     }
   });
@@ -4102,6 +4208,10 @@ function renderNavEntry(entry) {
   }
   if (entry.type === "share") {
     openShareCenter({ fromBack: true });
+    return;
+  }
+  if (entry.type === "settings") {
+    openSettingsDrawer(entry.sub || "general", { fromBack: true });
     return;
   }
   closeDrawer(true);
@@ -5491,11 +5601,15 @@ function renderQuestConquestHtml() {
       <button class="sub-m-btn ${state.questSubTab === "mastery" ? "active" : ""}" data-do="qsub" data-v="mastery">🏆 브랜드도감</button>
       <button class="sub-m-btn ${state.questSubTab === "favs" ? "active" : ""}" data-do="qsub" data-v="favs">💛 찜(${state.favoriteIds.size})</button>
       <button class="sub-m-btn ${state.questSubTab === "relic" ? "active" : ""}" data-do="qsub" data-v="relic">💎 유물</button>
+      <button class="sub-m-btn ${state.questSubTab === "settings" ? "active" : ""}" data-do="qsub" data-v="settings">⚙️ 설정·약관</button>
     </div>
   `;
 
   if (state.questSubTab === "share") {
     return subBar + renderShareCenterHtml();
+  }
+  if (state.questSubTab === "settings") {
+    return subBar + renderSettingsHtml();
   }
 
   if (state.questSubTab === "lines") {
@@ -6241,6 +6355,170 @@ function renderShareCenterHtml() {
   `;
 }
 
+
+const APP_VERSION = "2.1.0 (Play Store Edition)";
+const PRIVACY_URL = "https://hsc780813.github.io/cms-seoul/privacy.html";
+let pendingPermCallback = null;
+
+function askPermissionDisclosure(kind, onAgree) {
+  if (kind === "gps" && state.permConsentGps) { onAgree(); return; }
+  if (kind === "motion" && state.permConsentMotion) { onAgree(); return; }
+  const bg = document.getElementById("permModalBg");
+  if (!bg) { onAgree(); return; }
+  pendingPermCallback = () => {
+    if (kind === "gps") state.permConsentGps = true;
+    if (kind === "motion") state.permConsentMotion = true;
+    saveState();
+    onAgree();
+  };
+  bg.classList.add("open");
+}
+
+function renderPrivacyPolicyHtml() {
+  return `
+    <div class="legal-box">
+      <h5>1. 개인정보의 처리 목적 및 수집 항목</h5>
+      <b>Cafe♡Metro</b>는 별도의 회원가입이나 서버 전송 없이 동작하는 위치 기반 수도권 카페·지하철 탐험 앱입니다.
+      사용자의 레벨, 스탬프, 찜 목록, 별점·메모, 걸음 수, 설정값은 오직 <b>사용자 기기 내부 저장소(localStorage)</b>에만 저장되며 개발자 서버로 전송·수집되지 않습니다.
+      <h5>2. 접근 권한 안내 (모두 선택 권한)</h5>
+      • <b>위치 정보(GPS):</b> 내 주변 지하철역·카페 거리 계산 및 체크인 기능 제공 (서버 미전송)<br/>
+      • <b>신체 활동·동작 센서:</b> 실시간 만보기 걸음 수 측정 및 산책 보상 제공 (서버 미전송)
+      <h5>3. 제3자 외부 서비스 연동</h5>
+      지도 타일(CARTO / OpenStreetMap), 실시간 날씨(Open-Meteo), 외부 링크(네이버 지도·카카오맵·인스타그램) 이용 시 해당 서비스 제공사의 정책이 적용될 수 있습니다.
+      <h5>4. 보유 기간 및 데이터 삭제 방법</h5>
+      모든 이용 기록은 기기 내에만 보관되며, 앱 내 <b>[⚙️ 설정 → 앱 데이터 전체 초기화]</b> 버튼 또는 앱 삭제를 통해 즉시 영구 파기할 수 있습니다.
+      <h5>5. 아동의 개인정보 보호 및 문의처</h5>
+      본 앱은 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다. 문의사항은 아래 개발자 이메일로 연락해 주세요.<br/>
+      • <b>개발자 / 개인정보 보호책임자:</b> 홍승철 (hsc780813@gmail.com)<br/>
+      • <b>시행일:</b> 2026년 12월 13일
+    </div>
+    <a href="${PRIVACY_URL}" target="_blank" rel="noopener" class="act-btn" style="width:100%;margin-bottom:8px;">🌐 웹 개인정보처리방침 전문 열기 (Play Store URL)</a>
+  `;
+}
+
+function renderTermsAndNoticeHtml() {
+  return `
+    <div class="legal-box">
+      <h5>1. 서비스 이용약관 요약</h5>
+      본 앱은 수도권 지하철 노선 주변의 카페·브런치·레스토랑 탐색과 산책 게이미피케이션 경험을 제공하기 위한 정보 안내 앱입니다. 매장 영업시간·메뉴·가격은 현장 상황에 따라 변동될 수 있으며, 정확한 최신 정보는 연결된 네이버 플레이스·공식 앱에서 확인해 주세요.
+      <h5>2. 상표권 및 브랜드 고지</h5>
+      앱 내에 표시되는 각 카페·외식 브랜드명 및 아이콘은 위치 식별과 정보 안내 목적의 참고 표기이며, 모든 상표권과 저작권은 각 권리사에 귀속됩니다. 본 앱은 특정 브랜드의 공식 제휴 앱이 아닙니다.
+      <h5>3. 지도 데이터 및 오픈소스 라이선스</h5>
+      • <b>MapLibre GL JS</b> (BSD-3-Clause License)<br/>
+      • <b>Map Tiles:</b> © OpenStreetMap contributors, © CARTO<br/>
+      • <b>Weather API:</b> Open-Meteo.com (CC BY 4.0)<br/>
+      • <b>Native Wrapper:</b> Capacitor (MIT License)
+    </div>
+  `;
+}
+
+function renderSettingsHtml() {
+  const sTab = state.settingsSubTab || "general";
+  const sub = `
+    <div class="sub-menu-bar">
+      <button class="sub-m-btn ${sTab === "general" ? "active" : ""}" data-do="set-sub" data-v="general">⚙️ 앱 설정</button>
+      <button class="sub-m-btn ${sTab === "privacy" ? "active" : ""}" data-do="set-sub" data-v="privacy">🔒 개인정보처리방침</button>
+      <button class="sub-m-btn ${sTab === "terms" ? "active" : ""}" data-do="set-sub" data-v="terms">📜 약관·라이선스</button>
+    </div>
+  `;
+
+  if (sTab === "privacy") return sub + renderPrivacyPolicyHtml();
+  if (sTab === "terms") return sub + renderTermsAndNoticeHtml();
+
+  const isNative = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  return sub + `
+    <div class="box-card" style="background:linear-gradient(135deg,#FFF5F8,#FFFBEB);border-color:#FFC2D4;">
+      <h4>☕ Cafe♡Metro <span style="font-size:11px;color:#0F766E;">v${APP_VERSION}</span></h4>
+      <p style="margin:0;">실행 환경: <b>${isNative ? "📱 Android/iOS 네이티브 앱 (Capacitor)" : "🌐 모바일 웹 / PWA"}</b> · 저장 방식: 기기 내 로컬 전용</p>
+    </div>
+
+    <div class="set-row">
+      <div>
+        <div class="sr-t">🗺️ 배경 지도 스타일</div>
+        <div class="sr-s">${state.mapStyle === "osm" ? "클래식 OpenStreetMap" : "파스텔 살롱 Retina 맵 (CARTO · 권장)"}</div>
+      </div>
+      <button class="act-btn" style="padding:7px 11px;font-size:11px;" data-do="toggle-mapstyle">${state.mapStyle === "osm" ? "파스텔로 전환" : "OSM으로 전환"}</button>
+    </div>
+
+    <div class="set-row">
+      <div>
+        <div class="sr-t">🔊 RPG 효과음</div>
+        <div class="sr-s">체크인·레벨업·미니게임 효과음 켜기/끄기</div>
+      </div>
+      <button class="act-btn ${state.sfxOn ? "" : "light"}" style="padding:7px 11px;font-size:11px;" data-do="toggle-sfx-set">${state.sfxOn ? "켜짐 🔊" : "꺼짐 🔇"}</button>
+    </div>
+
+    <div class="set-row">
+      <div>
+        <div class="sr-t">🔐 위치 · 만보기 권한 안내</div>
+        <div class="sr-s">GPS 동의: ${state.permConsentGps ? "✅ 완료" : "미동의"} · 만보기 동의: ${state.permConsentMotion ? "✅ 완료" : "미동의"}</div>
+      </div>
+      <button class="act-btn light" style="padding:7px 11px;font-size:11px;" data-do="open-perm-info">안내 보기</button>
+    </div>
+
+    <div class="box-card">
+      <h4>💾 내 데이터 백업 · 삭제 관리</h4>
+      <p>기기 변경 시 데이터를 옮기거나, 구글 플레이 정책에 따라 기기 내 저장된 모든 탐험 기록을 즉시 삭제할 수 있습니다.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;">
+        <button class="act-btn" data-do="export-save">📤 백업코드 복사</button>
+        <button class="act-btn light" data-do="import-save">📥 백업 불러오기</button>
+      </div>
+      <button class="act-btn rose" style="width:100%;" data-do="reset-all-data">🗑️ 앱 데이터 전체 초기화 (영구 삭제)</button>
+    </div>
+
+    <div class="box-card" style="background:#F0FDF4;border-color:#BBF7D0;">
+      <h4>📮 개발자 문의 및 정책 바로가기</h4>
+      <p style="margin-bottom:8px;">오류 제보·매장 정보 수정 요청·개인정보 관련 문의는 언제든 연락해 주세요.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+        <a href="mailto:hsc780813@gmail.com?subject=%5BCafeMetro%5D%20%EC%95%B1%20%EB%AC%B8%EC%9D%98" class="act-btn">✉️ 개발자 이메일</a>
+        <a href="${PRIVACY_URL}" target="_blank" rel="noopener" class="act-btn light">🔒 개인정보처리방침</a>
+      </div>
+    </div>
+  `;
+}
+
+function openSettingsDrawer(subTab, opts) {
+  const o = opts || {};
+  if (subTab) state.settingsSubTab = subTab;
+  currentCafeDrawerId = null;
+  pushNavState({ type: "settings", sub: state.settingsSubTab }, o);
+  openDrawer("⚙️ 설정 · 개인정보 · 앱 정보", renderSettingsHtml(), o.preserveScroll);
+}
+
+// Capacitor 6 Native Android / iOS Bridge (Hardware Back Button, StatusBar, SplashScreen)
+let lastBackExitTs = 0;
+function initCapacitorNativeBridge() {
+  try {
+    const Cap = window.Capacitor;
+    if (!Cap || !Cap.Plugins) return;
+    if (Cap.Plugins.SplashScreen && typeof Cap.Plugins.SplashScreen.hide === "function") {
+      setTimeout(() => { Cap.Plugins.SplashScreen.hide().catch(() => {}); }, 250);
+    }
+    if (Cap.Plugins.StatusBar) {
+      try {
+        Cap.Plugins.StatusBar.setBackgroundColor({ color: "#FFF6EC" }).catch(() => {});
+        Cap.Plugins.StatusBar.setStyle({ style: "LIGHT" }).catch(() => {});
+      } catch (e) {}
+    }
+    if (Cap.Plugins.App && typeof Cap.Plugins.App.addListener === "function") {
+      Cap.Plugins.App.addListener("backButton", () => {
+        const permBg = document.getElementById("permModalBg");
+        if (permBg && permBg.classList.contains("open")) { permBg.classList.remove("open"); return; }
+        const lb = document.getElementById("photoLightbox");
+        if (lb && lb.classList.contains("open")) { closePhotoLightbox(true); return; }
+        if (drawerBg && drawerBg.classList.contains("open")) { goBackDrawer(true); return; }
+        const now = Date.now();
+        if (now - lastBackExitTs < 2000) {
+          Cap.Plugins.App.exitApp();
+        } else {
+          lastBackExitTs = now;
+          toast("👈 뒤로 버튼을 한 번 더 누르면 앱이 종료됩니다");
+        }
+      });
+    }
+  } catch (e) {}
+}
+
 function openShareCenter(opts) {
   const o = opts || {};
   currentCafeDrawerId = null;
@@ -6643,6 +6921,47 @@ document.addEventListener("click", e => {
         openShareCenter();
       } catch (e) { toast("⚠️ 올바른 백업 코드 형식이 아닙니다"); }
     }
+  } else if (act === "set-sub") {
+    state.settingsSubTab = actEl.dataset.v || "general";
+    if (drawerTtl && drawerTtl.textContent.includes("도감")) {
+      openTab("quest", { replace: true });
+    } else {
+      openSettingsDrawer(state.settingsSubTab, { replace: true });
+    }
+  } else if (act === "toggle-mapstyle") {
+    state.mapStyle = state.mapStyle === "osm" ? "voyager" : "osm";
+    saveState();
+    applyMapStyleLayer();
+    toast(state.mapStyle === "osm" ? "🗺️ 클래식 OpenStreetMap으로 전환!" : "✨ 파스텔 살롱 Retina 지도로 전환!");
+    openSettingsDrawer("general", { replace: true, preserveScroll: true });
+  } else if (act === "toggle-sfx-set") {
+    state.sfxOn = !state.sfxOn;
+    const sb = document.getElementById("sfxBtn");
+    if (sb) sb.textContent = state.sfxOn ? "🔊" : "🔇";
+    saveState();
+    openSettingsDrawer("general", { replace: true, preserveScroll: true });
+  } else if (act === "open-perm-info") {
+    const bg = document.getElementById("permModalBg");
+    if (bg) {
+      pendingPermCallback = () => {
+        state.permConsentGps = true;
+        state.permConsentMotion = true;
+        saveState();
+        toast("✅ 위치·만보기 권한 안내 확인 완료!");
+        openSettingsDrawer("general", { replace: true, preserveScroll: true });
+      };
+      bg.classList.add("open");
+    }
+  } else if (act === "reset-all-data") {
+    if (confirm("기기에 저장된 모든 레벨·스탬프·찜·메모·걸음 기록을 영구 삭제할까요?")) {
+      try {
+        localStorage.removeItem("coffeesoul_v34");
+        localStorage.removeItem("coffeesoul_v33");
+        localStorage.removeItem("coffeesoul_v31");
+      } catch (e) {}
+      toast("🗑️ 모든 로컬 데이터가 삭제되었습니다. 앱을 새로고침합니다.");
+      setTimeout(() => location.reload(), 700);
+    }
   } else if (act === "f-ncat") {
     state.nearbyCat = actEl.dataset.v; openTab("book");
   } else if (act === "buy-buff") {
@@ -6910,7 +7229,7 @@ document.addEventListener("click", e => {
   } else if (act === "open-gacha") {
     openGachaBox(); openTab("quest");
   } else if (act === "pedo-start") {
-    startPedometerSensors();
+    askPermissionDisclosure("motion", () => startPedometerSensors());
   } else if (act === "pedo-stop") {
     stopPedometerSensors();
   } else if (act === "pedo-walk-sim") {
@@ -6955,7 +7274,18 @@ document.getElementById("clearSpotFocusBtn").addEventListener("click", () => {
   toast("🗺️ 전체 커피숍 보기로 복귀했습니다");
 });
 document.getElementById("profileOpen").addEventListener("click", () => openTab("char"));
-document.getElementById("topShareBtn").addEventListener("click", () => shareMsg(null, "앱 설치 링크 공유"));
+document.getElementById("topSettingsBtn").addEventListener("click", () => openSettingsDrawer("general"));
+document.getElementById("permCancelBtn").addEventListener("click", () => {
+  document.getElementById("permModalBg").classList.remove("open");
+  pendingPermCallback = null;
+  toast("ℹ️ 권한 없이도 수도권 모든 역과 매장 탐색이 가능합니다");
+});
+document.getElementById("permAgreeBtn").addEventListener("click", () => {
+  document.getElementById("permModalBg").classList.remove("open");
+  const cb = pendingPermCallback;
+  pendingPermCallback = null;
+  if (typeof cb === "function") cb();
+});
 document.getElementById("tiltToggleBtn").addEventListener("click", () => {
   state.is3D = !state.is3D; syncTiltBtn();
   if (map) {
@@ -6970,7 +7300,7 @@ document.getElementById("sfxBtn").addEventListener("click", e => {
 });
 document.getElementById("hideHudBtn").addEventListener("click", () => document.getElementById("app").classList.add("hud-hidden"));
 document.getElementById("showHudBtn").addEventListener("click", () => document.getElementById("app").classList.remove("hud-hidden"));
-document.getElementById("gpsBtn").addEventListener("click", () => locateRealGps(true));
+document.getElementById("gpsBtn").addEventListener("click", () => askPermissionDisclosure("gps", () => locateRealGps(true)));
 document.getElementById("checkinBtn").addEventListener("click", () => doCheckin());
 document.getElementById("mysteryBoxBtn").addEventListener("click", () => openGachaBox());
 document.getElementById("boostBtn").addEventListener("click", () => {
