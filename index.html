@@ -1959,20 +1959,21 @@
      ============================================================== */
   .tab-bar {
     position: absolute;
-    left: 8px !important;
-    right: 8px !important;
-    bottom: calc(var(--safe-bottom) + 17px) !important;
-    width: auto !important;
-    height: 52px !important;
-    border-radius: 22px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(var(--safe-bottom) + 15px) !important;
+    width: 100% !important;
+    height: 54px !important;
+    border-radius: 20px 20px 0 0 !important;
     display: grid !important;
     grid-template-columns: repeat(6, 1fr) !important;
     align-items: center !important;
-    padding: 3px 4px !important;
-    gap: 2px !important;
-    background: linear-gradient(180deg, rgba(255,254,252,0.98), rgba(255,244,234,0.96)) !important;
-    border: 2px solid #F6D5BE !important;
-    box-shadow: 0 8px 22px rgba(130, 88, 64, 0.16), 0 3px 0 rgba(242, 198, 170, 0.72), inset 0 1.5px 0 #FFF !important;
+    padding: 4px 6px !important;
+    gap: 3px !important;
+    background: linear-gradient(180deg, #FFFEFC, #FFF5EC) !important;
+    border: none !important;
+    border-top: 2px solid #F6D5BE !important;
+    box-shadow: 0 -6px 20px rgba(130, 88, 64, 0.13), inset 0 1.5px 0 #FFF !important;
     z-index: 40 !important;
   }
   .t-btn {
@@ -2011,18 +2012,18 @@
     right: 0 !important;
     transform: none !important;
     width: 100% !important;
-    height: 14px !important;
-    line-height: 14px !important;
-    bottom: calc(var(--safe-bottom) + 1px) !important;
-    background: rgba(255, 251, 246, 0.86) !important;
-    backdrop-filter: blur(6px) !important;
+    height: calc(15px + var(--safe-bottom)) !important;
+    line-height: 15px !important;
+    bottom: 0 !important;
+    background: #FFF5EC !important;
+    backdrop-filter: none !important;
     border: none !important;
-    border-top: 1px solid rgba(242, 212, 190, 0.65) !important;
+    border-top: 1px solid rgba(242, 212, 190, 0.55) !important;
     border-radius: 0 !important;
-    padding: 0 8px !important;
+    padding: 0 8px var(--safe-bottom) !important;
     font-size: 8.2px !important;
     font-weight: 800 !important;
-    color: rgba(107, 84, 70, 0.78) !important;
+    color: rgba(107, 84, 70, 0.82) !important;
     text-align: center !important;
     z-index: 42 !important;
   }
@@ -2198,6 +2199,43 @@
     font-size: 10.5px !important;
   }
 
+
+  /* All-Stores (Subway-Independent) Mode Button & Floating Bar */
+  .f-allstores {
+    background: linear-gradient(135deg, #F97316, #EC4899) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 5px 14px rgba(236, 72, 153, 0.34), 0 2.5px 0 #BE185D !important;
+    letter-spacing: -0.25px;
+  }
+  .f-allstores.on {
+    background: linear-gradient(135deg, #7C3AED, #2563EB) !important;
+    box-shadow: 0 5px 16px rgba(124, 58, 237, 0.42), 0 2.5px 0 #4C1D95 !important;
+  }
+  .all-stores-pill {
+    position: fixed;
+    top: calc(var(--safe-top) + 158px);
+    left: 50%; transform: translateX(-50%);
+    z-index: 64;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(37, 99, 235, 0.95));
+    color: #FFF; padding: 6px 11px; border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    font-size: 11px; font-weight: 900;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36);
+    display: none; align-items: center; gap: 6px;
+    max-width: 94vw; pointer-events: auto; white-space: nowrap;
+  }
+  .all-stores-pill.show { display: flex; }
+  .all-stores-pill button {
+    border: none; background: rgba(255, 255, 255, 0.24); color: #FFF;
+    border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; cursor: pointer;
+  }
+  .all-stores-pill button:active { transform: scale(0.93); }
+  body.has-all-stores .spot-focus-pill { top: calc(var(--safe-top) + 196px); }
+  body.has-all-stores .toast-bar { top: calc(var(--safe-top) + 198px); }
+  body.has-all-stores.has-spot-focus .toast-bar { top: calc(var(--safe-top) + 234px); }
+  .hud-hidden .all-stores-pill { opacity: 0; pointer-events: none !important; }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2248,6 +2286,12 @@
     <div class="brand-strip" id="brandStrip"></div>
   </div>
 
+  <div class="all-stores-pill" id="allStoresPill">
+    <span id="allStoresTxt">🏪 모든 매장 (지하철 무관)</span>
+    <button id="scanViewportBtn">🔄 현 지도 검색</button>
+    <button id="exitAllStoresBtn">🚇 역보기</button>
+  </div>
+
   <div class="spot-focus-pill" id="spotFocusPill">
     <span id="spotFocusTxt">🎯 특정 카페만 표시 중</span>
     <button id="clearSpotFocusBtn">전체보기</button>
@@ -2268,6 +2312,7 @@
   </div>
 
   <div class="side-btns">
+    <button class="f-btn f-allstores" id="allStoresBtn" title="지하철과 무관하게 모든 매장 보기 (실시간 탐색)">🏪 모든매장</button>
     <div class="zoom-row">
       <button class="z-btn" id="zoomInBtn" title="확대" aria-label="지도 확대">+</button>
       <button class="z-btn" id="zoomOutBtn" title="축소" aria-label="지도 축소">−</button>
@@ -2677,6 +2722,7 @@ const state = {
   combo: 1,
   sfxOn: true,
   mapStyle: "osm",
+  allStoresMode: false,
   permConsentGps: false,
   permConsentMotion: false,
   settingsSubTab: "general",
@@ -2760,7 +2806,7 @@ function saveState() {
   try {
     localStorage.setItem("coffeesoul_v34", JSON.stringify({
       charId: state.charId, petId: state.petId, unlockedPets: state.unlockedPets,
-      mapStyle: state.mapStyle, permConsentGps: state.permConsentGps, permConsentMotion: state.permConsentMotion,
+      mapStyle: state.mapStyle, allStoresMode: state.allStoresMode, permConsentGps: state.permConsentGps, permConsentMotion: state.permConsentMotion,
       petAffinity: state.petAffinity, gear: state.gear, lv: state.lv, xp: state.xp, beans: state.beans,
       visitedIds: [...state.visitedIds], favoriteIds: [...state.favoriteIds],
       userRatings: state.userRatings, userNotes: state.userNotes,
@@ -2790,6 +2836,7 @@ function loadState() {
     const d = JSON.parse(raw);
     if (d.charId && CHARACTERS.some(c => c.id === d.charId)) state.charId = d.charId;
     if (d.mapStyle === "osm" || d.mapStyle === "esri") state.mapStyle = d.mapStyle;
+    if (typeof d.allStoresMode === "boolean") state.allStoresMode = d.allStoresMode;
     if (typeof d.permConsentGps === "boolean") state.permConsentGps = d.permConsentGps;
     if (typeof d.permConsentMotion === "boolean") state.permConsentMotion = d.permConsentMotion;
     if (d.petId && PETS.some(p => p.id === d.petId)) state.petId = d.petId;
@@ -3766,6 +3813,179 @@ async function fetchLiveNearbyCafes(lat, lng) {
   } catch (e) {}
 }
 
+
+const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label", "cafe-stems"];
+const scannedAreaKeys = new Set();
+let isScanningViewport = false;
+let autoScanTimer = null;
+
+function syncAllStoresUI() {
+  const btn = document.getElementById("allStoresBtn");
+  const pill = document.getElementById("allStoresPill");
+  if (btn) {
+    btn.classList.toggle("on", !!state.allStoresMode);
+    btn.textContent = state.allStoresMode ? "🚇 역보기" : "🏪 모든매장";
+  }
+  if (pill) {
+    pill.classList.toggle("show", !!state.allStoresMode);
+  }
+  document.body.classList.toggle("has-all-stores", !!state.allStoresMode);
+}
+
+function applySubwayVisibility() {
+  if (!map) return;
+  const vis = state.allStoresMode ? "none" : "visible";
+  SUBWAY_LAYER_IDS.forEach(lid => {
+    try {
+      if (map.getLayer(lid)) map.setLayoutProperty(lid, "visibility", vis);
+    } catch (e) {}
+  });
+}
+
+function toggleAllStoresMode(forceVal) {
+  state.allStoresMode = typeof forceVal === "boolean" ? forceVal : !state.allStoresMode;
+  saveState();
+  syncAllStoresUI();
+  applySubwayVisibility();
+  if (state.allStoresMode) {
+    toast("🏪 지하철 무관 · 모든 매장 모드! 현 지도 주변 실제 매장을 불러옵니다 ✨");
+    fetchAllStoresInViewport(true);
+  } else {
+    toast("🚇 지하철 노선·역세권 함께 보기 모드로 전환했습니다");
+  }
+}
+
+function classifyLiveStore(tags, name) {
+  const hay = `${name} ${tags.brand || ""} ${tags["brand:ko"] || ""} ${tags.cuisine || ""}`;
+  if (/스타벅스|Starbucks/i.test(hay)) return { b: "스타벅스", g: "스페셜티드립", m: "시그니처 아메리카노 · 라떼" };
+  if (/투썸|Twosome/i.test(hay)) return { b: "투썸플레이스", g: "디저트맛집", m: "아이스박스 케이크 · 라떼" };
+  if (/메가|Mega/i.test(hay)) return { b: "메가커피", g: "카공/노트북", m: "메가리카노 · 큐브라떼" };
+  if (/컴포즈|Compose/i.test(hay)) return { b: "컴포즈커피", g: "카공/노트북", m: "아메리카노 · 아인슈페너" };
+  if (/블루보틀|Blue Bottle/i.test(hay)) return { b: "블루보틀", g: "스페셜티드립", m: "뉴올리언스 · 핸드드립" };
+  if (/폴바셋|Paul Bassett/i.test(hay)) return { b: "폴바셋", g: "스페셜티드립", m: "룽고 · 상하목장 아이스크림" };
+  if (/이디야|Ediya/i.test(hay)) return { b: "이디야", g: "카공/노트북", m: "토피넛 라떼 · 아메리카노" };
+  if (/할리스|Hollys/i.test(hay)) return { b: "할리스", g: "카공/노트북", m: "바닐라 딜라이트 · 할리치노" };
+  if (tags.shop === "bakery" || tags.shop === "pastry" || /베이커리|브런치|팬케이크|빵|bakery|brunch/i.test(hay)) {
+    return { b: "브런치", g: "디저트맛집", m: "수제 베이커리 · 브런치 플레이트" };
+  }
+  if (tags.amenity === "restaurant" || /레스토랑|다이닝|스테이크|비스트로|오마카세|파스타|와인/i.test(hay)) {
+    return { b: "고급레스토랑", g: "데이트/야경", m: "셰프 시그니처 다이닝 코스" };
+  }
+  return { b: "로컬감성", g: "인생샷/루프탑", m: "로컬 스페셜티 · 수제 디저트" };
+}
+
+async function queryOverpassWithFallback(ql) {
+  const endpoints = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"
+  ];
+  for (const ep of endpoints) {
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 9500);
+      const r = await fetch(ep, { method: "POST", body: ql, signal: ctrl.signal });
+      clearTimeout(tid);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && Array.isArray(d.elements)) return d.elements;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function fetchAllStoresInViewport(force) {
+  if (!map || isScanningViewport) return;
+  const center = map.getCenter();
+  const cellKey = `${center.lat.toFixed(2)}_${center.lng.toFixed(2)}`;
+  if (!force && scannedAreaKeys.has(cellKey)) return;
+
+  isScanningViewport = true;
+  const txtEl = document.getElementById("allStoresTxt");
+  const btnScan = document.getElementById("scanViewportBtn");
+  if (txtEl) txtEl.textContent = "🔍 이 지역 모든 매장 불러오는 중...";
+  if (btnScan) btnScan.textContent = "⏳ 탐색중";
+
+  try {
+    const b = map.getBounds();
+    // Clamp query bounding box to max ~2.4km span around center for fast, reliable results at any zoom
+    const latSpan = Math.min(0.022, Math.max(0.008, (b.getNorth() - b.getSouth()) * 0.95));
+    const lngSpan = Math.min(0.028, Math.max(0.010, (b.getEast() - b.getWest()) * 0.95));
+    const s = (center.lat - latSpan / 2).toFixed(5);
+    const w = (center.lng - lngSpan / 2).toFixed(5);
+    const n = (center.lat + latSpan / 2).toFixed(5);
+    const e = (center.lng + lngSpan / 2).toFixed(5);
+
+    const ql = `[out:json][timeout:10];(node["amenity"="cafe"](${s},${w},${n},${e});way["amenity"="cafe"](${s},${w},${n},${e});node["shop"~"bakery|coffee|pastry"](${s},${w},${n},${e});way["shop"~"bakery|coffee|pastry"](${s},${w},${n},${e});node["amenity"="restaurant"](${s},${w},${n},${e}););out center 120;`;
+    const elements = await queryOverpassWithFallback(ql);
+
+    if (!elements) {
+      toast("⚠️ 지도 매장 서버 응답이 지연 중입니다. 잠시 후 [현 지도 검색]을 눌러보세요.");
+      return;
+    }
+
+    scannedAreaKeys.add(cellKey);
+    let added = 0;
+    let nextId = CAFES.reduce((mx, c) => Math.max(mx, c.id), 6000) + 1;
+
+    for (const el of elements) {
+      const tags = el.tags || {};
+      const name = (tags["name:ko"] || tags.name || "").trim();
+      if (!name) continue;
+      const clat = el.lat || (el.center && el.center.lat);
+      const clng = el.lon || (el.center && el.center.lon);
+      if (!clat || !clng) continue;
+
+      // Avoid duplicates only if same name within 85m
+      const dup = CAFES.some(c => c.n === name && haversineMeters(c.lat, c.lng, clat, clng) < 85);
+      if (dup) continue;
+
+      const cls = classifyLiveStore(tags, name);
+      const info = BRANDS[cls.b] || BRANDS["로컬감성"];
+      const near = nearestStation(clat, clng);
+      const farFromSubway = near.distM > 1200;
+      const addrStr = [tags["addr:city"], tags["addr:borough"], tags["addr:street"], tags["addr:housenumber"]].filter(Boolean).join(" ");
+
+      CAFES.push({
+        id: nextId++,
+        n: name,
+        b: cls.b,
+        c: info.bg,
+        i: info.icon,
+        s: farFromSubway ? "비역세권" : near.station.name,
+        slat: clat,
+        slng: clng,
+        st: 0,
+        l: farFromSubway ? "지하철 무관" : near.station.lines[0],
+        rg: farFromSubway ? "전국·비역세권" : near.station.region,
+        e: addrStr || (farFromSubway ? "지하철 무관 · 실제 영업 매장" : "현 지도 실시간 실제 매장"),
+        r: 4.7,
+        m: cls.m,
+        g: cls.g,
+        a: cls.b === "고급레스토랑" ? "30대 감성·브런치" : "20대 핫플",
+        p: "실시간 지도 매장",
+        lat: clat,
+        lng: clng,
+        live: true,
+        noSubway: true
+      });
+      added++;
+    }
+
+    if (added > 0) {
+      refreshCafeLayers();
+      renderBrandStrip();
+      toast(`🏪 이 지역 실제 매장 ${added}곳 추가 완료! (총 ${CAFES.length.toLocaleString()}곳 표시)`);
+    } else if (force) {
+      toast(`✅ 이 구역 매장이 이미 지도에 모두 표시되어 있습니다 (총 ${CAFES.length.toLocaleString()}곳)`);
+    }
+  } finally {
+    isScanningViewport = false;
+    if (txtEl) txtEl.textContent = `🏪 모든 매장 (${CAFES.length.toLocaleString()}곳)`;
+    if (btnScan) btnScan.textContent = "🔄 현 지도 검색";
+  }
+}
+
 function locateRealGps(openDrawerAfter) {
   if (!navigator.geolocation) { toast("⚠️ GPS를 지원하지 않는 기기입니다"); return; }
   toast("📡 실제 GPS 위성 위치를 정밀 측정 중...");
@@ -3804,7 +4024,7 @@ function initMap() {
     pitch: 52,
     bearing: -10,
     maxPitch: 68,
-    minZoom: 9.2,
+    minZoom: 6.5,
     maxZoom: 18.5,
     antialias: true,
     style: {
@@ -4004,7 +4224,7 @@ function initMap() {
         }
       }
 
-      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-circle", "stations-label"] });
+      const stHits = state.allStoresMode ? [] : map.queryRenderedFeatures(bbox, { layers: ["stations-circle", "stations-label"] });
       if (stHits.length > 0) {
         const st = STATIONS.find(s => s.name === stHits[0].properties.name);
         if (st) {
@@ -4032,6 +4252,18 @@ function initMap() {
     spawnFieldDrops(state.player.lat, state.player.lng);
     setTimeout(() => showPetBubble(`${getPet().short} 동행 출발! ✨`), 800);
     applyDeepLinkOnBoot();
+
+    applySubwayVisibility();
+    syncAllStoresUI();
+    if (state.allStoresMode) {
+      setTimeout(() => fetchAllStoresInViewport(false), 600);
+    }
+
+    map.on("moveend", () => {
+      if (!state.allStoresMode) return;
+      clearTimeout(autoScanTimer);
+      autoScanTimer = setTimeout(() => fetchAllStoresInViewport(false), 750);
+    });
 
     map.on("pitchend", () => {
       state.is3D = map.getPitch() > 20;
@@ -4676,7 +4908,7 @@ function openCafeDrawer(c, opts) {
   const fav = state.favoriteIds.has(c.id);
   const distM = Math.round(haversineMeters(state.player.lat, state.player.lng, c.lat, c.lng));
   const walkMin = Math.max(1, Math.round(distM / 72));
-  const locType = c.st === 1 ? "🚉 역사 내 직결" : "🚶 역 근처 도보권";
+  const locType = c.noSubway ? "🏪 지하철 무관 · 실제 매장" : (c.st === 1 ? "🚉 역사 내 직결" : "🚶 역 근처 도보권");
   const meta = getVenueMeta(c);
   const myRate = state.userRatings[c.id] || 0;
   const myMemo = (state.userNotes[c.id] || "").replace(/"/g, "&quot;");
@@ -4701,7 +4933,7 @@ function openCafeDrawer(c, opts) {
         <div class="np-bottom-grad">
           <div style="min-width:0;">
             <div class="np-hero-name">${c.n}</div>
-            <div class="np-hero-sub">${c.l} · ${c.s}역 · ⭐ ${c.r} · ${locType} (도보 ${walkMin}분)</div>
+            <div class="np-hero-sub">${c.noSubway ? "🏪 전체매장" : `${c.l} · ${c.s}역`} · ⭐ ${c.r} · ${locType} (도보 ${walkMin}분)</div>
           </div>
           <span class="np-zoom-hint">🔍 크게보기</span>
         </div>
@@ -4775,7 +5007,7 @@ function openCafeDrawer(c, opts) {
       </div>
     </div>
 
-    <button class="act-btn light" style="width:100%;" data-do="st-list" data-st="${c.s}">🚉 ${c.s}역 주변 매장 전체 보기</button>
+    ${c.s === "비역세권" ? `<button class="act-btn light" style="width:100%;" data-do="scan-here-close">🔄 이 주변 모든 매장 더 불러오기</button>` : `<button class="act-btn light" style="width:100%;" data-do="st-list" data-st="${c.s}">🚉 ${c.s}역 주변 매장 전체 보기</button>`}
   `, opts && opts.preserveScroll);
 
   // Render immediate Naver info block, then live-hydrate from Naver Map!
@@ -6430,6 +6662,14 @@ function renderSettingsHtml() {
 
     <div class="set-row">
       <div>
+        <div class="sr-t">🏪 지하철 무관 · 모든 매장 모드</div>
+        <div class="sr-s">${state.allStoresMode ? "켜짐 · 지하철 노선 숨김 & 현 지도 모든 실제 매장 표시" : "꺼짐 · 수도권 지하철 노선 + 역세권 매장 함께 표시"}</div>
+      </div>
+      <button class="act-btn ${state.allStoresMode ? "rose" : ""}" style="padding:7px 11px;font-size:11px;" data-do="toggle-allstores-set">${state.allStoresMode ? "켜짐 🏪" : "켜기"}</button>
+    </div>
+
+    <div class="set-row">
+      <div>
         <div class="sr-t">🗺️ 배경 지도 스타일</div>
         <div class="sr-s">${state.mapStyle === "esri" ? "파스텔 스트리트 맵 (Esri)" : "한국어 상세 도로·건물 지도 (OSM · 기본)"}</div>
       </div>
@@ -6538,7 +6778,8 @@ function applyDeepLinkOnBoot() {
       const cf = CAFES.find(c => c.id === Number(cid));
       if (cf) {
         state.focusedCafeId = cf.id;
-        syncSpotPill(); renderBrandStrip(); refreshCafeLayers();
+        syncSpotPill();
+syncAllStoresUI(); renderBrandStrip(); refreshCafeLayers();
         movePlayerTo(cf.lat, cf.lng, 16.0, true);
         setTimeout(() => openCafeDrawer(cf), 750);
         toast(`💌 공유받은 매장 [${cf.n}]으로 이동했습니다!`);
@@ -6924,6 +7165,13 @@ document.addEventListener("click", e => {
     } else {
       openSettingsDrawer(state.settingsSubTab, { replace: true });
     }
+  } else if (act === "toggle-allstores-set") {
+    toggleAllStoresMode();
+    openSettingsDrawer("general", { replace: true, preserveScroll: true });
+  } else if (act === "scan-here-close") {
+    closeDrawer();
+    if (!state.allStoresMode) toggleAllStoresMode(true);
+    else fetchAllStoresInViewport(true);
   } else if (act === "toggle-mapstyle") {
     state.mapStyle = state.mapStyle === "esri" ? "osm" : "esri";
     saveState();
@@ -7327,6 +7575,9 @@ document.getElementById("autoBtn").addEventListener("click", e => {
     toast("⏸️ 자동 순회 중지");
   }
 });
+document.getElementById("allStoresBtn").addEventListener("click", () => toggleAllStoresMode());
+document.getElementById("scanViewportBtn").addEventListener("click", () => fetchAllStoresInViewport(true));
+document.getElementById("exitAllStoresBtn").addEventListener("click", () => toggleAllStoresMode(false));
 document.getElementById("zoomInBtn").addEventListener("click", () => map && map.zoomIn({ duration: 350 }));
 document.getElementById("zoomOutBtn").addEventListener("click", () => map && map.zoomOut({ duration: 350 }));
 document.getElementById("zoomFitBtn").addEventListener("click", () => {
