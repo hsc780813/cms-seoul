@@ -17,22 +17,50 @@
   });
   (function() {
     var ua = navigator.userAgent || "";
+    if (window.AndroidBridge) return;
     var isKakao = /KAKAOTALK/i.test(ua);
-    var isOtherInApp = /NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var isOtherInApp = /NAVER\(|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|Everytime|Threads/i.test(ua);
     if (!isKakao && !isOtherInApp) return;
     try {
       var u = new URL(location.href);
+      if (u.searchParams.get("stay") === "1") return;
       if (!u.searchParams.has("fullscreen")) u.searchParams.set("fullscreen", "1");
+      u.searchParams.delete("ext");
       var targetUrl = u.toString();
       window.__escapeTargetUrl = targetUrl;
-      if (isKakao && !sessionStorage.getItem("cm_kt_escaped")) {
-        sessionStorage.setItem("cm_kt_escaped", "1");
-        location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
-      } else if (isOtherInApp && /Android/i.test(ua) && !sessionStorage.getItem("cm_inapp_escaped")) {
-        sessionStorage.setItem("cm_inapp_escaped", "1");
-        var noProto = targetUrl.replace(/^https?:\/\//i, "");
-        location.href = "intent://" + noProto + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
-      }
+
+      var now = Date.now();
+      var lastTs = Number(sessionStorage.getItem("cm_ext_ts") || 0);
+      if (now - lastTs < 2500) return;
+      sessionStorage.setItem("cm_ext_ts", String(now));
+
+      var launchDefaultBrowser = function() {
+        if (isKakao) {
+          location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(targetUrl);
+          // Close the leftover KakaoTalk in-app tab once the default browser takes focus
+          var onVis = function() {
+            if (document.hidden) {
+              document.removeEventListener("visibilitychange", onVis);
+              setTimeout(function() {
+                try { location.href = "kakaotalk://inappbrowser/close"; } catch (e) {}
+              }, 350);
+            }
+          };
+          document.addEventListener("visibilitychange", onVis);
+        } else if (/Android/i.test(ua)) {
+          // Opens the phone's actual DEFAULT browser (Samsung Internet / Chrome / etc.)
+          var noProto = targetUrl.replace(/^https?:\/\//i, "");
+          location.href = "intent://" + noProto + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
+        }
+      };
+
+      launchDefaultBrowser();
+      // Retry once shortly after DOM init in case early <head> ran before WebView hook attached
+      setTimeout(function() {
+        if (!document.hidden && !window.__inappDismissed) {
+          launchDefaultBrowser();
+        }
+      }, 280);
     } catch (err) {}
   })();
 </script>
@@ -2645,6 +2673,80 @@
     border: 1px solid rgba(255, 255, 255, 0.45);
   }
 
+
+  /* ==============================================================
+     TOP-DOCKED FLOATING BARS (ZERO MAP-CENTER OR BOTTOM OCCLUSION)
+     ============================================================== */
+  :root { --hud-bottom: 62px; }
+  .top-bars-dock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    width: 100%;
+    pointer-events: none;
+    position: relative;
+    z-index: 2;
+  }
+  .top-bars-dock:empty { display: none; }
+  .top-hud:not(.collapsed) .top-bars-dock {
+    margin-top: 6px;
+  }
+  .top-bars-dock .all-stores-pill,
+  .top-bars-dock .shortcut-fs-bar,
+  .top-bars-dock .spot-focus-pill,
+  .top-bars-dock .fever-banner {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    max-width: 100% !important;
+    pointer-events: auto;
+    box-shadow: 0 6px 16px rgba(30, 27, 75, 0.22);
+  }
+  .top-bars-dock .all-stores-pill {
+    padding: 4px 8px 4px 10px;
+    font-size: 10.5px;
+    gap: 4px;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.90), rgba(37, 99, 235, 0.90));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-bars-dock .all-stores-pill::-webkit-scrollbar { display: none; }
+  .top-bars-dock .all-stores-pill button {
+    padding: 2.5px 7px;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .top-bars-dock .shortcut-fs-bar {
+    padding: 4px 8px 4px 11px;
+    font-size: 10.5px;
+    gap: 5px;
+  }
+  .top-bars-dock .shortcut-fs-bar .sfs-txt { font-size: 10.5px; }
+  .top-bars-dock .shortcut-fs-bar .sfs-btn { padding: 3px 8px; font-size: 10px; }
+  .top-bars-dock .spot-focus-pill {
+    padding: 4px 11px;
+    font-size: 11px;
+  }
+  .top-bars-dock .fever-banner {
+    padding: 4px 12px;
+    font-size: 11px;
+    animation: none;
+  }
+  /* Toast always sits cleanly right under the entire .top-hud (including docked top bars) */
+  .toast-bar,
+  body.has-spot-focus .toast-bar,
+  body.has-all-stores .toast-bar,
+  body.has-all-stores.has-spot-focus .toast-bar {
+    top: var(--hud-bottom) !important;
+  }
+
 </style>
 </head>
 <body class="theme-naver">
@@ -2653,7 +2755,6 @@
   <div id="skyWash"></div>
   <div id="feverGlow"></div>
   <canvas id="weatherCanvas"></canvas>
-  <div class="fever-banner" id="feverBanner">🌈 핑크 피버 타임! 보상 3배 ✨ <span id="feverSec">25s</span></div>
 
   <button class="restore-hud" id="showHudBtn">👁️ 메뉴 보기</button>
 
@@ -2711,45 +2812,49 @@
 
       <button class="hud-fold-handle" id="hudFoldHandle" type="button">▲ 메뉴 접기</button>
     </div>
-  </div>
 
-  <div class="shortcut-fs-bar" id="shortcutFsBar">
-    <span class="sfs-txt" id="shortcutFsTxt">⛶ 주소창 숨기기</span>
-    <button class="sfs-btn" id="shortcutFsActBtn" type="button">전체화면</button>
-    <button class="sfs-btn alt" id="shortcutHomeBtn" type="button">📲 바로가기</button>
-    <button class="sfs-x" id="shortcutFsCloseBtn" type="button" aria-label="닫기">✕</button>
+    <div class="top-bars-dock" id="topBarsDock">
+      <div class="shortcut-fs-bar" id="shortcutFsBar">
+        <span class="sfs-txt" id="shortcutFsTxt">⛶ 주소창 숨기기</span>
+        <button class="sfs-btn" id="shortcutFsActBtn" type="button">전체화면</button>
+        <button class="sfs-btn alt" id="shortcutHomeBtn" type="button">📲 바로가기</button>
+        <button class="sfs-x" id="shortcutFsCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="all-stores-pill" id="allStoresPill">
+        <span id="allStoresTxt">🏪 서울·경기 모든매장</span>
+        <button id="scanViewportBtn">🔄 현 지도 검색</button>
+        <button id="realOnlyToggleBtn">✅ 실제만</button>
+        <button id="exitAllStoresBtn">🚇 200m만</button>
+      </div>
+
+      <div class="spot-focus-pill" id="spotFocusPill">
+        <span id="spotFocusTxt">🎯 특정 카페만 표시 중</span>
+        <button id="clearSpotFocusBtn">전체보기</button>
+      </div>
+
+      <div class="fever-banner" id="feverBanner">🌈 핑크 피버 타임! 보상 3배 ✨ <span id="feverSec">25s</span></div>
+    </div>
   </div>
 
   <!-- KakaoTalk / In-App Browser Escape Overlay -->
   <div class="inapp-escape-bg" id="inappEscapeBg" role="dialog" aria-modal="true">
     <div class="inapp-escape-card">
       <div style="font-size:34px;margin-bottom:4px;">🚀</div>
-      <h3>외부 브라우저로 열어야<br/>전체화면 · 홈 바로가기가 돼요!</h3>
+      <h3>폰 기본 브라우저로 열어야<br/>전체화면 · 홈 바로가기가 돼요!</h3>
       <p>
-        현재 <b>카톡·인앱 기본 브라우저</b>에서는 상단 주소창 숨기기와 홈 화면 바로가기 추가가 차단됩니다.<br/>
-        아래 버튼을 눌러 <b>크롬·삼성인터넷·사파리</b>로 바로 열어주세요.
+        현재 <b>카톡·인앱 브라우저</b>에서는 상단 주소창 숨기기와 홈 화면 바로가기 추가가 차단됩니다.<br/>
+        아래 버튼을 눌러 <b>폰 기본 브라우저</b>로 바로 열어주세요.
       </p>
       <div class="inapp-escape-actions">
-        <button class="inapp-btn-main" id="inappOpenDefaultBtn" type="button">🚀 기본 브라우저로 바로 열기</button>
+        <button class="inapp-btn-main" id="inappOpenDefaultBtn" type="button">🚀 폰 기본 브라우저로 바로 열기</button>
         <div class="inapp-btn-row" id="inappAndroidRow">
-          <button class="inapp-btn-sub" id="inappOpenChromeBtn" type="button">🌐 크롬으로 열기</button>
           <button class="inapp-btn-sub" id="inappOpenSamsungBtn" type="button">🌌 삼성인터넷</button>
+          <button class="inapp-btn-sub" id="inappOpenChromeBtn" type="button">🌐 크롬으로 열기</button>
         </div>
         <button class="inapp-btn-skip" id="inappDismissBtn" type="button">카톡 안에서 그대로 보기</button>
       </div>
     </div>
-  </div>
-
-  <div class="all-stores-pill" id="allStoresPill">
-    <span id="allStoresTxt">🏪 서울·경기 모든매장</span>
-    <button id="scanViewportBtn">🔄 현 지도 검색</button>
-    <button id="realOnlyToggleBtn">✅ 실제만</button>
-    <button id="exitAllStoresBtn">🚇 200m만</button>
-  </div>
-
-  <div class="spot-focus-pill" id="spotFocusPill">
-    <span id="spotFocusTxt">🎯 특정 카페만 표시 중</span>
-    <button id="clearSpotFocusBtn">전체보기</button>
   </div>
 
   <div class="toast-bar" id="toastBar">Cafe♡Metro · 지브리·3D픽사 MMORPG 월드에 오신 것을 환영합니다 ✨</div>
@@ -4576,8 +4681,8 @@ function syncFloatingTopOffsets() {
   const hud = document.querySelector(".top-hud");
   if (!hud) return;
   const rect = hud.getBoundingClientRect();
-  if (rect.bottom > 60) {
-    document.documentElement.style.setProperty("--hud-bottom", `${Math.ceil(rect.bottom + 8)}px`);
+  if (rect.bottom > 20) {
+    document.documentElement.style.setProperty("--hud-bottom", `${Math.ceil(rect.bottom + 6)}px`);
   }
 }
 
@@ -7396,7 +7501,7 @@ function openGachaBox() {
 
 const APP_BASE_URL = "https://hsc780813.github.io/cms-seoul/";
 const APP_DOWNLOAD_URL = "https://hsc780813.github.io/cms-seoul/download.html";
-const APP_SHORTCUT_URL = "https://hsc780813.github.io/cms-seoul/?fullscreen=1";
+const APP_SHORTCUT_URL = "https://hsc780813.github.io/cms-seoul/?fullscreen=1&ext=1";
 
 function getCurrentShareLink() {
   if (state.focusedCafeId) return `${APP_BASE_URL}?cafe=${state.focusedCafeId}&fullscreen=1`;
@@ -8992,7 +9097,8 @@ function isStandaloneMode() {
 }
 
 function isInAppBrowser() {
-  return /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent || "");
+  if (window.AndroidBridge) return false;
+  return /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|Everytime|Threads/i.test(navigator.userAgent || "");
 }
 
 function isFullscreenActive() {
@@ -9023,8 +9129,9 @@ function openInExternalBrowser(preferredPkg) {
     return;
   }
   if (/Android/i.test(ua)) {
+    // Generic VIEW+BROWSABLE intent opens the phone's actual DEFAULT browser (Samsung Internet / Chrome / etc.)
     const noProto = targetUrl.replace(/^https?:\/\//i, "");
-    location.href = `intent://${noProto}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
+    location.href = `intent://${noProto}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(targetUrl)};end`;
     return;
   }
   window.open(targetUrl, "_blank", "noopener");
@@ -9199,7 +9306,9 @@ function initShortcutFullscreenBar() {
   document.getElementById("inappOpenChromeBtn")?.addEventListener("click", () => openInExternalBrowser("com.android.chrome"));
   document.getElementById("inappOpenSamsungBtn")?.addEventListener("click", () => openInExternalBrowser("com.sec.android.app.sbrowser"));
   document.getElementById("inappDismissBtn")?.addEventListener("click", () => {
+    window.__inappDismissed = true;
     if (modal) modal.classList.remove("open");
+    syncFloatingTopOffsets();
   });
 
   if (!bar || !actBtn || !closeBtn) return;
@@ -9207,7 +9316,7 @@ function initShortcutFullscreenBar() {
   const params = new URLSearchParams(window.location.search);
   const wantFs = params.get("fullscreen") === "1" || params.get("fs") === "1";
 
-  closeBtn.addEventListener("click", () => bar.classList.remove("show"));
+  closeBtn.addEventListener("click", () => { bar.classList.remove("show"); syncFloatingTopOffsets(); });
   if (homeBtn) homeBtn.addEventListener("click", triggerHomeScreenShortcut);
 
   if (isInAppBrowser()) {
