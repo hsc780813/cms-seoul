@@ -2273,28 +2273,29 @@
     box-shadow: 0 5px 16px rgba(124, 58, 237, 0.42), 0 2.5px 0 #4C1D95 !important;
   }
   .all-stores-pill {
-    position: fixed;
-    top: var(--hud-bottom);
-    left: 50%; transform: translateX(-50%);
-    z-index: 64;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(37, 99, 235, 0.95));
-    color: #FFF; padding: 6px 11px; border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
-    font-size: 11px; font-weight: 900;
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36);
-    display: none; align-items: center; gap: 6px;
-    max-width: 94vw; pointer-events: auto; white-space: nowrap;
+    display: none; align-items: center; gap: 4px;
+    background: linear-gradient(135deg, rgba(91, 33, 182, 0.86), rgba(37, 99, 235, 0.86));
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    color: #FFF; padding: 3.5px 7px 3.5px 10px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    font-size: 10.5px; font-weight: 900;
+    box-shadow: 0 5px 14px rgba(55, 48, 163, 0.24);
+    max-width: 100%; pointer-events: auto; white-space: nowrap;
+    overflow-x: auto; scrollbar-width: none;
   }
+  .all-stores-pill::-webkit-scrollbar { display: none; }
   .all-stores-pill.show { display: flex; }
   .all-stores-pill button {
-    border: none; background: rgba(255, 255, 255, 0.24); color: #FFF;
-    border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; cursor: pointer;
+    border: none; background: rgba(255, 255, 255, 0.22); color: #FFF;
+    border-radius: 999px; padding: 2.5px 7px; font-size: 10px; font-weight: 900; cursor: pointer;
+    flex-shrink: 0;
   }
   .all-stores-pill button:active { transform: scale(0.93); }
-  body.has-all-stores .spot-focus-pill { top: calc(var(--hud-bottom) + 40px); }
-  body.has-all-stores .fever-banner { top: calc(var(--hud-bottom) + 40px); }
-  body.has-all-stores .toast-bar { top: calc(var(--hud-bottom) + 42px); }
-  body.has-all-stores.has-spot-focus .toast-bar { top: calc(var(--hud-bottom) + 80px); }
+  .all-stores-pill .pill-x {
+    width: 20px; height: 20px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.22); font-size: 10px;
+  }
   .hud-hidden .all-stores-pill { opacity: 0; pointer-events: none !important; }
 
 
@@ -2305,7 +2306,7 @@
     height: var(--app-h, 100dvh);
   }
   .top-hud {
-    top: calc(var(--safe-top) + 8px) !important;
+    top: max(calc(var(--safe-top) + 8px), 10px) !important;
     left: 10px !important;
     right: 10px !important;
     gap: 0 !important;
@@ -2467,13 +2468,13 @@
     overflow: visible;
   }
   .top-hud.collapsed .hud-expand-panel {
-    max-height: 0;
+    max-height: 0 !important;
+    height: 0 !important;
     opacity: 0;
-    transform: translateY(-10px) scale(0.98);
-    padding-top: 0;
-    padding-bottom: 0;
-    margin-top: 0;
-    border-color: transparent;
+    transform: translateY(-8px) scale(0.98);
+    padding: 0 !important;
+    margin: 0 !important;
+    border-width: 0 !important;
     box-shadow: none;
     overflow: hidden;
     pointer-events: none;
@@ -2823,9 +2824,10 @@
 
       <div class="all-stores-pill" id="allStoresPill">
         <span id="allStoresTxt">🏪 서울·경기 모든매장</span>
-        <button id="scanViewportBtn">🔄 현 지도 검색</button>
-        <button id="realOnlyToggleBtn">✅ 실제만</button>
-        <button id="exitAllStoresBtn">🚇 200m만</button>
+        <button id="scanViewportBtn">🔄 현지도</button>
+        <button id="realOnlyToggleBtn">🔍 실제만</button>
+        <button id="exitAllStoresBtn">🚇 200m</button>
+        <button class="pill-x" id="hideAllStoresPillBtn" title="상태바 숨기기" aria-label="숨기기">✕</button>
       </div>
 
       <div class="spot-focus-pill" id="spotFocusPill">
@@ -3283,7 +3285,7 @@ const state = {
   sfxOn: true,
   mapStyle: "osm",
   allStoresMode: true,
-  realOnlyMode: true,
+  realOnlyMode: false,
   kakaoJsV1: true,
   kakaoRestKey: "",
   permConsentGps: false,
@@ -3403,10 +3405,12 @@ function loadState() {
     if (typeof d.realOnlyMode === "boolean") state.realOnlyMode = d.realOnlyMode;
     if (typeof d.kakaoRestKey === "string") state.kakaoRestKey = d.kakaoRestKey.trim();
     if (!d.kakaoJsV1) {
-      // One-time upgrade to Kakao Maps Official CE7 Real Coffee Shops mode
       state.allStoresMode = true;
-      state.realOnlyMode = true;
+      state.realOnlyMode = false;
       state.kakaoJsV1 = true;
+    }
+    if (state.realOnlyMode && !CAFES.some(c => c.live)) {
+      state.realOnlyMode = false;
     }
     if (typeof d.permConsentGps === "boolean") state.permConsentGps = d.permConsentGps;
     if (typeof d.permConsentMotion === "boolean") state.permConsentMotion = d.permConsentMotion;
@@ -4708,7 +4712,7 @@ function syncAllStoresUI() {
       txtEl.textContent = `🏪 서울·경기 ${CAFES.length.toLocaleString()}곳 (${srcTag} ${realCnt.toLocaleString()})`;
     }
   }
-  const showPill = !!(state.allStoresMode || state.realOnlyMode);
+  const showPill = !window.__allStoresPillDismissed && !!(state.allStoresMode || state.realOnlyMode);
   if (pill) {
     pill.classList.toggle("show", showPill);
   }
@@ -9078,9 +9082,14 @@ if (window.visualViewport) { window.visualViewport.addEventListener("resize", ()
 let deferredInstallPrompt = window.__deferredInstallPrompt || null;
 let metroLinesVisible = true;
 
-// Silently register service worker if present so Chrome/Samsung Internet can offer 1-tap PWA install
+// Clear any stale sw.js Service Worker cache once so GitHub HTML updates apply immediately
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.getRegistrations().then(regs => {
+    regs.forEach(r => r.unregister().catch(() => {}));
+  }).catch(() => {});
+}
+if (typeof caches !== "undefined" && caches.keys) {
+  caches.keys().then(keys => keys.forEach(k => caches.delete(k).catch(() => {}))).catch(() => {});
 }
 
 window.addEventListener("beforeinstallprompt", e => {
@@ -9387,6 +9396,17 @@ window.addEventListener("resize", syncAppViewportHeight);
 if (window.visualViewport) {
   window.visualViewport.addEventListener("resize", syncAppViewportHeight);
 }
+
+
+document.getElementById("hideAllStoresPillBtn")?.addEventListener("click", () => {
+  window.__allStoresPillDismissed = true;
+  document.getElementById("allStoresPill")?.classList.remove("show");
+  document.body.classList.remove("has-all-stores");
+  syncFloatingTopOffsets();
+});
+document.getElementById("allStoresBtn")?.addEventListener("click", () => {
+  window.__allStoresPillDismissed = false;
+}, true);
 
 </script>
 </body>
