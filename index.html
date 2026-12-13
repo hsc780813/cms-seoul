@@ -4118,52 +4118,100 @@ function registerMapSprites() {
     });
   });
 
-  // 2. Ultra-Crisp Retina Korean Subway Station Nameplate Pills (2x canvas, pixelRatio: 4)
+  // 2. Ultra-Crisp Translucent 3D Rounded-Rectangle Korean Subway Station Nameplates (3x Retina)
   const mCanvas = document.createElement("canvas");
   const mCtx = mCanvas.getContext("2d");
+  const drawRRect = (ctx, x, y, rw, rh, rad) => {
+    const r = Math.min(rad, rw / 2, rh / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + rw - r, y);
+    ctx.arcTo(x + rw, y, x + rw, y + r, r);
+    ctx.lineTo(x + rw, y + rh - r);
+    ctx.arcTo(x + rw, y + rh, x + rw - r, y + rh, r);
+    ctx.lineTo(x + r, y + rh);
+    ctx.arcTo(x, y + rh, x, y + rh - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  };
   STATIONS.forEach(st => {
     const id = "st_" + st.name;
     if (map.hasImage(id)) return;
     const label = st.name;
-    mCtx.font = "800 22px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    const hasSecondLine = st.colors.length > 1;
+    const fontStr = "800 24px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    mCtx.font = fontStr;
     const tw = Math.ceil(mCtx.measureText(label).width);
-    const w = Math.max(76, tw + 38);
-    const h = 40;
+    const leftPad = hasSecondLine ? 42 : 34;
+    const w = Math.max(92, tw + leftPad + 18);
+    const h = 54; // 42px card + 4.5px 3D bottom lip + soft ground shadow
+    const scale = 3;
     const c = document.createElement("canvas");
-    c.width = w * 2; c.height = h * 2;
+    c.width = w * scale; c.height = h * scale;
     const g = c.getContext("2d");
     g.save();
-    g.scale(2, 2);
+    g.scale(scale, scale);
 
-    g.fillStyle = "rgba(255, 253, 248, 0.97)";
-    g.strokeStyle = st.colors[0];
-    g.lineWidth = 3.2;
-    const rx = 3, ry = 3, rw = w - 6, rh = h - 6, rr = rh / 2;
-    g.beginPath();
-    g.moveTo(rx + rr, ry);
-    g.lineTo(rx + rw - rr, ry);
-    g.arcTo(rx + rw, ry, rx + rw, ry + rr, rr);
-    g.lineTo(rx + rw, ry + rh - rr);
-    g.arcTo(rx + rw, ry + rh, rx + rw - rr, ry + rh, rr);
-    g.lineTo(rx + rr, ry + rh);
-    g.arcTo(rx, ry + rh, rx, ry + rh - rr, rr);
-    g.lineTo(rx, ry + rr);
-    g.arcTo(rx, ry, rx + rr, ry, rr);
-    g.closePath();
+    const rx = 4, ry = 3, rw = w - 8, rh = 41, rr = 11;
+
+    // Soft floating drop shadow
+    drawRRect(g, rx + 1, ry + 6.5, rw, rh, rr);
+    g.fillStyle = "rgba(24, 18, 16, 0.22)";
     g.fill();
+
+    // 3D extruded bottom bevel (translucent line-color block thickness)
+    drawRRect(g, rx, ry + 4.2, rw, rh, rr);
+    g.fillStyle = st.colors[0];
+    g.globalAlpha = 0.78;
+    g.fill();
+    g.globalAlpha = 1.0;
+
+    // Translucent frosted glass rounded-rectangle front face
+    drawRRect(g, rx, ry, rw, rh, rr);
+    const bodyGrad = g.createLinearGradient(0, ry, 0, ry + rh);
+    bodyGrad.addColorStop(0, "rgba(255, 254, 252, 0.88)");
+    bodyGrad.addColorStop(1, "rgba(248, 244, 238, 0.78)");
+    g.fillStyle = bodyGrad;
+    g.fill();
+
+    // Top-half glossy acrylic specular sheen
+    g.save();
+    drawRRect(g, rx + 1.5, ry + 1.5, rw - 3, rh * 0.48, rr - 1.5);
+    g.fillStyle = "rgba(255, 255, 255, 0.48)";
+    g.fill();
+    g.restore();
+
+    // Crisp subway line color border
+    drawRRect(g, rx, ry, rw, rh, rr);
+    g.strokeStyle = st.colors[0];
+    g.lineWidth = 2.8;
     g.stroke();
 
+    // Subway line indicator dot(s)
+    const cy = ry + rh / 2;
     g.fillStyle = st.colors[0];
-    g.beginPath(); g.arc(17, h / 2, 6.5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(19, cy, 6.8, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 1.4; g.stroke();
+    if (hasSecondLine) {
+      g.fillStyle = st.colors[1];
+      g.beginPath(); g.arc(28.5, cy, 5.6, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(255,255,255,0.92)"; g.lineWidth = 1.4; g.stroke();
+    }
 
-    g.font = "800 21px -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    g.fillStyle = "#1C1917";
+    // Crisp, slightly larger Korean station name
+    g.font = fontStr;
     g.textAlign = "left";
     g.textBaseline = "middle";
-    g.fillText(label, 28, h / 2 + 1);
+    g.lineJoin = "round";
+    g.lineWidth = 3.2;
+    g.strokeStyle = "rgba(255, 255, 255, 0.82)";
+    g.strokeText(label, leftPad, cy + 1);
+    g.fillStyle = "#181412";
+    g.fillText(label, leftPad, cy + 1);
 
     g.restore();
-    map.addImage(id, g.getImageData(0, 0, w * 2, h * 2), { pixelRatio: 6 });
+    map.addImage(id, g.getImageData(0, 0, w * scale, h * scale), { pixelRatio: 4.5 });
   });
 
   // 3. Field Treasure / Golden Bean Drop Sprite on 3D Map!
@@ -4388,7 +4436,7 @@ async function fetchLiveNearbyCafes(lat, lng) {
 }
 
 
-const SUBWAY_LAYER_IDS = ["stations-label"];
+const SUBWAY_LAYER_IDS = ["stations-3d-tower", "stations-3d-outline", "stations-label"];
 const SEOUL_GYEONGGI_BOUNDS = { minLat: 36.88, maxLat: 38.28, minLng: 126.35, maxLng: 127.88 };
 const KAKAO_JS_KEY = "9b8a099ce28d2b9108ac54701abcfd0e";
 let kakaoPlaces = null;
@@ -5258,6 +5306,27 @@ function initMap() {
     });
 
     map.addSource("stations-src", { type: "geojson", data: buildStationGeoJSON() });
+    map.addSource("stations-3d-src", { type: "geojson", data: buildStation3DGeoJSON() });
+
+    // Translucent 3D Station Prism (반투명 입체사각형) + crisp outline for 2D/3D clarity
+    map.addLayer({
+      id: "stations-3d-tower", type: "fill-extrusion", source: "stations-3d-src",
+      paint: {
+        "fill-extrusion-color": ["get", "color"],
+        "fill-extrusion-height": ["get", "height"],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": 0.42,
+        "fill-extrusion-vertical-gradient": true
+      }
+    });
+    map.addLayer({
+      id: "stations-3d-outline", type: "line", source: "stations-3d-src",
+      paint: {
+        "line-color": ["get", "color"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.1, 15, 2.2],
+        "line-opacity": 0.78
+      }
+    });
 
     // Cafes Layer (ZERO station-to-store connector lines!)
     const initCafeData = buildCafeGeoJSON();
@@ -5348,11 +5417,11 @@ function initMap() {
       layout: {
         "icon-image": ["get", "iconId"],
         "icon-anchor": "bottom",
-        "icon-offset": [0, -12],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.62, 13, 0.76, 16, 0.86],
+        "icon-offset": [0, -10],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 9.5, 0.56, 12.5, 0.74, 15.0, 0.90, 17.0, 1.0],
         "icon-padding": 2,
-        "icon-allow-overlap": ["step", ["zoom"], false, 14.2, true],
-        "icon-ignore-placement": ["step", ["zoom"], false, 14.2, true]
+        "icon-allow-overlap": ["step", ["zoom"], false, 14.0, true],
+        "icon-ignore-placement": ["step", ["zoom"], false, 14.0, true]
       }
     });
 
@@ -5393,7 +5462,7 @@ function initMap() {
       }
 
       // 2) If user tapped a station nameplate / circle directly (easy to tap even with dense stores!)
-      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
+      const stDirect = map.queryRenderedFeatures(bbox, { layers: ["stations-label", "stations-3d-tower"] });
       if (stDirect.length > 0 && map.getZoom() < 14.5) {
         const stName = stDirect[0].properties.name;
         const stObj = STATIONS.find(s => s.name === stName);
@@ -5445,7 +5514,7 @@ function initMap() {
         }
       }
 
-      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-label"] });
+      const stHits = map.queryRenderedFeatures(bbox, { layers: ["stations-label", "stations-3d-tower"] });
       if (stHits.length > 0) {
         const st = STATIONS.find(s => s.name === stHits[0].properties.name);
         if (st) {
