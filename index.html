@@ -3467,7 +3467,6 @@ function buildStation3DGeoJSON() {
 function buildCafeGeoJSON() {
   const visible = CAFES.filter(matchesFilter);
   const points = [];
-  const stems = [];
 
   for (const cf of visible) {
     const visited = state.visitedIds.has(cf.id) ? 1 : 0;
@@ -3483,22 +3482,10 @@ function buildCafeGeoJSON() {
       },
       geometry: { type: "Point", coordinates: [cf.lng, cf.lat] }
     });
-
-    // Stick connector line ONLY for cafes inside subway station (`cf.st === 1`)!
-    if (cf.st === 1) {
-      stems.push({
-        type: "Feature",
-        properties: { color: visited ? "#059669" : cf.c },
-        geometry: {
-          type: "LineString",
-          coordinates: [[cf.slng, cf.slat], [cf.lng, cf.lat]]
-        }
-      });
-    }
   }
   return {
     points: { type: "FeatureCollection", features: points },
-    stems: { type: "FeatureCollection", features: stems }
+    stems: { type: "FeatureCollection", features: [] }
   };
 }
 
@@ -3666,7 +3653,7 @@ function refreshCafeLayers() {
   if (!map || !map.getSource("cafes-src")) return;
   const data = buildCafeGeoJSON();
   map.getSource("cafes-src").setData(data.points);
-  map.getSource("stems-src").setData(data.stems);
+
   syncFocusCafeMarker();
 }
 
@@ -3842,7 +3829,7 @@ async function fetchLiveNearbyCafes(lat, lng) {
 }
 
 
-const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label", "cafe-stems"];
+const SUBWAY_LAYER_IDS = ["lines-casing", "lines-main", "stations-3d", "stations-circle", "stations-label",];
 const SEOUL_GYEONGGI_BOUNDS = { minLat: 36.88, maxLat: 38.28, minLng: 126.35, maxLng: 127.88 };
 const KAKAO_JS_KEY = "9b8a099ce28d2b9108ac54701abcfd0e";
 let kakaoPlaces = null;
@@ -4740,17 +4727,7 @@ function initMap() {
 
     // 4. In-Station Cafe Stem Lines (ONLY for cafes inside subway station `st === 1`!)
     const initCafeData = buildCafeGeoJSON();
-    map.addSource("stems-src", { type: "geojson", data: initCafeData.stems });
-    map.addLayer({
-      id: "cafe-stems", type: "line", source: "stems-src",
-      minzoom: 12.6,
-      paint: {
-        "line-color": ["get", "color"],
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12.6, 1.4, 15.5, 2.4],
-        "line-opacity": 0.82
-      }
-    });
-
+    const initCafeData = buildCafeGeoJSON();
     // 5. Cafes Layer: Sleek Naver-Map-Grade 3-Stage Zoom Hierarchy (Zero Overlap Clutter!)
     map.addSource("cafes-src", { type: "geojson", data: initCafeData.points });
 
